@@ -8256,7 +8256,7 @@ function slip(h){ if (h.inv > 0 || G_.pw.bike > 0) return; G_.hits++; G_.clock +
 function bumpBlock(tx, ty){ if (tileAt(tx, ty) !== 4) { sfx.bump(); return; } set(tx, ty, 5); const kind = BLK[tx + ',' + ty]; G_.parts.push({bump: true, x: tx, y: ty, t: 0, life: .25}); G_.stop = .04; G_.shake = .08;
   if (kind === 'coin') { addCoin(1); G_.parts.push({coinUp: true, x: tx*TS + 3, y: ty*TS - 10, vy: -170, t: 0, life: .6}); }
   else if (kind === 'coin5') { for (let i = 0; i < 5; i++) G_.parts.push({coinUp: true, x: tx*TS + 3 + (i - 2)*5, y: ty*TS - 10, vy: -150 - i*20, t: 0, life: .7}); addCoin(5); }
-  else { G_.parts.push({item: kind, x: tx*TS + 2, y: ty*TS - 12, vx: 48, vy: -150, t: 0, life: 14}); sfx.ring(); } }
+  else { G_.parts.push({item: kind, x: tx*TS + 2, y: ty*TS - 12, vx: 112*(G_.hero.face || 1), vy: -170, t: 0, life: 14}); sfx.ring(); } }
 function takeItem(it){ const P = G_.pw, h = G_.hero; it.gone = true; sfx.power(); G_.score += 100;
   if (it.item === 'bike') { P.bike = 10; pop(h.x, h.y - 10, '🚲 ' + tr('Bicycle!'), '#ffd35c', true); }
   if (it.item === 'mango') { P.magnet = 8; pop(h.x, h.y - 10, '🥭 ' + tr('Coin magnet!'), '#ffd35c', true); }
@@ -8313,7 +8313,8 @@ function step(dt){
       if (h.inv > 0) h.inv -= dt; if (h.land > 0) h.land -= dt; h.run += Math.abs(h.vx)*dt;
       // things on the path
       for (const e of ENT) { if (e.gone) continue;
-        if (e.t === 'coin' && P.magnet > 0) { const dx = h.x + 5 - (e.x + 5), dy = h.y + 10 - (e.y + 5), d = Math.hypot(dx, dy); if (d < 70) { e.x += dx/d*200*dt; e.y += dy/d*200*dt; } }
+        if (e.t === 'coin' && h.riding && !e.rain && e.x - h.x > -8 && e.x - h.x < 56) e.rain = true;   // coins rain into the cart
+        if (e.t === 'coin' && (P.magnet > 0 || e.rain)) { const dx = h.x + 5 - (e.x + 5), dy = h.y + 10 - (e.y + 5), d = Math.hypot(dx, dy) || 1; if (d < 70 || e.rain) { const sp = e.rain ? 380 : 200; e.x += dx/d*Math.min(d, sp*dt); e.y += dy/d*Math.min(d, sp*dt); } }
         if (e.t === 'monkey') { e.ph += dt; if (e.vy === 0 && e.y >= e.base && Math.sin(e.ph*2.2) > .95) e.vy = -160; e.vy += GRAV*.6*dt; e.y = Math.min(e.base, e.y + e.vy*dt); if (e.y >= e.base) e.vy = 0;
           if (!e.thrown && e.x - h.x < 110 && e.x > h.x) { e.thrown = true; ENT.push({t: 'peel', x: e.x, y: e.y, w: 10, h: 4, vx: -70, vy: -150, fly: true}); } }
         if (e.t === 'peel' && e.fly) { e.vy += GRAV*dt; e.x += e.vx*dt; e.y += e.vy*dt; if (e.y >= 7*TS - 4) { e.y = 7*TS - 4; e.fly = false; } }
@@ -8329,6 +8330,7 @@ function step(dt){
           else if (e.t === 'puddle' || e.t === 'peel' || e.t === 'sprinkler') { if (e.t === 'puddle' && P.bike > 0) { if (!e.spl) { e.spl = true; puff(e.x + 10, e.y, 10, '#6ec1ff', 80); sfx.splash(); } } else slip(h); }
           else if (e.t === 'palm') {}
           else hurt(h); } }
+      for (const it of G_.parts) if (it.item && !it.gone && it.t > .15) { const dx = h.x + 5 - (it.x + 6), dy = h.y + 11 - (it.y + 6), d = Math.hypot(dx, dy) || 1; if (d < 34) { it.x += dx/d*Math.min(d, 220*dt); it.y += dy/d*Math.min(d, 220*dt); } }
       for (const it of G_.parts) if (it.item && !it.gone && it.t > .15 && h.x < it.x + 12 && h.x + h.w > it.x && h.y < it.y + 12 && h.y + h.h > it.y) takeItem(it);
       for (const s of STN) if (!s.done && h.x + h.w/2 >= s.x && G_.freeze <= 0 && !h.riding) { G_.freeze = .95; G_.freezeK = s; h.vx = 0; h.x = s.x - h.w/2; sfx.ring(); break; }
       if (h.x >= FIN) { G_.st = 'finale'; G_.fin = 0; G_.keys = {L: false, R: false, J: false}; sfx.bell(); }
@@ -8376,7 +8378,7 @@ const FLIES = Array.from({length: 14}, (_, i) => [(i*131) % 400, 60 + (i*37) % 5
 const pal = p => ({sky0: lerpC('#070a22', '#3a4a8a', p), sky1: lerpC('#141a44', '#d9809a', p), sky2: lerpC('#232458', '#ffc08a', p), far: lerpC('#141838', '#6a5a8a', p), mist: 'rgba(200,190,255,' + (.06 + p*.12) + ')',
   mid: lerpC('#0e1230', '#3d3058', p), wall: lerpC('#1c1a3a', '#8a5a4a', p), wallD: lerpC('#141230', '#6a4038', p)});
 function drawBg(){ const VW = G_.VW, p = Math.min(1, G_.clock/40), cam = G_.cam, oy = G_.OFFY || 0, C = pal(p);
-  const sky = g.createLinearGradient(0, -oy, 0, VH); sky.addColorStop(0, C.sky0); sky.addColorStop(.55, C.sky1); sky.addColorStop(1, C.sky2); g.fillStyle = sky; g.fillRect(0, -oy, VW, VH + oy);
+  const cy = Math.round(G_.camY), sky = g.createLinearGradient(0, -oy + cy, 0, VH); sky.addColorStop(0, C.sky0); sky.addColorStop(.55, C.sky1); sky.addColorStop(1, C.sky2); g.fillStyle = sky; g.fillRect(0, -oy + cy, VW, VH + oy - cy);
   for (const [x, y, s, ph] of STARS) { const a = (1 - p)*(.5 + .5*Math.sin(G_.t*2 + ph)); if (a < .05) continue; g.fillStyle = 'rgba(255,255,255,' + a + ')'; g.fillRect(Math.floor(((x - cam*.03) % VW + VW) % VW), Math.floor(y - oy*.6), s ? 1 : 2, s ? 1 : 2); }
   { const mx = Math.floor(VW*.78 - (cam*.02) % 40), my = Math.floor(12 - oy*.5 + p*70); g.globalAlpha = Math.max(0, 1 - p*1.1); g.drawImage(MOON, mx - 8, my - 8); g.globalAlpha = 1; }
   const ridge = (base, amp, f, par, col, ph) => { g.fillStyle = col; g.beginPath(); g.moveTo(0, VH); for (let x = 0; x <= VW; x += 3) { const X = x + cam*par; g.lineTo(x, Math.floor(base - Math.abs(Math.sin(X*f + ph))*amp - Math.sin(X*f*2.7 + ph)*amp*.25)); } g.lineTo(VW, VH); g.fill(); };
@@ -8494,7 +8496,7 @@ function drawFx(){ const cam = G_.cam;
     g.fillStyle = '#1a1028'; g.fillText(p.txt, x + 1, y + 1); g.fillStyle = p.col; g.fillText(p.txt, x, y); g.globalAlpha = 1; } g.textAlign = 'left';
   if (G_.clock > 35 && G_.st === 'play') { const a = .18 + .12*Math.sin(G_.t*8); const gr = g.createRadialGradient(G_.VW/2, VH/2 - (G_.OFFY || 0)/2, VH*.4, G_.VW/2, VH/2, VH); gr.addColorStop(0, 'rgba(255,80,40,0)'); gr.addColorStop(1, 'rgba(255,80,40,' + a + ')'); g.fillStyle = gr; g.fillRect(0, -(G_.OFFY || 0), G_.VW, VH + (G_.OFFY || 0)); } }
 function draw(){ const sx = G_.shake > 0 ? Math.round((Math.random() - .5)*4) : 0, sy = G_.shake > 0 ? Math.round((Math.random() - .5)*3) : 0;
-  g.setTransform(1, 0, 0, 1, sx, (G_.OFFY || 0) + sy); drawBg(); g.setTransform(1, 0, 0, 1, sx, (G_.OFFY || 0) + sy - Math.round(G_.camY)); drawDeco(); drawMap(); drawStations(); drawEnts(); drawHero(); drawFx(); g.setTransform(1, 0, 0, 1, 0, 0);
+  g.setTransform(1, 0, 0, 1, sx, (G_.OFFY || 0) + sy - Math.round(G_.camY)); drawBg(); drawDeco(); drawMap(); drawStations(); drawEnts(); drawHero(); drawFx(); g.setTransform(1, 0, 0, 1, 0, 0);
   const say = ov.querySelector('#lfsSay'), a = G_.freeze > 0 && G_.freezeK; if (a) { const l = STEPS.find(q => q[0] === a.k); const tt = l[1] + ' ' + tr(l[2]) + '!'; if (say.textContent !== tt) say.textContent = tt; say.hidden = false; } else if (!say.hidden) say.hidden = true; }
 function loop(now){ if (ov.hidden) return; const dt = Math.min(.05, (now - G_.last)/1000)*G_.fast; G_.last = now; step(dt); draw(); G_.raf = requestAnimationFrame(loop); }
 const LFS = {open, close, G: G_, reset, finish, STN: () => STN, ENT: () => ENT, MOV: () => MOV, CART: () => CART_E, takeItem,
