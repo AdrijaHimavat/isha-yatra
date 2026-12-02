@@ -1,0 +1,78 @@
+#akPan{position:fixed;inset:0;z-index:46;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,18,8,.42);padding:0}
+#akPan[hidden]{display:none}
+#akPan .ak-card{width:min(560px,100%);max-height:96dvh;overflow:auto;background:#fff8ec;color:#2a2438;border-radius:22px 22px 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.35);font-family:Mukta,"Segoe UI",system-ui,sans-serif}
+@media (min-width:700px){#akPan{align-items:center}#akPan .ak-card{border-radius:22px}}
+#akPan .ak-top{display:flex;align-items:center;gap:10px}
+#akPan .ak-ttl{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+#akPan .ak-ico{font-size:34px;line-height:1}
+#akPan .ak-ttl b{display:block;font-size:19px;line-height:1.15}
+#akPan .ak-ttl small{display:block;color:#7a6a5a;font-size:13px}
+#akPan .ak-x{width:40px;height:40px;border-radius:50%;border:0;background:#f0e2cc;font-size:18px;cursor:pointer;color:#2a2438}
+#akPan .ak-rush{display:flex;gap:8px;font-weight:800;font-variant-numeric:tabular-nums}
+#akPan .ak-rush span{background:#2a2438;color:#ffd65c;border-radius:12px;padding:4px 10px;font-size:18px}
+#akPan .ak-rush span+span{background:#f2922e;color:#2a1505}
+#akPan .ak-rush .low{background:#c8322a;color:#fff;animation:akp .6s infinite alternate}
+@keyframes akp{to{transform:scale(1.08)}}
+#akPan .ak-steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+#akPan .ak-steps span{font-size:13px;background:#f0e2cc;border-radius:999px;padding:4px 10px;color:#6a5a4a}
+#akPan .ak-steps .cur{background:#f2922e;color:#2a1505;font-weight:700}
+#akPan .ak-steps .done{background:#cfe9c4;color:#2f6b2a}
+#akPan .ak-stage{position:relative;border-radius:18px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#akPan canvas{display:block;width:100%;height:auto;aspect-ratio:720/560;touch-action:none;cursor:pointer}
+#akPan .ak-bowls{position:absolute;left:0;right:0;top:8px;display:flex;justify-content:center;gap:10px;padding:0 10px}
+#akPan .ak-bowls button{flex:1;max-width:140px;min-height:76px;border-radius:16px;border:2px solid #e3cfae;background:#fff;font:600 14px Mukta,"Segoe UI",sans-serif;color:#2a2438;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+#akPan .ak-bowls button span{font-size:30px}
+#akPan .ak-bowls .yes{border-color:#5aa83a;background:#e6f5df}
+#akPan .ak-bowls .no{animation:akno .35s}
+@keyframes akno{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#akPan .ak-hint{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 6px;font-weight:700;font-size:17px;text-align:center}
+#akPan kbd{font:600 12px ui-monospace,monospace;background:#f0e2cc;border-radius:6px;padding:2px 6px;color:#6a5a4a}
+#akPan .ak-prog{height:10px;border-radius:999px;background:#f0e2cc;overflow:hidden}
+#akPan .ak-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2c14e,#f2922e);transition:width .2s}
+#akPan .ak-queue{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;flex-wrap:wrap}
+#akPan .ak-queue .lbl{color:#7a6a5a}
+#akPan .ak-queue .tk{background:#fff;border:1px solid #e3cfae;border-radius:10px;padding:3px 8px}
+#akPan .ak-end{margin-top:10px}
+#akPan .ak-ready{text-align:center;padding:6px}
+#akPan .ak-ready>span{font-size:54px;display:block}
+#akPan .ak-ready b{font-size:20px}
+#akPan .ak-big{font-size:46px;font-weight:800;margin:2px 0;color:#f2922e}
+#akPan .ak-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+#akPan .ak-go{min-height:46px;border:0;border-radius:999px;background:#f2922e;color:#2a1505;font:700 16px Mukta,"Segoe UI",sans-serif;padding:0 22px;cursor:pointer;margin-top:6px}
+#akPan .ak-ghost{min-height:46px;border:2px solid #f2922e;border-radius:999px;background:transparent;color:#8a3b12;font:700 16px Mukta,"Segoe UI",sans-serif;padding:0 18px;cursor:pointer;margin-top:6px}
+#akPan .ak-link{border:0;background:none;color:#c8322a;font:700 15px Mukta,"Segoe UI",sans-serif;text-decoration:underline;cursor:pointer}
+#akPan .ak-board .ak-tabs{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+#akPan .ak-board .ak-tabs button{border:0;border-radius:999px;background:#f0e2cc;padding:6px 14px;font:600 14px Mukta,"Segoe UI",sans-serif;cursor:pointer;color:#2a2438}
+#akPan .ak-board .ak-tabs .on{background:#2a2438;color:#ffd65c}
+#akPan .ak-board ol{list-style:none;margin:0;padding:0}
+#akPan .ak-board li{display:grid;grid-template-columns:36px 1fr auto auto;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:#fff;margin-bottom:6px;font-size:15px}
+#akPan .ak-board li.me{background:#ffe9c7;font-weight:700}
+#akPan .ak-board li.empty{display:block;text-align:center;color:#7a6a5a}
+#akPan .ak-board .sc{font-weight:800;color:#f2922e;font-variant-numeric:tabular-nums}
+#akPan .ak-board .ml{color:#7a6a5a;font-size:13px}
+#akPan .ak-note{text-align:center;color:#7a6a5a;font-size:13px}
+#akPan .ak-board{text-align:center}
+#akPan .ak-credit{text-align:center;color:#a8988a;font-size:11px;margin:8px 0 0}
+body.ak-on .actions,body.ak-on #joy{visibility:hidden}
+#akPan .ak-card.over .ak-stage,#akPan .ak-card.over .ak-hint,#akPan .ak-card.over .ak-prog,#akPan .ak-card.over .ak-queue,#akPan .ak-card.over .ak-steps{display:none}
+#akPan .ak-book{text-align:start}
+#akPan .ak-book .ak-tabs{display:flex;gap:6px;justify-content:center;margin:8px 0}
+#akPan .ak-book .ak-tabs button{border:0;border-radius:999px;background:#f0e2cc;padding:7px 14px;font:600 14px Mukta,"Segoe UI",sans-serif;cursor:pointer;color:#2a2438}
+#akPan .ak-book .ak-tabs .on{background:#2a2438;color:#ffd65c}
+#akPan .ak-intro{background:#eef6e6;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.5;color:#35502c;margin:4px 0}
+#akPan .ak-rlist{display:grid;gap:8px}
+#akPan .ak-rlist button{position:relative;display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:start;border:1px solid #e3cfae;background:#fff;border-radius:14px;padding:10px 12px;cursor:pointer;color:#2a2438;font-family:inherit}
+#akPan .ak-rlist button span{grid-row:1/3;font-size:32px;text-align:center}
+#akPan .ak-rlist button b{font-size:16px}
+#akPan .ak-rlist button small{color:#7a6a5a;font-size:13px}
+#akPan .ak-rlist button i{position:absolute;inset-inline-end:10px;top:8px;font-style:normal;color:#2f7d3a;font-weight:800}
+#akPan .ak-rhead{display:flex;gap:12px;align-items:center;margin:6px 0}
+#akPan .ak-rhead span{font-size:46px}
+#akPan .ak-rhead b{font-size:20px}
+#akPan .ak-rhead p{margin:2px 0 0;color:#7a6a5a;font-size:14px}
+#akPan .ak-book h4{margin:12px 0 4px;font-size:15px;color:#8a3b12}
+#akPan .ak-book ul,#akPan .ak-book ol{margin:0;padding-inline-start:22px;font-size:15px;line-height:1.55}
+#akPan .ak-tip{background:#fff1d6;border-radius:12px;padding:8px 12px;font-size:14px;margin:10px 0}
+#akPan .ak-back{display:inline-block;margin-bottom:4px}
+#akPan .ak-book .ak-go{display:block;margin:10px auto 0}
+
