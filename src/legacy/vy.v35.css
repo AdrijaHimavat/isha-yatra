@@ -1,0 +1,46 @@
+/* ---- v33: Velliangiri Yatra ---- */
+body.vy #tabs{display:none!important}
+#vyHud{position:fixed;left:calc(env(safe-area-inset-left,0px) + 12px);top:calc(env(safe-area-inset-top,0px) + 58px);z-index:24;display:flex;align-items:center;gap:8px;padding:5px 6px 5px 11px;border-radius:999px;
+  background:rgba(28,18,10,.6);backdrop-filter:blur(6px);border:1px solid rgba(255,243,226,.16);color:#fff3e2;font-size:12.5px;font-weight:700;pointer-events:auto;max-width:calc(100vw - 80px)}
+#vyHud[hidden]{display:none}
+body.vy #tlStack,body.vy #mswChip{display:none!important}
+#vyHud .vy-hill{color:#f7ad5c;white-space:nowrap}
+#vyHud .vy-bar{display:flex;align-items:center;gap:3px}
+#vyHud .vy-bar i{font-style:normal;font-size:12px}
+#vyHud .vy-bar span{width:44px;height:7px;border-radius:7px;background:rgba(255,255,255,.2);overflow:hidden;display:block}
+#vyHud .vy-bar b{display:block;height:100%;background:linear-gradient(90deg,#e07a2c,#f6c445);border-radius:7px;transition:width .4s}
+#vyHud .vy-bar.w b{background:linear-gradient(90deg,#2f8ad0,#7fd0f0)}
+#vyHud .vy-bar.low span{animation:vyLow 1s ease-in-out infinite}
+@keyframes vyLow{50%{box-shadow:0 0 0 2px #e0473a}}
+#vyHud .vy-c{white-space:nowrap;font-variant-numeric:tabular-nums}
+#vyPackBtn{border:0;cursor:pointer;font:inherit;font-weight:800;color:#3a1c05;background:linear-gradient(#f7ad5c,#f2922e);border-radius:999px;padding:5px 10px;white-space:nowrap}
+#vyPack,#vyShop{position:fixed;inset:0;z-index:42;display:grid;place-items:center;background:rgba(20,12,6,.55);padding:16px}
+#vyPack[hidden],#vyShop[hidden]{display:none}
+#vyPack .dn-card,#vyShop .dn-card{max-height:min(88vh,640px);overflow:auto}
+.vp-items{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 8px}
+.vp-items button,.vp-gear{border:1px solid var(--line);background:rgba(255,243,226,.08);color:var(--cream);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer}
+.vp-items button b{margin-inline-start:6px;color:#f7ad5c}
+.vp-items button:disabled{opacity:.45;cursor:default}
+.vp-gear{cursor:default;opacity:.6}.vp-gear.on{opacity:1;border-color:var(--saffron)}
+#vyTiger{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 120px);pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,0) 40%,rgba(80,10,0,.45) 100%)}
+#vyTiger[hidden]{display:none}
+#vyTiger .vt-title{color:#fff;font-weight:800;font-size:18px;text-align:center;text-shadow:0 2px 6px #000}
+#vyTiger .vt-ring{position:relative;width:120px;height:120px}
+#vyTiger .vt-ring b{position:absolute;left:50%;top:50%;width:86px;height:86px;transform:translate(-50%,-50%);border-radius:50%;border:5px solid #7fe08a;box-shadow:0 0 12px #7fe08a}
+#vyTiger .vt-ring i{position:absolute;left:50%;top:50%;width:86px;height:86px;border-radius:50%;border:4px solid #fff;opacity:.9}
+#vyTiger .vt-dots i{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 3px;background:rgba(255,255,255,.3)}
+#vyTiger .vt-dots i.ok{background:#7fe08a}#vyTiger .vt-dots i.miss{background:#e0473a}#vyTiger .vt-dots i.m{background:rgba(255,255,255,.15);border:1px solid #e0473a}
+#vyTiger #vtBtn{pointer-events:auto;border:0;border-radius:999px;padding:16px 26px;font:inherit;font-size:19px;font-weight:800;color:#3a1c05;background:linear-gradient(#f7ad5c,#f2922e);box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer}
+#vyTiger .vt-hint{color:#fff3e2;font-size:13px;text-shadow:0 1px 4px #000}
+#vySleep{position:fixed;inset:0;z-index:46;display:grid;place-items:center;align-content:center;background:radial-gradient(ellipse at top,#1a2450,#05060f);color:#fff3e2;text-align:center;font-size:18px}
+#vySleep[hidden]{display:none}#vySleep div{font-size:64px}
+.vy-flash{position:fixed;inset:0;z-index:47;background:#fff;pointer-events:none;animation:vyFl .5s ease-out forwards}
+@keyframes vyFl{from{opacity:.9}to{opacity:0}}
+@media (max-width:380px){#vyHud{gap:6px;font-size:11.5px}#vyHud .vy-bar span{width:34px}}
+#vyIntro{position:fixed;inset:0;z-index:43;display:grid;place-items:center;background:rgba(20,12,6,.6);padding:16px}
+#vyIntro[hidden]{display:none}
+#vyIntro .dn-card{max-height:min(90vh,680px);overflow:auto}
+#vyIntro .vy-how{margin:6px 0;padding-inline-start:4px;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:13.5px;line-height:1.4}
+#vyIntro .primary{margin-top:6px;width:100%;position:sticky;bottom:0;box-shadow:0 -8px 18px rgba(30,18,8,.55)}
+#vyShop .vy-msg{min-height:20px;margin:2px 0 0;font-weight:700;color:#9fe0a8}#vyShop .vy-msg.bad{color:#ffb0a0}

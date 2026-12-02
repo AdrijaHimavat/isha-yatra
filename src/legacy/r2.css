@@ -1,0 +1,17 @@
+/* ---- release 2: Vastra stall ---- */
+#dressBox{position:fixed;inset:0;z-index:41;display:grid;place-items:center;background:rgba(20,12,6,.55);padding:16px}
+#dressBox .dn-card{max-height:min(88vh,640px)}
+#dressBox .dr-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#dressBox .dr-coins{font-weight:800;font-variant-numeric:tabular-nums;background:rgba(242,146,46,.18);border:1px solid rgba(242,146,46,.45);border-radius:999px;padding:4px 12px}
+#dressBox h3{margin:6px 0 2px;font-size:14px;color:var(--muted);font-weight:600}
+#dressBox .dr-row{display:flex;flex-wrap:wrap;gap:7px}
+#dressBox .dr-row button{position:relative;border:1px solid var(--line);background:rgba(255,243,226,.08);color:var(--cream);border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+#dressBox .dr-row button.on{background:rgba(242,146,46,.3);border-color:var(--saffron)}
+#dressBox .dr-row button.sw{width:40px;height:40px;padding:0;border-radius:12px;border:2px solid rgba(255,255,255,.25)}
+#dressBox .dr-row button.sw.on{border-color:#fff;box-shadow:0 0 0 2px var(--saffron)}
+#dressBox .dr-row .price{display:inline-block;margin-inline-start:4px;font-size:11.5px;font-weight:800;color:#3a1c05;background:var(--saffron);border-radius:999px;padding:1px 6px}
+#dressBox .dr-row button.sw .price{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);margin:0}
+#dressBox .dr-row button.armed{outline:2px solid #fff;animation:gpGlow 1s ease-in-out infinite}
+#dressBox .fine{margin-top:4px}
+.seg .acc-b.locked,.seg .sw.locked{opacity:.6}
+.seg button.locked{opacity:.6}

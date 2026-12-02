@@ -1,0 +1,49 @@
+
+/* ===== My Inner Sanctuary ===== */
+#saPan{position:fixed;inset:0;z-index:58;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,12,28,.35);font-family:var(--font)}
+#saPan[hidden]{display:none}
+#saPan .sa-box{width:min(560px,100%);max-height:78vh;display:flex;flex-direction:column;background:linear-gradient(170deg,#1d2140,#2b2f5a);color:#fdf6e9;border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.45);border-top:1px solid rgba(212,175,55,.35);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (min-width:700px){#saPan{align-items:center}#saPan .sa-box{border-radius:24px}}
+#saPan header{display:flex;align-items:center;padding:14px 16px 6px;font-family:var(--display);font-size:19px}
+#saPan header b{flex:1;font-weight:400;color:#fff3dc}
+#saPan .sa-x{border:0;background:rgba(253,246,233,.12);color:#fdf6e9;width:38px;height:38px;border-radius:50%;cursor:pointer}
+#saPan nav{display:flex;gap:4px;margin:4px 14px;background:rgba(253,246,233,.1);border-radius:999px;padding:4px}
+#saPan nav button{flex:1;border:0;background:transparent;color:rgba(253,246,233,.75);border-radius:999px;padding:9px;font:inherit;font-size:14px;cursor:pointer}
+#saPan nav button.on{background:#fdf6e9;color:#3a2f55;font-weight:700}
+#saPan .sa-body{overflow-y:auto;padding:10px 14px 16px}
+#saPan .sa-styles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#saPan .sa-style{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:start;border:2px solid transparent;background:#fdf6e9;color:#2a2438;border-radius:18px;padding:12px;cursor:pointer;font:inherit}
+#saPan .sa-style span{font-size:26px}
+#saPan .sa-style b{font-family:var(--display);font-weight:400;font-size:15.5px;color:#3a2f55}
+#saPan .sa-style small{font-size:12px;color:#6e6680;line-height:1.35}
+#saPan .sa-style.on{border-color:#f2a541;box-shadow:0 0 0 3px rgba(242,165,65,.3)}
+#saPan .sa-items{display:grid;gap:8px}
+#saPan .sa-item{background:#fdf6e9;border-radius:16px;padding:4px 6px;color:#2a2438}
+#saPan .sa-item.na{opacity:.5}
+#saPan .sa-item>small{display:block;padding:0 12px 8px;color:#6e6680;font-size:12px}
+#saPan .sa-tog{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:10px 8px;font:inherit;font-size:15px;color:#2a2438;cursor:pointer;text-align:start}
+#saPan .sa-tog span{font-size:20px}
+#saPan .sa-tog b{flex:1;font-weight:600}
+#saPan .sa-tog i{width:44px;height:26px;border-radius:999px;background:#d9d2e3;position:relative;flex:none}
+#saPan .sa-tog i::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+#saPan .sa-item.on .sa-tog i{background:#f2a541}
+#saPan .sa-item.on .sa-tog i::after{inset-inline-start:21px}
+#saPan .sa-fixed{cursor:default}
+#saPan .sa-vars{display:flex;flex-wrap:wrap;gap:6px;padding:0 8px 10px 40px}
+#saPan .sa-vars button{border:0;background:#f7ecd8;color:#2a2438;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+#saPan .sa-vars button.on{background:#f2a541;color:#fff;font-weight:700}
+#saPan .sa-about{text-align:center;padding:6px 6px 10px;line-height:1.6}
+#saPan .sa-about h3,#saPan .sa-shelf h3{font-family:var(--display);font-weight:400;font-size:21px;color:#ffe2a8;margin:4px 0 8px}
+#saPan .sa-big{font-size:48px}
+#saPan .sa-note{font-size:12.5px;color:rgba(253,246,233,.65)}
+#saPan .sa-go{border:0;background:linear-gradient(145deg,#f2a541,#e08a1e);color:#fff;border-radius:999px;padding:12px 26px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;margin-top:8px}
+#saPan .sa-shelf{text-align:center}
+#saPan .sa-shelf blockquote{background:#fdf6e9;color:#3a2f55;border-radius:16px;padding:14px;margin:10px 0;font-family:var(--display);font-size:16.5px;line-height:1.5;text-align:start}
+#saPan .sa-shelf cite{display:block;font-style:normal;font-family:var(--font);font-size:12.5px;color:#6e6680;margin-top:6px}
+#saPan .sa-shelf a{color:#c06f12}
+#saSil{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 150px);z-index:30;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(29,33,64,.86);border:1px solid rgba(242,165,65,.5);color:#fdf6e9;font-family:var(--font)}
+#saSil[hidden]{display:none}
+#saSil span{font-weight:700;padding:0 8px;font-variant-numeric:tabular-nums}
+#saSil button{border:0;background:rgba(253,246,233,.12);color:#fdf6e9;border-radius:999px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer}
+#saSil button.on{background:#f2a541;color:#fff;font-weight:700}
+body.sa #tlStack,body.sa #mswChip,body.sa #tabs{display:none!important}
