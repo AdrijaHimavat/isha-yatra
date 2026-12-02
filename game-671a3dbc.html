@@ -1096,6 +1096,11 @@ body.yatra #presLine{top:calc(env(safe-area-inset-top,0px) + 118px)}
 #start .start-more[open]{padding-bottom:10px}
 #start .start-more>*+*{margin-top:8px}
 #start #startGo{font-size:18px;min-height:52px}
+/* the next physical step, and the button that does it */
+#yTrack .y-tk-h{margin-top:2px;font-size:12.5px;font-weight:700;color:#ffe08a}
+#primary.y-glow,#secondary .y-glow{animation:yGlow 1.6s ease-in-out infinite}
+@keyframes yGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,214,120,.0),0 6px 18px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 8px rgba(255,214,120,.45),0 6px 18px rgba(0,0,0,.25)}}
+@media (prefers-reduced-motion:reduce){#primary.y-glow,#secondary .y-glow{animation:none;outline:3px solid #ffd679}}
 </style>
 
 <div id="app"></div>
@@ -1283,7 +1288,7 @@ const $ = s => document.querySelector(s);
    Release builds ship one language at a time: the loader (index.html) fetches the player's language pack
    and passes it in window.__I18N_PRE (block index → strings) with window.__I18N_L; other languages are
    fetched on demand from window.__I18N_FILES when the player switches. Dev builds (--inline) embed all. */
-const BUILD = '64115fbb';
+const BUILD = '671a3dbc';
 /* ---------- errors: report them, keep the game running ---------- */
 const ERRS = {n: 0, seen: new Set()};
 function reportErr(e, where){
@@ -8556,7 +8561,9 @@ const PLACES = [];
 function buildPlaces(){
   PLACES.length = 0;
   TABS.forEach((t, i) => { if (t.cart || t.game || t.x == null) return;
-    PLACES.push({id: slug(t.label), label: t.label, x: t.x, z: t.z, r: t.label === 'Adiyogi' ? 12 : 9, zone: ZONE_OF[t.label] || null, tab: i}); });
+    const pl = {id: slug(t.label), label: t.label, x: t.x, z: t.z, r: t.label === 'Adiyogi' ? 12 : 9, zone: ZONE_OF[t.label] || null, tab: i};
+    if (t.label === 'Dhyanalinga') { pl.cx = D.x; pl.cz = D.z; }   // the marker leads into the dome
+    PLACES.push(pl); });
   PLACES.push({id: 'vastra', label: 'Vastra stall', x: -5.1, z: 21.2, r: 4.5, zone: null, tab: -1});
   PLACES.push({id: 'journal-corner', label: 'Journal corner', x: -12.5, z: 31.5, r: 4.5, zone: null, tab: -1});
   PLACES.push({id: 'sanctuary', label: 'My Sanctuary', x: -15.5, z: 25.5, r: 4, zone: 'sanctuary', tab: -1});
@@ -8693,6 +8700,7 @@ function stampMoment(id){ const y = Y(); if (!id || y.s[id]) return; y.s[id] = t
 function complete(task){
   const y = Y(); if (y.t[task.id]) return; y.t[task.id] = Date.now();
   if (task.stamp) stampMoment(task.stamp); else Sound.bell(988, .05);
+  if (task.on.sit) toast('🙏 ' + tr('Done. Get up whenever you like.'));
   persist(); render();
   if (!task.bonus && !task.optional && required().every(k => y.t[k.id])) setTimeout(dayDone, 1200);
 }
@@ -8705,19 +8713,20 @@ function handle(e){
 }
 // a place is found when you are there; then it is on your map for good
 let discT = 0;
-function discover(dt){
-  if ((discT -= dt) > 0) return; discT = .5;
+function discover(){
+  const now = performance.now(); if (now < discT) return; discT = now + 400;   // real time: slow devices check just as often
   const y = Y(), pp = player.a.g.position;
   for (const p of PLACES) { if (y.f[p.id]) continue;
     const here = (p.zone && zone === p.zone) || (p.x != null && Math.hypot(pp.x - p.x, pp.z - p.z) < p.r);
     if (!here) continue; y.f[p.id] = today(); persist();
     toast('📍 ' + tr('Found: {place}. It is on your map now.', {place: tr(p.label)})); Sound.bell(1320, .04); QUEUE.push({place: p.id}); render(); }
 }
-let lastSit = {}, cntBase = {};
+let sitLast = 0;
 function poll(dt){
   const y = Y();
-  // sitting time per zone, added up while a sitting task is open
-  if (player.sitting && zone) { y.sit[zone] = (y.sit[zone] || 0) + dt; }
+  // sitting time per zone, in real seconds (game time is capped per frame, so slow phones would count too slowly)
+  const now = performance.now(), rdt = sitLast ? Math.min(1, (now - sitLast)/1000) : 0; sitLast = now;
+  if (player.sitting && zone) { y.sit[zone] = (y.sit[zone] || 0) + rdt; }
   for (const task of openTasks()) {
     if (task.on.sit) { if (y.base[task.id] == null) y.base[task.id] = y.sit[task.on.sit] || 0; if ((y.sit[task.on.sit] || 0) - y.base[task.id] >= task.on.sec) complete(task); }
     if (task.on.near === 'guide') { const g = guidePos(), pp = player.a.g.position; if (!g || Math.hypot(g.x - pp.x, g.z - pp.z) < 3.6) complete(task); }
@@ -8742,9 +8751,11 @@ function dayDone(){
 function wpTarget(task){
   if (!task || !task.wp) return null;
   if (task.wp === 'guide') { const g = guidePos(); return g ? {x: g.x, z: g.z, label: tr('Yatra Guide')} : null; }
-  if (task.wp === 'kund') { const k = save.gender === 'm' ? placeBy('suryakund') : placeBy('chandrakund'); return k ? {x: k.x, z: k.z, label: tr(k.label)} : null; }
-  const p = placeBy(task.wp); return p && p.x != null ? {x: p.x, z: p.z, label: tr(p.label)} : null;
+  if (task.wp === 'kund') { const k = save.gender === 'm' ? placeBy('suryakund') : placeBy('chandrakund'); return k ? {x: k.x, z: k.z, label: tr(k.label), zone: k.zone} : null; }
+  const p = placeBy(task.wp); return p && p.x != null ? {x: p.cx != null ? p.cx : p.x, z: p.cz != null ? p.cz : p.z, label: tr(p.label), zone: task.on.sit || p.zone} : null;
 }
+// you have arrived when you are in the place's zone (inside the dome, at Adiyogi, in the kund area), or close by
+const arrived = (tg, dist) => tg.zone ? zone === tg.zone : dist < 6;
 const wpEl = document.createElement('div'); wpEl.id = 'yWp'; wpEl.hidden = true; wpEl.innerHTML = '<span class="y-wp-arrow">➤</span><span class="y-wp-dot"></span><b></b>';
 document.querySelector('#hud').appendChild(wpEl);
 const wpV = new THREE.Vector3();
@@ -8752,7 +8763,7 @@ function wpTick(){
   const task = openTasks().find(k => !k.optional && !k.bonus), tg = started && Y() && !Y().fin && player.a.g.position.x > -1000 && player.a.g.position.x < 1000 ? wpTarget(task) : null;
   if (!tg || document.body.classList.contains('lfs-on')) { wpEl.hidden = true; return; }
   const pp = player.a.g.position, dist = Math.hypot(tg.x - pp.x, tg.z - pp.z);
-  if (dist < 6) { wpEl.hidden = true; return; }
+  if (arrived(tg, dist) || (!tg.zone && dist < 6)) { wpEl.hidden = true; return; }
   wpV.set(tg.x, heightAt(tg.x, tg.z) + 3.2, tg.z).project(camera);
   const W = innerWidth, H = innerHeight, behind = wpV.z > 1;
   let x = (wpV.x*.5 + .5)*W, y = (-wpV.y*.5 + .5)*H;
@@ -8774,13 +8785,28 @@ document.querySelector('#hud').appendChild(trk);
 trk.addEventListener('click', () => openBook('today'));
 function sitLeft(task){ const y = Y(); if (!task || !task.on.sit) return ''; const done = (y.sit[task.on.sit] || 0) - (y.base[task.id] || 0), left = Math.max(0, task.on.sec - done);
   return ' · ' + Math.floor(left/60) + ':' + String(Math.floor(left % 60)).padStart(2, '0'); }
+const SIT_ACT = {dhyana: 'sitDhyana', adiyogi: 'sitAdiyogi'};
+const btnFor = act => [...document.querySelectorAll('#primary[data-act], #secondary [data-act]')].find(b => !b.hidden && (Array.isArray(act) ? act.includes(b.dataset.act) : b.dataset.act === act));
+// what to do right now for this task, and which on-screen button does it
+function nextStep(task){
+  if (!task) return {};
+  if (task.on.sit) {
+    if (player.sitting && zone === task.on.sit) return {hint: tr('Breathe…')};
+    if (zone === task.on.sit || (task.on.sit === 'adiyogi' && zone === 'adiyogi')) { const b = btnFor(SIT_ACT[task.on.sit] || 'sitHere') || btnFor('sitHere');
+      return {hint: b ? tr('Tap “{btn}” to sit', {btn: b.textContent.trim()}) : tr('Sit down to begin'), btn: b}; }
+    return {};
+  }
+  if (task.on.act) { const b = btnFor(task.on.act); if (b) return {hint: tr('Tap “{btn}”', {btn: b.textContent.trim()}), btn: b}; }
+  return {};
+}
 let trkKey = '';
 function renderTrack(){
   const y = Y(); if (!y || !started) { trk.hidden = true; return; }
   let html;
   if (y.fin) html = `<span class="y-tk-d">🪔 ${esc(tr('Yatra complete'))}</span><span class="y-tk-t">${esc(tr('Open your Yatra book'))}</span>`;
-  else { const d = dayOf(), req = required(), done = req.filter(k => y.t[k.id]).length, task = openTasks().find(k => !k.optional && !k.bonus);
-    html = `<span class="y-tk-d">${esc(tr(d.title))} <i>${req.map(k => y.t[k.id] ? '●' : '○').join('')}</i></span><span class="y-tk-t">${task ? esc(tr(task.t)) + sitLeft(task) : ''}</span>`; void done; }
+  else { const d = dayOf(), req = required(), task = openTasks().find(k => !k.optional && !k.bonus), st = nextStep(task);
+    document.querySelectorAll('.y-glow').forEach(b => { if (b !== st.btn) b.classList.remove('y-glow'); }); if (st.btn) st.btn.classList.add('y-glow');
+    html = `<span class="y-tk-d">${esc(tr(d.title))} <i>${req.map(k => y.t[k.id] ? '●' : '○').join('')}</i></span><span class="y-tk-t">${task ? esc(tr(task.t)) + sitLeft(task) : ''}</span>${st.hint ? `<span class="y-tk-h">👉 ${esc(st.hint)}</span>` : ''}`; }
   if (html !== trkKey) { trkKey = html; trk.innerHTML = html; }
   trk.hidden = false;
 }
@@ -8799,7 +8825,9 @@ book.addEventListener('click', e => {
   const tb = e.target.closest('[data-ytab]'); if (tb) { bookTab = tb.dataset.ytab; return renderBook(); }
   const a = e.target.closest('[data-y]'); if (!a) return; const v = a.dataset.y;
   if (v === 'close') return closeBook();
-  if (v === 'way') { const task = DAYS[Y().d] && DAYS[Y().d].tasks.find(k => k.id === a.dataset.id); closeBook(); walkTo(wpTarget(task)); return; }
+  if (v === 'way') { const task = DAYS[Y().d] && DAYS[Y().d].tasks.find(k => k.id === a.dataset.id); closeBook();
+    const sitAct = task && task.on.sit && SIT_ACT[task.on.sit]; if (sitAct && ACTIONS[sitAct]) { ACTIONS[sitAct](); return; }
+    walkTo(wpTarget(task)); return; }
   if (v === 'go') { const p = placeBy(a.dataset.id); closeBook(); if (!p) return;
     if (!Y().f[p.id]) { walkTo({x: p.x, z: p.z}); toast(tr('Walk there once and it opens on your map.')); return; }
     if (p.tab >= 0) { const b = document.querySelector(`#tabs [data-tab="${p.tab}"]`); if (b) b.click(); }
@@ -8876,8 +8904,8 @@ window.__yatraTick = (dt, t) => {
   if (!ready) { ready = true; ensure(); primeSits(); wrapActions(); document.body.classList.add('yatra'); render(); }
   if ((wrapT -= dt) <= 0) { wrapT = 2; wrapActions(); }
   while (QUEUE.length) handle(QUEUE.shift());
-  discover(dt); poll(dt); auraTick(dt, t); wpTick();
-  if ((slow -= dt) <= 0) { slow = .5; renderTrack(); }
+  discover(); poll(dt); auraTick(dt, t); wpTick();
+  const now = performance.now(); if (now > slow) { slow = now + 400; renderTrack(); }
 };
 // other pilgrims carry their light too (sent with their position; a number only)
 window.__yatraL = () => Math.round(lightLevel());

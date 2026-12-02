@@ -41,6 +41,25 @@ const results = []; const check = (n, ok, info) => { results.push(ok); console.l
     await p.evaluate(() => __dbg.ACTIONS.whisper()); await p.waitForTimeout(1500);
     y = await Y(p); check('task: whisper to Nandi gives a passport moment', !!y.t.nandi && !!y.s['m-wish'] && !!y.f.nandi, {t: Object.keys(y.t), s: Object.keys(y.s)});
     await p.screenshot({path: OUT + '03_waypoint.png'});
+    // 3. inside the Dhyanalinga (the user's report: the marker pointed back out, and the timer didn't move while standing)
+    await p.evaluate(() => { const P = __dbg.player.a.g.position; P.set(0, P.y, -30); }); await p.waitForTimeout(1500);
+    const inside = await p.evaluate(() => ({zone: __dbg.zone(), wp: document.querySelector('#yWp').hidden, track: document.querySelector('#yTrack').innerText.replace(/\n/g, ' | '), glow: !!document.querySelector('#primary.y-glow[data-act="sitDhyana"]')}));
+    check('inside the dome: no marker pointing out, a hint to sit, the Sit button glows', inside.zone === 'dhyana' && inside.wp && /👉/.test(inside.track) && inside.glow, inside);
+    await p.screenshot({path: OUT + '03b_dome.png'});
+    await p.evaluate(() => __dbg.ACTIONS.sitDhyana()); await p.waitForFunction(() => __dbg.player.sitting, null, {timeout: 20000}).catch(() => {});
+    const s0 = await p.evaluate(() => __yatra.Y().sit.dhyana || 0); await p.waitForTimeout(3000); const s1 = await p.evaluate(() => __yatra.Y().sit.dhyana || 0);
+    check('seated on a cushion: the timer runs', s1 - s0 > 1.5, {s0, s1, track: await track(p)});
+    await p.screenshot({path: OUT + '03c_sitting.png'});
+    // walking out of the dome works
+    await p.evaluate(() => { __dbg.player.sitting && __dbg.ACTIONS.stand && __dbg.ACTIONS.stand(); }); await p.waitForTimeout(500);
+    await p.evaluate(() => { const P = __dbg.player.a.g.position; P.set(0, P.y, -30); __dbg.cam.yaw = 0; });
+    await p.keyboard.down('KeyS'); await p.waitForFunction(() => __dbg.player.a.g.position.z > -21, null, {timeout: 60000}).catch(() => {}); await p.keyboard.up('KeyS');
+    const out = await p.evaluate(() => [+__dbg.player.a.g.position.z.toFixed(1), __dbg.zone()]);
+    check('pulling back from inside the dome (toward the camera) leads out through the door', out[0] > -21, out);
+    // "Show me the way" from outside ends seated inside
+    await p.evaluate(() => { __yatra.openBook('today'); }); await p.waitForTimeout(300);
+    await p.click('#yBook [data-y=way][data-id=dhyana]'); await p.waitForFunction(() => __dbg.player.sitting, null, {timeout: 30000}).catch(() => {});
+    check('Show me the way on a sitting task walks in and sits', await p.evaluate(() => !!__dbg.player.sitting && __dbg.zone() === 'dhyana'), await p.evaluate(() => [__dbg.zone(), __dbg.player.a.g.position.z.toFixed(1)]));
     // 3. sit in the Dhyanalinga (time is added up while sitting)
     await p.evaluate(() => { const Yy = __yatra.Y(); Yy.sit.dhyana = (Yy.base.dhyana || 0) + 61; }); await p.waitForTimeout(800);
     y = await Y(p); check('task: sit in silence (1 min)', !!y.t.dhyana, {sit: y.sit, base: y.base});

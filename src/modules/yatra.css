@@ -99,3 +99,8 @@ body.yatra #presLine{top:calc(env(safe-area-inset-top,0px) + 118px)}
 #start .start-more[open]{padding-bottom:10px}
 #start .start-more>*+*{margin-top:8px}
 #start #startGo{font-size:18px;min-height:52px}
+/* the next physical step, and the button that does it */
+#yTrack .y-tk-h{margin-top:2px;font-size:12.5px;font-weight:700;color:#ffe08a}
+#primary.y-glow,#secondary .y-glow{animation:yGlow 1.6s ease-in-out infinite}
+@keyframes yGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,214,120,.0),0 6px 18px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 8px rgba(255,214,120,.45),0 6px 18px rgba(0,0,0,.25)}}
+@media (prefers-reduced-motion:reduce){#primary.y-glow,#secondary .y-glow{animation:none;outline:3px solid #ffd679}}
