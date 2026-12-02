@@ -1,0 +1,101 @@
+
+/* ===== The Yatra: shared design tokens and components for new panels ===== */
+:root{--y-surface:#fff8ec;--y-surface2:#f6ead4;--y-ink:#2b1d12;--y-soft:#7a6550;--y-accent:#e8892e;--y-accent2:#c0632e;--y-gold:#d9a441;--y-line:rgba(43,29,18,.12);
+  --y-r:20px;--y-r2:12px;--y-tap:44px;--y-z-hud:20;--y-z-sheet:62;--y-z-modal:64}
+/* the Mahashivratri countdown moves into the book's Today page */
+body.yatra #mswChip{display:none!important}
+/* tracker pill under the place name */
+#yTrack{position:absolute;left:max(12px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 62px);z-index:var(--y-z-hud);pointer-events:auto;display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+  max-width:min(300px,calc(100vw - 110px));padding:8px 14px 9px;border-radius:16px;color:var(--cream);font:600 13px var(--font);text-align:start;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#yTrack .y-tk-d{font-size:11.5px;letter-spacing:.02em;color:#ffd79a}
+#yTrack .y-tk-d i{font-style:normal;letter-spacing:2px;margin-inline-start:6px;color:#ffe9c4}
+#yTrack .y-tk-t{font-size:14px;line-height:1.25}
+#yTrack:focus-visible{outline:3px solid #ffd79a;outline-offset:2px}
+body.rtl #yTrack{left:auto;right:max(12px,env(safe-area-inset-right));align-items:flex-end}
+/* waypoint marker */
+#yWp{position:fixed;left:0;top:0;z-index:var(--y-z-hud);pointer-events:none;will-change:transform}
+#yWp .y-wp-dot{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--y-accent);border:3px solid #fff;box-shadow:0 0 0 6px rgba(232,137,46,.25),0 2px 8px rgba(0,0,0,.3);animation:yPing 1.6s ease-out infinite}
+#yWp b{position:absolute;left:0;top:14px;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:999px;background:rgba(30,22,16,.72);color:#fff3e2;font:600 12.5px var(--font)}
+#yWp .y-wp-arrow{position:absolute;left:-10px;top:-12px;font-size:20px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5);display:none;transform-origin:50% 50%}
+#yWp.off .y-wp-arrow{display:block}#yWp.off .y-wp-dot{display:none}
+@keyframes yPing{0%{box-shadow:0 0 0 0 rgba(232,137,46,.5),0 2px 8px rgba(0,0,0,.3)}100%{box-shadow:0 0 0 16px rgba(232,137,46,0),0 2px 8px rgba(0,0,0,.3)}}
+/* locked places in the menu */
+#tabs .pm-tile.y-lock{opacity:.62;filter:saturate(.4)}
+#tabs .pm-tile.y-lock::after{content:'🧭';margin-inline-start:6px;font-size:12px}
+#tabs .y-bookbtn{font-weight:700}
+/* sheet */
+.y-back{position:fixed;inset:0;z-index:var(--y-z-sheet);display:flex;align-items:flex-end;justify-content:center;background:rgba(20,12,6,.42);padding:0 0 env(safe-area-inset-bottom)}
+.y-back[hidden]{display:none}
+.y-back.center{align-items:center;z-index:var(--y-z-modal);padding:16px}
+.y-sheet{width:min(560px,100%);max-height:min(88vh,760px);display:flex;flex-direction:column;background:var(--y-surface);color:var(--y-ink);border-radius:var(--y-r) var(--y-r) 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3);font:15px/1.45 var(--font);animation:yUp .28s ease-out}
+@media (min-width:700px){.y-back{align-items:center}.y-sheet{border-radius:var(--y-r)}}
+@keyframes yUp{from{transform:translateY(30px);opacity:0}}
+.y-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px}
+.y-head b{font-size:18px}
+.y-x{width:var(--y-tap);height:var(--y-tap);border:0;border-radius:50%;background:var(--y-surface2);color:var(--y-ink);font-size:16px;cursor:pointer}
+.y-tabs{display:flex;gap:6px;padding:4px 14px 10px}
+.y-tabs button{flex:1;min-height:40px;border:0;border-radius:999px;background:var(--y-surface2);color:var(--y-soft);font:700 14px var(--font);cursor:pointer}
+.y-tabs button.on{background:var(--y-accent);color:#fff}
+.y-body{overflow:auto;padding:4px 16px 18px;overscroll-behavior:contain}
+.y-day h3{margin:4px 0 2px;font-size:20px}.y-day p{margin:0 0 10px;color:var(--y-soft)}
+.y-tasks{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+.y-tasks li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--y-r2);background:#fff;box-shadow:0 1px 0 var(--y-line)}
+.y-tasks li>div{flex:1;display:flex;flex-direction:column}
+.y-tasks li small{color:var(--y-accent2);font-weight:700}
+.y-tasks li em{font-style:normal;font-size:12px;color:var(--y-soft)}
+.y-tasks li em.y-bonus{color:var(--y-gold);font-weight:700}
+.y-tasks li.done{opacity:.6}.y-tasks li.done span{text-decoration:line-through}
+.y-chk{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--y-accent);display:grid;place-items:center;color:#fff;font-weight:800}
+.y-tasks li.done .y-chk{background:var(--y-accent)}
+.y-btn{min-height:var(--y-tap);padding:0 16px;border:0;border-radius:var(--y-r2);background:var(--y-accent);color:#fff;font:700 14.5px var(--font);cursor:pointer;box-shadow:0 3px 0 var(--y-accent2)}
+.y-btn.ghost{background:var(--y-surface2);color:var(--y-ink);box-shadow:none;min-height:36px;font-size:13px;padding:0 10px}
+.y-body>.y-btn{width:100%;margin-top:6px}
+.y-live{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:var(--y-r2);background:var(--y-surface2);margin-bottom:10px;font-size:13.5px}
+.y-note{color:var(--y-soft);font-size:13.5px;margin:4px 0 10px}
+.y-light{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--y-r2);background:linear-gradient(135deg,#2b2140,#433060);color:#fff3e2;margin-bottom:10px}
+.y-light small{display:block;opacity:.8;font-size:12.5px}
+.y-lamp{flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0,#ffc061 calc(18% + var(--l)*30%),rgba(255,160,60,0) calc(40% + var(--l)*30%));box-shadow:0 0 calc(10px + var(--l)*30px) rgba(255,190,90,calc(.3 + var(--l)*.5));animation:yFlick 2.4s ease-in-out infinite}
+@keyframes yFlick{50%{filter:brightness(1.15)}}
+.y-body h4{margin:6px 0 8px;font-size:15px}.y-body h4 small{color:var(--y-soft);font-weight:600}
+.y-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-bottom:14px}
+.y-stamp{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 8px;border-radius:14px;border:2px dashed rgba(43,29,18,.18);color:var(--y-soft);text-align:center;min-height:84px}
+.y-stamp span{font-size:24px;line-height:1.2}
+.y-stamp small{font-size:11.5px;line-height:1.2}
+.y-stamp i{position:absolute;top:4px;inset-inline-end:6px;font-style:normal;font-size:9.5px;color:var(--y-accent2)}
+.y-stamp.on{border:2px solid rgba(192,99,46,.55);background:#fff;color:var(--y-ink);transform:rotate(-1.5deg)}
+.y-stamp.on:nth-child(2n){transform:rotate(1.2deg)}
+.y-map{width:100%;height:auto;display:block}
+.y-map-bg{fill:#e9dcc0;stroke:rgba(43,29,18,.12)}
+.y-road{fill:none;stroke:#d5b98d;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.y-m circle{fill:#cfc2a8;stroke:#fff;stroke-width:2}.y-m.on circle{fill:var(--y-accent)}
+.y-m text{font-size:11px;pointer-events:none}.y-m .y-ml{font:700 9px var(--font);fill:var(--y-ink)}
+.y-m{cursor:pointer}.y-m:focus{outline:none}.y-m:focus circle{stroke:var(--y-ink);stroke-width:3}
+.y-me{fill:#2f7cf6;stroke:#fff;stroke-width:3}
+.y-portals{display:flex;gap:8px;margin-top:10px}.y-portals .y-btn{flex:1}
+/* day card */
+.y-card{position:relative;overflow:hidden;width:min(400px,100%);padding:26px 22px 20px;border-radius:24px;background:var(--y-surface);color:var(--y-ink);text-align:center;font:15px/1.5 var(--font);box-shadow:0 20px 60px rgba(0,0,0,.4);animation:yUp .35s ease-out}
+.y-card h3{margin:6px 0 8px;font-size:22px}
+.y-card .y-stamps{font-size:30px;letter-spacing:4px;margin:6px 0}
+.y-card .y-gift{padding:8px 10px;border-radius:12px;background:var(--y-surface2)}
+.y-card .y-fine{font-size:12px;color:var(--y-soft)}
+.y-card .y-btn{width:100%;margin-top:8px}
+.y-rise{position:absolute;inset:-40% -20% auto;height:80%;background:radial-gradient(ellipse at 50% 100%,rgba(255,200,110,.55),rgba(255,200,110,0) 60%);animation:yRise 2.4s ease-out both;pointer-events:none}
+@keyframes yRise{from{transform:translateY(40%);opacity:0}}
+.y-btn:focus-visible,.y-tabs button:focus-visible,.y-x:focus-visible{outline:3px solid #2f7cf6;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.y-sheet,.y-card,.y-rise,#yWp .y-wp-dot,.y-lamp{animation:none}}
+/* the tracker owns the top-left; toasts and the presence line move below it */
+body.yatra .toast{top:calc(env(safe-area-inset-top,0px) + 122px)}
+body.yatra #presLine{top:calc(env(safe-area-inset-top,0px) + 118px)}
+/* four buttons in the places bar: tighter on phones, the book shows as an icon */
+@media (max-width:480px){#tabs.pm .pm-cat{padding:0 10px;gap:4px;font-size:13.5px}#tabs .y-bookbtn span{display:none}#tabs .y-bookbtn{flex:0 0 auto;padding:0 14px}}
+/* start screen: one calm screen, the rest under "More options" */
+#start .start-lead{margin:2px 0 4px;opacity:.92}
+#start .lang-field select{min-height:36px}
+#start .start-more{margin-top:2px;border-radius:14px;background:rgba(255,243,226,.06);border:1px solid var(--line);padding:0 12px}
+#start .start-more>summary{cursor:pointer;min-height:42px;display:flex;align-items:center;font-weight:600;opacity:.85;list-style:none}
+#start .start-more>summary::-webkit-details-marker{display:none}
+#start .start-more>summary::after{content:'▾';margin-inline-start:auto;opacity:.7}
+#start .start-more[open]>summary::after{content:'▴'}
+#start .start-more[open]{padding-bottom:10px}
+#start .start-more>*+*{margin-top:8px}
+#start #startGo{font-size:18px;min-height:52px}

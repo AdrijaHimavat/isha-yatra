@@ -4,7 +4,7 @@
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8766', OUT = process.env.OUT || '/tmp/claude-0/smoke/';
 require('fs').mkdirSync(OUT, {recursive: true});
-const CASES = [['en', 'Enter the grounds'], ['fa', null], ['hi', null], ['ja', null]];
+const CASES = [['en', 'Begin your Yatra'], ['fa', null], ['hi', null], ['ja', null]];
 (async () => {
   const b = await chromium.launch({args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader']});
   let bad = 0;
@@ -28,7 +28,7 @@ const CASES = [['en', 'Enter the grounds'], ['fa', null], ['hi', null], ['ja', n
       await p.waitForTimeout(1500); switched = await p.evaluate(() => document.querySelector('#startForm button.primary').textContent.trim() + ' | ' + document.documentElement.lang);
     }
     const kb = Object.fromEntries(Object.entries(bytes).map(([k, v]) => [k.replace(/^\//, ''), Math.round(v/1024)]));
-    const ok = !errs.length && (!expect || label === expect) && (L === 'en' || label !== 'Enter the grounds');
+    const ok = !errs.length && (!expect || label === expect) && (L === 'en' || label !== 'Begin your Yatra');
     if (!ok) bad++;
     console.log(L, ok ? 'OK' : 'FAIL', `ready ${ready} ms`, JSON.stringify({label, dir, switched, kb, errs}));
     await ctx.close();

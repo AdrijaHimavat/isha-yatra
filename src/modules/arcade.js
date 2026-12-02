@@ -328,6 +328,7 @@ function finish(onTime){ const h = G_.hero; G_.st = onTime ? 'win' : 'late'; G_.
   const want = Math.min(40, G_.coins) + (onTime ? 10 : 0) + G_.lotus*5, give = Math.max(0, Math.min(want, 120 - day.c)); day.c += give; save.lfsDay = day;
   const newBest = G_.score > (save.lfsBestScore || 0); if (newBest) save.lfsBestScore = G_.score; if (onTime && (!save.lfsBest || G_.t < save.lfsBest)) save.lfsBest = Math.round(G_.t*10)/10;
   persist(); if (give > 0) addCoins(give);
+  if (onTime && window.__YE) __YE('lfsWin', {stars});
   if (onTime) { Sound.bell(784, .1); setTimeout(() => Sound.bell(988, .08), 220); for (let i = 0; i < 120; i++) G_.parts.push({confetti: true, x: G_.cam + Math.random()*G_.VW, y: -10 - Math.random()*80, vx: (Math.random() - .5)*30, vy: 20 + Math.random()*40, c: ['#ffd35c', '#ff4fa3', '#7be0a5', '#8a5cff', '#ffa53a'][i % 5], t: 0, life: 4}); }
   else Sound.tone(392, 196, .6, .05, 'square');
   const coinLine = esc(tr('{n} coins', {n: give})) + (give < want ? ' · ' + esc(tr('daily coin limit reached')) : '');

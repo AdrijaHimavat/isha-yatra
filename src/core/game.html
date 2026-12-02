@@ -473,23 +473,25 @@ body.vy-faint::before{content:'';position:fixed;inset:0;z-index:20;pointer-event
     <div class="col">
     <h1><span data-i18n="Isha">Isha</span> <span class="acc" data-i18n="Yatra">Yatra</span></h1>
     <p class="msw-start" id="mswStart" hidden></p>
-    <p data-i18n="Walk the grounds at the foot of the Velliangiri Mountains. Sit in silence in the Dhyanalinga, light a lamp for Linga Bhairavi, take a dip in the kunds, ride the bullock cart and bow before Adiyogi.">Walk the grounds at the foot of the Velliangiri Mountains. Sit in silence in the Dhyanalinga, light a lamp for Linga Bhairavi, take a dip in the kunds, ride the bullock cart and bow before Adiyogi.</p>
-    <div class="field"><label for="langSel" data-i18n="Language">Language</label><select id="langSel"></select></div>
-    <div class="field"><label for="tzSel" data-i18n="Your time">Your time</label><select id="tzSel"></select></div>
+    <p class="start-lead" data-i18n="A seven-day pilgrimage at the foot of the Velliangiri Mountains. Walk, sit in silence, serve, and climb the seven hills.">A seven-day pilgrimage at the foot of the Velliangiri Mountains. Walk, sit in silence, serve, and climb the seven hills.</p>
+    <div class="field lang-field"><label for="langSel" data-i18n="Language">Language</label><select id="langSel"></select></div>
     <div class="field"><label for="nameIn" data-i18n="Your name">Your name</label><input id="nameIn" maxlength="14" placeholder="e.g. Meera" data-i18n-ph="e.g. Meera" autocomplete="off"></div>
     <div class="field"><span class="lbl" data-i18n="Character">Character</span><div class="seg" id="genderSeg"><button type="button" data-v="f" data-i18n="Female">Female</button><button type="button" data-v="m" data-i18n="Male">Male</button><button type="button" data-v="gf"><span data-i18n="Goddess">Goddess</span></button><button type="button" data-v="gm"><span data-i18n="God">God</span></button></div></div>
     <div class="field"><span class="lbl" data-i18n="Skin tone">Skin tone</span><div class="seg" id="skinSeg"></div></div>
     <div class="field"><span class="lbl" data-i18n="Outfit">Outfit</span><div class="seg" id="styleSeg"></div></div>
     <div class="field"><span class="lbl" id="clothLbl">Saree colour</span><div class="seg" id="clothSeg"></div></div>
+    <button class="primary" type="submit" id="startGo"><span id="startGoT">Begin your Yatra</span></button>
+    <button type="button" id="acctStart" class="linkbtn">☁️ <span id="acctStartTxt"></span></button>
+    <details class="start-more"><summary data-i18n="More options">More options</summary>
+    <div class="field"><label for="tzSel" data-i18n="Your time">Your time</label><select id="tzSel"></select></div>
     <div class="field"><span class="lbl" data-i18n="Accessory">Accessory</span><div class="seg" id="accSeg"></div></div>
     <button type="button" id="fileBtn" class="linkbtn">Use my own music file instead of Shambho</button>
     <input id="fileIn" type="file" accept="audio/*" hidden>
     <p class="start-gp">🙏 <span data-i18n="Every morning at 5:30 AM (your own time): Guru Pooja with Sadhguru on the screen in front of Adiyogi">Every morning at 5:30 AM (your own time): Guru Pooja with Sadhguru on the screen in front of Adiyogi</span></p>
     <p class="start-gp">🪔 <span data-i18n="Every evening 6:20–6:30 PM (your own time): Presence Time with Sadhguru. Everyone sits with closed eyes.">Every evening 6:20–6:30 PM (your own time): Presence Time with Sadhguru. Everyone sits with closed eyes.</span></p>
-    <button type="button" id="acctStart" class="linkbtn">☁️ <span id="acctStartTxt"></span></button>
-    <button class="primary" type="submit" data-i18n="Enter the grounds">Enter the grounds</button>
     <button type="button" id="donateBtn" class="linkbtn">🧡 <span data-i18n="Support this game">Support this game</span></button>
     <p class="fine start-thanks" id="startThanks"></p>
+    </details>
     <p class="fine" data-i18n="An unofficial fan-made game, not affiliated with the Isha Foundation. Places are simplified. On a computer: WASD or arrow keys to walk, drag the mouse to look around.">An unofficial fan-made game, not affiliated with the Isha Foundation. Places are simplified. On a computer: WASD or arrow keys to walk, drag the mouse to look around.</p>
   </div>
   </form>
@@ -2851,12 +2853,12 @@ const Net = {
   push(force){
     if (this.state !== 'live') return; const a = player.a, p = a.g.position;
     const pose = player.riding ? 'sit' : a.pose, st = a.staff.visible ? 1 : 0;
-    const pres = {v: 1, n: save.name || 'Pilgrim', l: this.look(), x: Math.round(p.x*100)/100, z: Math.round(p.z*100)/100, r: Math.round(a.ry*100)/100, p: pose, s: st, h: a.handKind || 0};
+    const pres = {v: 1, n: save.name || 'Pilgrim', l: this.look(), x: Math.round(p.x*100)/100, z: Math.round(p.z*100)/100, r: Math.round(a.ry*100)/100, p: pose, s: st, h: a.handKind || 0, L: window.__yatraL ? __yatraL() : 0};
     if (window.__saAway) __saAway(pres);
     const key = JSON.stringify(pres);
     if (!force && key === this.sent) return; this.sent = key;
     if (this.mode === 'room' && Priv.pub) pres.k = Priv.pub;
-    if (this.mode === 'cloud') { if (this.cl) { this.cl.hb = 0; this.cl.hbAt = performance.now(); this.cl.ch.send({type: 'broadcast', event: 'st', payload: {i: this.cl.id, x: pres.x, z: pres.z, r: pres.r, p: pres.p, s: pres.s, h: pres.h}}).catch(() => {}); } return; }
+    if (this.mode === 'cloud') { if (this.cl) { this.cl.hb = 0; this.cl.hbAt = performance.now(); this.cl.ch.send({type: 'broadcast', event: 'st', payload: {i: this.cl.id, x: pres.x, z: pres.z, r: pres.r, p: pres.p, s: pres.s, h: pres.h, L: pres.L}}).catch(() => {}); } return; }
     this.room.presence(pres).catch(() => {});
   },
   sync(ch){
@@ -2883,6 +2885,7 @@ const Net = {
     r.q = !!pr.q; r.tx = num(pr.x, -140, 140); r.tz = num(pr.z, -120, 160); r.tr = num(pr.r, -50, 50);
     r.pose = (typeof pr.p === 'string' && POSES[pr.p]) ? pr.p : 'idle';
     r.staff = !!pr.s; r.hand = ['banana', 'leaves', 'hoe', 'bucket', 'plate'].includes(pr.h) ? pr.h : null;
+    r.L = num(pr.L, 0, 12) | 0;
     if (r.lk !== lk || r.name !== name) {
       const prev = r.a; r.name = name; r.lk = lk;
       const pal = CLOTHES[look[0]], c = pal[look[4] % pal.length];
@@ -2892,6 +2895,7 @@ const Net = {
       else { r.a.g.position.set(r.tx, heightAt(r.tx, r.tz), r.tz); r.a.ry = r.a.g.rotation.y = r.tr; }
       const lab = makeLabel('🟢 ' + name, false); r.a.g.add(lab);
     }
+    if (r.a && window.__yatraAura) __yatraAura(r.a.g, r.L);   // other pilgrims' inner light
     const m = pr.m && typeof pr.m === 'object' ? pr.m : null;
     if (m && typeof m.i === 'number' && m.i !== r.msg) {
       const firstSight = fresh;
@@ -3735,6 +3739,7 @@ function cloudSave(now){
 }
 window.__cloudSave = () => cloudSave(false);
 function adopt(srv){  // progress from the account replaces this device's, then the game restarts with it
+  if (window.__yatraMerge) srv.yatra = __yatraMerge(save.yatra, srv.yatra);   // keep the Yatra progress from both devices
   for (const k of Object.keys(save)) if (!(k in srv) && k !== 'lang' && k !== 'vol') delete save[k];
   Object.assign(save, srv); try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (_) {}
   try { sessionStorage.setItem('iy-adopted', '1'); } catch (_) {}
