@@ -77,7 +77,9 @@ def main():
     b = html.encode()
     game = f'game-{h8(b)}.html'
     open(os.path.join(out, game), 'wb').write(b)
-    idx = tpl.replace('__GAME__', '/' + game).replace('__I18N_FILES__', json.dumps(files, separators=(',', ':')))
+    langs = json.loads(re.search(r'const LANGS = (\[.*?\]);', html).group(1))
+    codes = [c for c, _ in langs]
+    idx = tpl.replace('__GAME__', '/' + game).replace('__I18N_FILES__', json.dumps(files, separators=(',', ':'))).replace('__LANGS__', json.dumps(codes))
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(idx)
     sizes = sorted(os.path.getsize(os.path.join(out, f.lstrip('/'))) for f in files.values())
     print('release build:', game, len(b), 'bytes;', len(files), 'languages, pack size', sizes[0], '…', sizes[-1], 'bytes')

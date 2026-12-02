@@ -586,18 +586,33 @@ body.vy-faint::before{content:'';position:fixed;inset:0;z-index:20;pointer-event
 <div id="photoBox" hidden><div class="pb-card"><img id="photoImg" alt=""><p id="photoHint" data-i18n="Long-press the photo to save it">Long-press the photo to save it</p><div class="pb-row"><button id="photoSave" class="primary" data-i18n="Save photo">Save photo</button><button id="photoClose" class="pb-close" data-i18n="Close">Close</button></div></div></div>
 <div id="flash"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/vendor/three-r128.min.js"></script>
+<script>window.THREE || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');</script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
-/* ---------- languages ---------- */
+/* ---------- languages ----------
+   Release builds ship one language at a time: the loader (index.html) fetches the player's language pack
+   and passes it in window.__I18N_PRE (block index → strings) with window.__I18N_L; other languages are
+   fetched on demand from window.__I18N_FILES when the player switches. Dev builds (--inline) embed all. */
+const I18N_PRE = window.__I18N_PRE || null, I18N_L = window.__I18N_L || 'en', I18N_FILES = window.__I18N_FILES || {};
+const __I18NB = k => (I18N_PRE && I18N_PRE[k]) ? {[I18N_L]: I18N_PRE[k]} : {};
+const I18N_P = {};
+function i18nEnsure(l){
+  if (l === 'en' || l === I18N_L || !I18N_FILES[l]) return Promise.resolve();
+  return I18N_P[l] || (I18N_P[l] = fetch(I18N_FILES[l]).then(r => { if (!r.ok) throw 0; return r.json(); }).then(p => {
+    const d = {}; Object.keys(p).sort((a, b) => a - b).forEach(k => Object.assign(d, p[k]));
+    I18N[l] = Object.assign(d, I18N[l] || {});
+  }).catch(() => { setTimeout(() => { delete I18N_P[l]; }, 30000); }));
+}
 const I18N = __I18N_core-00__;
 const LANGS = [["en", "English"], ["hi", "हिन्दी"], ["bn", "বাংলা"], ["mr", "मराठी"], ["gu", "ગુજરાતી"], ["pa", "ਪੰਜਾਬੀ"], ["ta", "தமிழ்"], ["te", "తెలుగు"], ["kn", "ಕನ್ನಡ"], ["ml", "മലയാളം"], ["ur", "اردو"], ["ne", "नेपाली"], ["vi", "Tiếng Việt"], ["id", "Bahasa Indonesia"], ["th", "ไทย"], ["zh", "中文"], ["ja", "日本語"], ["ko", "한국어"], ["ru", "Русский"], ["uk", "Українська"], ["pl", "Polski"], ["de", "Deutsch"], ["nl", "Nederlands"], ["fr", "Français"], ["es", "Español"], ["pt", "Português"], ["it", "Italiano"], ["tr", "Türkçe"], ["ar", "العربية"], ["fa", "فارسی"], ["sa", "संस्कृतम्"]];
 let lang = 'en';
 /* ---------- supporters: add new names to `thanks` when donations arrive (first goal of $100 reached 2026-11-18, $151.5 raised) ---------- */
 const FUND = {thanks: ['Farid', 'Adam', 'Shiva Kumar', 'Riddhi', 'Narendra', 'Mr Rayavarpu']};
 const RTL = new Set(['ar', 'fa', 'ur']);
-function tr(key, vars){ let t = (I18N[lang] && I18N[lang][key]) || key; if (vars) for (const k in vars) t = t.split('{' + k + '}').join(vars[k]); return t; }
+function tr(key, vars){ if (lang !== 'en' && lang !== I18N_L && I18N_FILES[lang] && !I18N_P[lang]) i18nEnsure(lang).then(() => applyLang());
+  let t = (I18N[lang] && I18N[lang][key]) || key; if (vars) for (const k in vars) t = t.split('{' + k + '}').join(vars[k]); return t; }
 const rand = (a,b) => a + Math.random()*(b-a);
 const pick = arr => arr[Math.floor(Math.random()*arr.length)];
 const KEY = 'isha-yatra-v2';
@@ -3794,7 +3809,8 @@ $('#upiCopy').addEventListener('click', async () => { const b = $('#upiCopy'), i
   b.textContent = tr(ok ? 'Copied!' : 'Copy'); setTimeout(() => { b.textContent = tr('Copy'); }, 1800); });
 $('#donateBox').addEventListener('click', e => { if (e.target.id === 'donateBox') closeDonate(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#donateBox').hidden) closeDonate(); });
-function setLang(l){ lang = l; save.lang = l; persist(); applyLang(); if (window.__pvName) __pvName(); }
+function setLang(l){ lang = l; save.lang = l; persist(); applyLang(); if (window.__pvName) __pvName();
+  i18nEnsure(l).then(() => { if (lang !== l) return; applyLang(); if (window.__pvName) __pvName(); }); }
 { const opts = LANGS.map(([c, n]) => `<option value="${c}">${n}</option>`).join(''); $('#langSel').innerHTML = opts; $('#langSel2').innerHTML = opts; }
 $('#langSel').addEventListener('change', e => setLang(e.target.value));
 $('#langSel2').addEventListener('change', e => setLang(e.target.value));
