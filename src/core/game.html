@@ -595,6 +595,20 @@ const $ = s => document.querySelector(s);
    Release builds ship one language at a time: the loader (index.html) fetches the player's language pack
    and passes it in window.__I18N_PRE (block index → strings) with window.__I18N_L; other languages are
    fetched on demand from window.__I18N_FILES when the player switches. Dev builds (--inline) embed all. */
+const BUILD = '__BUILD__';
+/* ---------- errors: report them, keep the game running ---------- */
+const ERRS = {n: 0, seen: new Set()};
+function reportErr(e, where){
+  try {
+    const msg = String(e && e.message || e).slice(0, 300), stack = String(e && e.stack || '').split('\n').slice(0, 3).join(' | ').slice(0, 400);
+    const k = where + '|' + msg; if (ERRS.seen.has(k)) return; ERRS.seen.add(k);
+    console.error('[isha-yatra]', where, e);
+    if (++ERRS.n <= 8 && window.__errSink) window.__errSink({where, msg, stack, lang, v: BUILD});
+  } catch (_) {}
+}
+window.__reportErr = reportErr;
+addEventListener('error', ev => reportErr(ev.error || ev.message, 'window'));
+addEventListener('unhandledrejection', ev => reportErr(ev.reason, 'promise'));
 const I18N_PRE = window.__I18N_PRE || null, I18N_L = window.__I18N_L || 'en', I18N_FILES = window.__I18N_FILES || {};
 const __I18NB = k => (I18N_PRE && I18N_PRE[k]) ? {[I18N_L]: I18N_PRE[k]} : {};
 const I18N_P = {};
@@ -629,7 +643,7 @@ const CLOTHES = {
 };
 
 /* ---------- renderer / scene ---------- */
-const renderer = new THREE.WebGLRenderer({antialias:true});
+const renderer = new THREE.WebGLRenderer({antialias: (devicePixelRatio || 1) < 2});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
@@ -668,6 +682,14 @@ scene.add(sun, sun.target);
 
 const matCache = {};
 const M = c => matCache[c] || (matCache[c] = new THREE.MeshLambertMaterial({color:c}));
+// frees what an object owns on the GPU (geometries, its own materials, label textures); shared cached materials stay
+function disposeObj(root){
+  const shared = new Set(Object.values(matCache));
+  root.traverse(n => {
+    if (n.geometry) n.geometry.dispose();
+    for (const m of n.material ? [].concat(n.material) : []) { if (shared.has(m)) continue; if (m.map) m.map.dispose(); m.dispose(); }
+  });
+}
 const add = (parent, geo, mat, x=0, y=0, z=0, cast=true) => {
   const m = new THREE.Mesh(geo, mat); m.position.set(x,y,z); m.castShadow = cast; m.receiveShadow = true; parent.add(m); return m;
 };
@@ -2866,7 +2888,7 @@ const Net = {
       const pal = CLOTHES[look[0]], c = pal[look[4] % pal.length];
       r.a = makeAvatar({gender: look[0], style: look[2], skin: look[1] ? DIVINE_SKIN : SKINS[look[3]], body: c.body, sash: c.sash, pant: 0xefe9dc, divine: !!look[1], acc: look[5]});
       r.a.robeAuto = true;
-      if (prev) { r.a.g.position.copy(prev.g.position); r.a.ry = r.a.g.rotation.y = prev.ry; if (r.bubble) { prev.g.remove(r.bubble); r.a.g.add(r.bubble); } scene.remove(prev.g); }
+      if (prev) { r.a.g.position.copy(prev.g.position); r.a.ry = r.a.g.rotation.y = prev.ry; if (r.bubble) { prev.g.remove(r.bubble); r.a.g.add(r.bubble); } scene.remove(prev.g); disposeObj(prev.g); }
       else { r.a.g.position.set(r.tx, heightAt(r.tx, r.tz), r.tz); r.a.ry = r.a.g.rotation.y = r.tr; }
       const lab = makeLabel('🟢 ' + name, false); r.a.g.add(lab);
     }
@@ -2881,10 +2903,10 @@ const Net = {
   remove(id){
     const r = this.remotes.get(id); if (!r) return;
     Priv.gone(id);
-    if (r.a) scene.remove(r.a.g);
+    if (r.a) { scene.remove(r.a.g); disposeObj(r.a.g); }
     this.remotes.delete(id); presence(tr('{name} left', {name: r.name}));
   },
-  clear(){ for (const id of [...this.remotes.keys()]) { const r = this.remotes.get(id); Priv.gone(id); if (r.a) scene.remove(r.a.g); this.remotes.delete(id); } },
+  clear(){ for (const id of [...this.remotes.keys()]) { const r = this.remotes.get(id); Priv.gone(id); if (r.a) { scene.remove(r.a.g); disposeObj(r.a.g); } this.remotes.delete(id); } },
   add(e){
     if (e.name && !e.me && MUTED.has(e.name)) return;
     this.log.push(e); if (this.log.length > 60) this.log.shift();
@@ -3277,18 +3299,18 @@ function refreshUI(){
   if (window.__aboutSync) __aboutSync(z);
   $('#placeName').textContent = name; $('#placeInfo').textContent = info;
   $('#placeChip').classList.toggle('riding', !!player.riding || !!(nearStall && !player.sitting));
-  if (window.__hubUI) { const o = __hubUI(primary, sec); if (o) { ({primary, sec} = o); name = o.name; info = o.info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } }
-  if (window.__mgUI) { const o = __mgUI(primary, sec); if (o) { ({primary, sec} = o); name = o.name; info = o.info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } }
-  if (window.__akUI) { const o = __akUI(primary, sec); if (o) { ({primary, sec} = o); name = o.name; info = o.info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } }
-  if (window.__tohUI) { const o = __tohUI(primary, sec); if (o) { ({primary, sec} = o); name = o.name; info = o.info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } }
-  if (window.__saUI) { const o = __saUI(primary, sec); if (o) { ({primary, sec} = o); name = o.name || name; info = o.info || info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } }
-  if (window.__jrUI) { const o = __jrUI(primary, sec); if (o) { ({primary, sec} = o); name = o.name; info = o.info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } }
-  if (window.__vyUI) { const o = __vyUI(z, primary, sec, name, info); if (o) { ({primary, sec, name, info} = o); $('#placeName').textContent = name; $('#placeInfo').textContent = info; } }
+  if (window.__hubUI) try { const o = __hubUI(primary, sec); if (o) { ({primary, sec} = o); name = o.name; info = o.info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } } catch (e) { reportErr(e, 'ui:__hubUI'); }
+  if (window.__mgUI) try { const o = __mgUI(primary, sec); if (o) { ({primary, sec} = o); name = o.name; info = o.info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } } catch (e) { reportErr(e, 'ui:__mgUI'); }
+  if (window.__akUI) try { const o = __akUI(primary, sec); if (o) { ({primary, sec} = o); name = o.name; info = o.info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } } catch (e) { reportErr(e, 'ui:__akUI'); }
+  if (window.__tohUI) try { const o = __tohUI(primary, sec); if (o) { ({primary, sec} = o); name = o.name; info = o.info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } } catch (e) { reportErr(e, 'ui:__tohUI'); }
+  if (window.__saUI) try { const o = __saUI(primary, sec); if (o) { ({primary, sec} = o); name = o.name || name; info = o.info || info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } } catch (e) { reportErr(e, 'ui:__saUI'); }
+  if (window.__jrUI) try { const o = __jrUI(primary, sec); if (o) { ({primary, sec} = o); name = o.name; info = o.info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } } catch (e) { reportErr(e, 'ui:__jrUI'); }
+  if (window.__vyUI) try { const o = __vyUI(z, primary, sec, name, info); if (o) { ({primary, sec, name, info} = o); $('#placeName').textContent = name; $('#placeInfo').textContent = info; } } catch (e) { reportErr(e, 'ui:__vyUI'); }
   if (PRES.on && !player.sitting && !player.riding) { primary = B_('🙏 Sit with closed eyes', 'presSit'); }
   const pb = $('#primary'), pl = $('#primaryLink');
   if (primary.href) { pb.hidden = true; pl.hidden = false; pl.href = primary.href; pl.textContent = primary.label; }
   else { pl.hidden = true; pb.hidden = false; pb.textContent = primary.label; pb.dataset.act = primary.fn; }
-  $('#secondary').innerHTML = sec.map(b => `<button data-act="${b.fn}">${b.label}</button>`).join('');
+  { const html = sec.map(b => `<button data-act="${b.fn}">${b.label}</button>`).join(''), el = $('#secondary'); if (el.__h !== html) { el.__h = html; el.innerHTML = html; } }
   $('#stats').textContent = tr('Lamps {a} · Flowers {b} · Dips {c} · Meditation {d} min', {a:save.lamps, b:save.flowers, c:save.dips, d:Math.floor(save.medSec/60)}) + ' · ' + tr('Meals {m} · Coins {c} · Cows fed {f}', {m:save.meals || 0, c:save.coins || 0, f:save.fed || 0});
   $('#coins').textContent = save.coins || 0; $('#coinChip').hidden = !(save.coins > 0 || z === 'farm');
   $('#vignette').classList.toggle('on', !!(player.sitting && (z === 'dhyana' || z === 'adiyogi')));
@@ -3688,6 +3710,8 @@ $('#tzBox').addEventListener('click', e => { if (e.target.id === 'tzBox') $('#tz
 /* ---------- small helper for the game's database functions ---------- */
 const RPC = (fn, body, keep) => fetch(SB.url + '/rest/v1/rpc/' + fn, {method: 'POST', keepalive: !!keep, headers: {apikey: SB.key, 'Content-Type': 'application/json'}, body: JSON.stringify(body)})
   .then(r => r.ok ? r.json() : null).catch(() => null);
+// uncaught errors go to a small, rate-limited log (no personal data) so problems on players' devices can be found
+window.__errSink = e => { try { if (/localhost|127\.0\.0\.1/.test(location.host)) return; RPC('client_error', {p: e}, true); } catch (_) {} };
 
 /* ---------- accounts: username + password; progress is mirrored to the cloud ---------- */
 const ACCT = {token: null, name: null, tm: 0, syncedAt: 0, mode: 'up', busy: false};
@@ -3833,7 +3857,8 @@ $('#startForm').addEventListener('submit', async e => {
   npcs.forEach(n => n.a.g.add(makeLabel(n.name, false))); if (window.__guideLabel) __guideLabel();
   started = true; zone = null;
   cam.yaw = 0; cam.pitch = .3; cam.dist = 9;
-  toast(tr('Welcome, {name}. Adiyogi is behind you.', {name: save.name}));
+  let back = false; try { back = !!(window.__restorePos && __restorePos()); } catch (err) { reportErr(err, 'restorePos'); }
+  toast(back ? tr('Welcome back, {name}.', {name: save.name}) : tr('Welcome, {name}. Adiyogi is behind you.', {name: save.name}));
   if (mswText()) toast(mswText());
   toast(tr(matchMedia('(pointer: fine)').matches ? 'WASD to walk · drag to look around · click the ground to walk there' : 'Use the joystick, or tap the ground to walk there'));
 });
@@ -3843,8 +3868,34 @@ const clock = new THREE.Clock();
 let medSave = 0, lookUp = 0, kundWarn = -9;
 const photoV = new THREE.Vector3();
 const tmp = new THREE.Vector3(), camRay = new THREE.Raycaster(), camDir = new THREE.Vector3();
+// module hooks run every frame; a hook that keeps failing is switched off instead of freezing the game
+const HOOKS = {};
+function safeHook(name, f, a, b){
+  const h = HOOKS[name] || (HOOKS[name] = {n: 0, t0: 0, off: false});
+  if (h.off) return;
+  try { f(a, b); } catch (e) {
+    reportErr(e, 'hook:' + name); const now = performance.now();
+    if (now - h.t0 > 10000) { h.t0 = now; h.n = 0; }
+    if (++h.n >= 5) { h.off = true; console.warn('[isha-yatra] hook switched off:', name); }
+  }
+}
+const SCENE_HIDDEN = new Set(); window.__hideScene = (why, on) => { if (on) SCENE_HIDDEN.add(why); else SCENE_HIDDEN.delete(why); };
+const COVER_FULL = '#lfs:not([hidden]),.mg-book:not([hidden]),.mg-end:not([hidden]),.vyr:not([hidden]),#vySleep:not([hidden]),#jr:not([hidden])';
+const COVER_SOFT = '.hub-back:not([hidden]),#akPan:not([hidden]),#saPan:not([hidden]),#tohPan:not([hidden]),.vyb-back:not([hidden]),#photoBox:not([hidden]),#donateBox:not([hidden]),#tzBox:not([hidden]),#askBox:not([hidden]),#infoBox:not([hidden]),#gpBox:not([hidden]),#dressBox:not([hidden]),#vyShop:not([hidden]),#vyIntro:not([hidden])';
+const COVER = {mode: 0, next: 0, last: 0};
+function coverCheck(){   // real time, so slow devices pause just as quickly
+  const now = performance.now(); if (now < COVER.next) return; COVER.next = now + 400; COVER.mode = 0;
+  const shown = el => { const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > .5; };
+  for (const el of document.querySelectorAll(COVER_FULL)) if (shown(el)) { COVER.mode = 2; return; }
+  for (const el of document.querySelectorAll(COVER_SOFT)) if (shown(el)) { COVER.mode = 1; return; }
+}
+const netUpd = (a, b) => Net.update(a, b);
+const TICKS = [['vy', '__vyTick'], ['jr', '__jrTick'], ['lv', '__lvTick'], ['sa', '__saTick'], ['toh', '__tohTick'], ['ak', '__akTick'], ['mg', '__mgTick'], ['vyfix', '__vyfixTick'], ['hub', '__hubTick'], ['yatra', '__yatraTick']];
 function frame(){
   requestAnimationFrame(frame);
+  try { frameBody(); } catch (e) { reportErr(e, 'frame'); try { renderer.render(scene, camera); } catch (_) {} }
+}
+function frameBody(){
   const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
   const pa = player.a, pp = pa.g.position;
 
@@ -3907,17 +3958,9 @@ function frame(){
   separateBodies();
   for (const n of npcs) animAvatar(n.a, dt, t);
   animAvatar(pa, dt, t);
-  if (window.__vyTick) __vyTick(dt, t);
-  if (window.__jrTick) __jrTick(dt, t);
-  if (window.__lvTick) __lvTick(dt, t);
-  if (window.__saTick) __saTick(dt, t);
-  if (window.__tohTick) __tohTick(dt, t);
-  if (window.__akTick) __akTick(dt, t);
-  if (window.__mgTick) __mgTick(dt, t);
-  if (window.__vyfixTick) __vyfixTick();
-  if (window.__hubTick) __hubTick(dt, t);
-  if (window.__tourTick && !PRES.on) __tourTick(dt, t); else if (PRES.on && window.__tour) animAvatar(__tour.guide, dt, t);
-  updateWorld(dt, t); Net.update(dt, t);
+  for (const [n, k] of TICKS) { const f = window[k]; if (f) safeHook(n, f, dt, t); }
+  if (window.__tourTick && !PRES.on) safeHook('tour', __tourTick, dt, t); else if (PRES.on && window.__tour) animAvatar(__tour.guide, dt, t);
+  updateWorld(dt, t); safeHook('net', netUpd, dt, t);
 
   for (const f of flames){
     if (!f.visible) continue; const u = f.userData;
@@ -3953,8 +3996,6 @@ function frame(){
       camera.position.set(D.x + Math.sin(ac)*rc, hc, D.z + Math.cos(ac)*rc); target.set(pp.x + (D.x - pp.x)*.55, 1.1, pp.z + (D.z - pp.z)*.55); } }
   else domeYaw0 = null;
   window.__viewYaw = Math.atan2(camera.position.x - target.x, camera.position.z - target.z);
-  if (false){ let k = 0; while (k++ < 20){ const r = Math.hypot(camera.position.x-D.x, camera.position.z-D.z); const hMax = .72*Math.sqrt(Math.max(0, R*R - r*r)) - .8;
-      if (r < R - 1.3 && camera.position.y < hMax) break; d *= .88; setCam(d); } }
   const minY = Math.max(heightAt(camera.position.x, camera.position.z) + .6, inPool(camera.position) ? -1.0 : .4);
   if (camera.position.y < minY) camera.position.y = minY;
   if (inside) { camera.lookAt(target); } else if (camBlockers.length) { camRay.set(target, camDir.subVectors(camera.position, target).normalize()); camRay.far = d;
@@ -3962,8 +4003,8 @@ function frame(){
   pa.g.visible = !(inside && player.sitting);
   if (!inside) target.y += lookUp + .45 + (pp.x > 1000 ? 1.5 : 0);
   camera.lookAt(target);
-  if (window.__vyCam) __vyCam(camera);
-  if (window.__mgCam) __mgCam(camera);
+  if (window.__vyCam) safeHook('vyCam', __vyCam, camera);
+  if (window.__mgCam) safeHook('mgCam', __mgCam, camera);
   if (dsWatch && player.sitting && !photo) dsCam(pp);
   if (photo) { photo.t += dt; const h = heightAt(photo.look.x, photo.look.z);
     camera.position.lerp(photoV.set(photo.camP.x, h + 1.7, photo.camP.z), Math.min(1, photo.t*2.5)); camera.lookAt(photo.look.x, h + 1.15, photo.look.z); }
@@ -3973,7 +4014,11 @@ function frame(){
   if (innerWidth !== lastW || innerHeight !== lastH) { lastW = innerWidth; lastH = innerHeight; renderer.setSize(innerWidth, innerHeight); fitCam(); }
   sun.position.set(pp.x + 55, 85, pp.z + 35); sun.target.position.set(pp.x, 0, pp.z);
   updateRoofs();
-  if (!window.__lfsOn) renderer.render(scene, camera);
+  coverCheck();
+  const nowR = performance.now();
+  if (window.__lfsOn || SCENE_HIDDEN.size || COVER.mode === 2) { /* hidden behind a full-screen panel: skip drawing */ }
+  else if (COVER.mode === 1 && nowR - COVER.last < 66) { /* behind a see-through panel: about 15 fps is plenty */ }
+  else { COVER.last = nowR; renderer.render(scene, camera); }
   if (photo && !photo.snapped && photo.t > 1.8) { photo.snapped = true; const url = renderer.domElement.toDataURL('image/jpeg', .92); flash(); Sound.bell(1100, .08); showPhoto(url);
     const ph = photo; setTimeout(() => { ph.pk.photo = false; if (photo === ph) photo = null; }, 700); }
 }
@@ -4623,7 +4668,7 @@ window.__vyResolve = p => { const q = VY.nearest(p.x, p.z); if (!q) return;
   }
   for (let r = 0; r < rows - 1; r++) for (let c = 0; c < ncol - 1; c++) { const a = r*ncol + c, b = a + 1, d = a + ncol, e = d + 1; idx.push(a, d, b, b, d, e); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(clr, 3)); g.setIndex(idx); g.computeVertexNormals();
-  const ground = new THREE.Mesh(g, new THREE.MeshLambertMaterial({vertexColors: true})); ground.receiveShadow = true; scene.add(ground); camBlockers.push(ground);
+  const ground = new THREE.Mesh(g, new THREE.MeshLambertMaterial({vertexColors: true})); ground.receiveShadow = true; scene.add(ground);
   // trees, bamboo and rocks (instanced)
   const dummy = new THREE.Object3D(), place_ = (im, list) => { list.forEach((m, k) => { dummy.position.set(m[0], m[1], m[2]); dummy.rotation.set(0, m[4] || 0, 0); dummy.scale.set(m[3], m[3]*(m[5] || 1), m[3]); dummy.updateMatrix(); im.setMatrixAt(k, dummy.matrix); }); im.castShadow = true; scene.add(im); };
   let seed = 3; const rnd = () => (seed = (seed*16807) % 2147483647)/2147483647;

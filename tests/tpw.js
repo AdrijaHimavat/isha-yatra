@@ -8,7 +8,7 @@ const L = process.env.L || 'en', OUT = '/tmp/claude-0/mango/arc2/'; require('fs'
   await p.addInitScript(l => localStorage.setItem('isha-yatra-v2', JSON.stringify({lang: l, name: 'Meera', gender: 'f', coins: 50, owned: [], grand: 1})), L);
   await p.route('https://cdnjs.cloudflare.com/**', r => r.fulfill({ path: '/tmp/claude-0/three/package/build/three.min.js', contentType: 'application/javascript' }));
   await p.route(/supabase\.co\/(rest|realtime|functions)|wss:|youtube|\/api\//, r => r.abort());
-  await p.goto('http://localhost:8765/rec59.html'); await p.waitForTimeout(2500);
+  await p.goto((process.env.BASE || 'http://localhost:8766') + '/index-rec.html'); await p.waitForTimeout(2500);
   await p.fill('#nameIn', 'Meera'); await p.click('#startForm button.primary'); await p.waitForTimeout(3500);
   const shot = n => p.screenshot({path: OUT + L + '_p' + n + '.png'});
   const ev = f => p.evaluate(f);

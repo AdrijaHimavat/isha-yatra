@@ -74,8 +74,10 @@ def main():
     out = a[a.index('--out') + 1] if '--out' in a else ROOT
     html, files = split(html, out)
     tpl = rd('index.template.html')
+    hid = h8(html.encode())
+    html = html.replace("'__BUILD__'", f"'{hid}'")
     b = html.encode()
-    game = f'game-{h8(b)}.html'
+    game = f'game-{hid}.html'
     open(os.path.join(out, game), 'wb').write(b)
     langs = json.loads(re.search(r'const LANGS = (\[.*?\]);', html).group(1))
     codes = [c for c, _ in langs]

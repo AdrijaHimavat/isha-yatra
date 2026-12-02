@@ -120,9 +120,12 @@ const QL = {level: 'high', auto: 'high', frames: 0, time: 0, decided: false,
     const sh = l !== 'low'; if (renderer.shadowMap.enabled !== sh) { renderer.shadowMap.enabled = sh; scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => m.needsUpdate = true); }); }
     if (sun.shadow && sun.shadow.mapSize) { const s = l === 'high' ? 2048 : 1024; if (sun.shadow.mapSize.x !== s && sh) { sun.shadow.mapSize.set(s, s); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } } }
     try { renderer.setSize(innerWidth, innerHeight, false); } catch (_) {} } };
-function qualityTick(dt){ if (QL.decided || save.lv.quality !== 'auto') return; QL.frames++; QL.time += dt; if (QL.time < 12) return; QL.decided = true;
-  const fps = QL.frames/QL.time; QL.auto = fps < 24 ? 'low' : fps < 40 ? 'medium' : 'high'; if (QL.auto !== QL.level) QL.apply(QL.auto); }
+// phones, small-memory devices and very dense screens start at medium (and Auto never raises them to high)
+const QL_LIGHT = (() => { try { return matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) <= 4 || (devicePixelRatio || 1) > 2; } catch (_) { return false; } })();
+function qualityTick(dt){ if (QL.decided || save.lv.quality !== 'auto') return; if (dt > .2) return; QL.frames++; QL.time += dt; if (QL.time < 6) return; QL.decided = true;
+  const fps = QL.frames/QL.time; QL.auto = fps < 24 ? 'low' : (fps < 40 || QL_LIGHT) ? 'medium' : 'high'; if (QL.auto !== QL.level) QL.apply(QL.auto); }
 if (save.lv.quality !== 'auto') QL.apply(save.lv.quality);
+else if (QL_LIGHT) { QL.auto = 'medium'; QL.apply('medium'); }
 
 /* ---------- the clock shows today's (simulated) weather ---------- */
 const _rc = renderClock; renderClock = function(){ _rc(); const c = $('#clockChip'); if (c && inAshram() && save.lv.weather) { const h = localHour(), night = h > 18.6 || h < 5.6; c.textContent += ' ' + (night && (W.kind === 'clear' || W.kind === 'clouds') ? '🌙' : WICON[W.kind]); } };
