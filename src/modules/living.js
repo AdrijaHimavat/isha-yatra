@@ -111,7 +111,12 @@ function bellTick(dt){ if ((bellT -= dt) > 0) return; bellT = 240 + Math.random(
   const w = document.createElement('label'); w.className = 'lv-row'; w.innerHTML = `<input type="checkbox" id="lvWx"${save.lv.weather ? ' checked' : ''}> <span>🌦️ ${esc_(tr('Weather (simulated)'))}</span>`; more.appendChild(w);
   w.querySelector('input').addEventListener('change', e => { save.lv.weather = e.target.checked; W.tgt = null; W.slot = -1; persist(); });
   const q = document.createElement('label'); q.className = 'lv-row'; q.innerHTML = `<span>🖥️ ${esc_(tr('Graphics'))}</span><select id="lvQ">${[['auto', S('Automatic')], ['low', S('Low')], ['medium', S('Medium')], ['high', S('High')]].map(([k, l]) => `<option value="${k}"${save.lv.quality === k ? ' selected' : ''}>${esc_(tr(l))}</option>`).join('')}</select>`; more.appendChild(q);
-  q.querySelector('select').addEventListener('change', e => { save.lv.quality = e.target.value; persist(); QL.apply(e.target.value === 'auto' ? QL.auto : e.target.value); }); })();
+  q.querySelector('select').addEventListener('change', e => { save.lv.quality = e.target.value; persist(); QL.apply(e.target.value === 'auto' ? QL.auto : e.target.value); });
+  // the look: soft (pastel, rounded) or classic. The world is built once at start, so a change reloads; Continue keeps your place.
+  const lk = document.createElement('label'); lk.className = 'lv-row'; lk.title = tr(S('The game reloads to change the look.'));
+  lk.innerHTML = `<span>🎨 ${esc_(tr(S('Look')))}</span><select id="lvLook">${[['soft', S('Soft') + ' ✨'], ['classic', S('Classic')]].map(([k, l]) => `<option value="${k}"${(save.look === 'classic' ? 'classic' : 'soft') === k ? ' selected' : ''}>${esc_(k === 'soft' ? tr(S('Soft')) + ' ✨' : tr(l))}</option>`).join('')}</select>`; more.appendChild(lk);
+  lk.querySelector('select').addEventListener('change', e => { save.look = e.target.value; persist(); toast(tr(S('The game reloads to change the look.')));
+    try { savePos(); } catch (_) {} setTimeout(() => location.reload(), 900); }); })();
 function esc_(s){ return String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
 
 /* ---------- graphics quality: low / medium / high / automatic ---------- */

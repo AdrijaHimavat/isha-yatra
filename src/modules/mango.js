@@ -26,7 +26,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 /* ---------- mango trees ---------- */
 const barkM = M(0x5a4232), bark2 = M(0x6a4e3a), canM = [M(0x2c5527), M(0x356330), M(0x264a22), M(0x3e6e34)];
-const ICO = new THREE.IcosahedronGeometry(1, 1);
+const ICO = new THREE.IcosahedronGeometry(1, SOFT ? 2 : 1);
 const FRUIT_G = new THREE.SphereGeometry(.075, 10, 8); FRUIT_G.scale(.85, 1.3, .78); FRUIT_G.translate(0, -.1, 0);
 const FLOWER_G = new THREE.SphereGeometry(.042, 6, 5); FLOWER_G.scale(1, 2.2, 1); FLOWER_G.translate(0, .05, 0);
 const SEED_G = new THREE.SphereGeometry(.06, 10, 8); SEED_G.scale(1.5, .55, 1);

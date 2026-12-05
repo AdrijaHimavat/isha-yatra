@@ -23,6 +23,7 @@
 html,body{height:100%;margin:0;overflow:hidden;background:var(--ground);color:var(--cream);font-family:var(--font)}
 #app{position:fixed;inset:0}
 #app canvas{display:block;touch-action:none;outline:none}
+body.soft #app::after{background:radial-gradient(ellipse 120% 95% at 50% 45%,rgba(0,0,0,0) 62%,rgba(70,56,96,.14) 100%)!important}
 #app::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 95% at 50% 45%,rgba(0,0,0,0) 58%,rgba(40,22,8,.26) 100%)}
 button{font-family:var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
@@ -635,6 +636,8 @@ const KEY = 'isha-yatra-v2';
 let save = {name:'', gender:'f', style:0, skin:1, cloth:0, lamps:0, flowers:0, dips:0, medSec:0, divine:false, acc:0, coins:0, meals:0, fed:0};
 try { Object.assign(save, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) {}
 lang = save.lang || ((LANGS.find(([c]) => (navigator.language || 'en').toLowerCase().startsWith(c)) || ['en'])[0]);
+// the look: 'soft' (pastel, rounded; the default) or 'classic' (the original colours and hard edges). Read once at start; changing it reloads.
+const SOFT = save.look !== 'classic'; if (SOFT) document.body.classList.add('soft');
 const persist = () => { save.t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(save)); } catch(e) {} if (window.__cloudSave) window.__cloudSave(); };
 
 const STYLES = {f:['Saree', 'Salwar', 'Half-saree'], m:['Kurta', 'Veshti & shawl', 'Kurta & jacket']};
@@ -650,6 +653,24 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+// soft look: a gentle camera grade on everything that is lit (calmer colours, violet-lifted shadows, a soft shoulder on highlights).
+// Unlit things (signs, name tags, flames, glows, stars, screens) keep their own colours, so they stay crisp and bright.
+const SOFT_GRADE = `vec3 CustomToneMapping( vec3 color ) {
+  color *= toneMappingExposure;
+  float l = dot( color, vec3( .299, .587, .114 ) );
+  color = mix( vec3( l ), color, .9 );
+  vec3 lift = vec3( .055, .045, .08 ); color = lift + color*( 1. - lift );
+  vec3 hi = .86 + .14*( 1. - exp( -( color - .86 )/.14 ) ); color = mix( color, hi, step( .86, color ) );
+  return color; }`;
+function softGrade(r){
+  if (!SOFT) return;
+  if (!softGrade.done) { softGrade.done = true;
+    THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', SOFT_GRADE);
+    for (const k of ['MeshBasicMaterial', 'SpriteMaterial', 'PointsMaterial', 'LineBasicMaterial']) { const C = THREE[k];
+      THREE[k] = class extends C { constructor(p){ super(p); if (!p || p.toneMapped === undefined) this.toneMapped = false; } }; } }
+  r.toneMapping = THREE.CustomToneMapping; r.toneMappingExposure = 1;
+}
+softGrade(renderer);
 $('#app').appendChild(renderer.domElement);
 const canvas = renderer.domElement;
 const scene = new THREE.Scene();
@@ -661,7 +682,8 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(1000, 32, 16), new THREE.Sha
   side: THREE.BackSide, depthWrite: false, fog: false,
   uniforms: { top:{value:new THREE.Color(0x7b9fc0)}, mid:{value:new THREE.Color(0xf1dcc0)}, bot:{value:new THREE.Color(0xe9d6bc)} },
   vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-  fragmentShader: 'uniform vec3 top,mid,bot; varying vec3 vP; void main(){ float h=vP.y; vec3 c = h>0. ? mix(mid, top, smoothstep(0.,.5,h)) : bot; gl_FragColor=vec4(c,1.); }'
+  fragmentShader: SOFT ? 'uniform vec3 top,mid,bot; varying vec3 vP; void main(){ float h=vP.y; vec3 c = mix(bot, mid, smoothstep(-.05,.1,h)); c = mix(c, top, smoothstep(.1,.6,h)); gl_FragColor=vec4(c,1.); }'
+    : 'uniform vec3 top,mid,bot; varying vec3 vP; void main(){ float h=vP.y; vec3 c = h>0. ? mix(mid, top, smoothstep(0.,.5,h)) : bot; gl_FragColor=vec4(c,1.); }'
 }));
 scene.add(sky);
 (() => {
@@ -683,17 +705,67 @@ sun.shadow.bias = -0.0006;
 scene.add(sun, sun.target);
 
 const matCache = {};
-const M = c => matCache[c] || (matCache[c] = new THREE.MeshLambertMaterial({color:c}));
+/* soft look: the pastel palette. Every colour is lifted toward a light pastel of the same hue (greens lean minty),
+   while very dark colours (hair, eyes, iron) stay dark. Skin tones never change, and nothing changes while a
+   sacred place is being built (NOSOFT > 0): those keep their exact colours and shapes. */
+let NOSOFT = 0;
+const KEEP_HEX = new Set(SKINS);
+const _pc = new THREE.Color(), _ph = {h: 0, s: 0, l: 0};
+function pastel(c){
+  if (!SOFT || NOSOFT || KEEP_HEX.has(c)) return c;
+  _pc.setHex(c).getHSL(_ph); let {h, s, l} = _ph;
+  const k = .38*Math.min(1, Math.max(0, (l - .06)/.3));
+  if (l < .74) l += (.74 - l)*k;
+  s *= .92; if (h > .17 && h < .45) h += (.35 - h)*.35;
+  return _pc.setHSL(h, s, l).getHex();
+}
+// the same for CSS colour strings used to paint canvas textures ('#rrggbb' and 'rgba(r,g,b,…')
+const cssPastel = str => !SOFT || NOSOFT ? str : str.replace(/#([0-9a-f]{6})\b/gi, (m, x) => '#' + pastel(parseInt(x, 16)).toString(16).padStart(6, '0'))
+  .replace(/rgba\((\d+),\s*(\d+),\s*(\d+),/g, (m, r, g, b) => { const v = pastel((+r << 16) | (+g << 8) | +b); return `rgba(${v >> 16 & 255},${v >> 8 & 255},${v & 255},`; });
+// soft look: metals outside the sacred places turn matte and pastel (they read dark and harsh without reflections)
+if (SOFT) { const C = THREE.MeshStandardMaterial;
+  THREE.MeshStandardMaterial = class extends C { constructor(p){ super(p);
+    if (!NOSOFT && !this.transparent && !this.map) { this.metalness = Math.min(this.metalness, .2); this.roughness = Math.max(this.roughness, .6); this.color.setHex(pastel(this.color.getHex())); } } }; }
+const M = c => { const k = SOFT && !NOSOFT ? 's' + c : c; return matCache[k] || (matCache[k] = new THREE.MeshLambertMaterial({color: k === c ? c : pastel(c)})); };
 // frees what an object owns on the GPU (geometries, its own materials, label textures); shared cached materials stay
 function disposeObj(root){
   const shared = new Set(Object.values(matCache));
   root.traverse(n => {
-    if (n.geometry) n.geometry.dispose();
+    if (n.geometry && !n.geometry.userData.shared) n.geometry.dispose();
     for (const m of n.material ? [].concat(n.material) : []) { if (shared.has(m)) continue; if (m.map) m.map.dispose(); m.dispose(); }
   });
 }
+// soft look: boxes become rounded "toy" blocks (same size, same face groups). Cached and shared, so never disposed.
+const RB = {}, _rbS = new THREE.Vector3(), _rbC = new THREE.Vector3();
+function roundBox(w, h, d, r, cx = 0, cy = 0, cz = 0){
+  const seg = Math.min(w, h, d) >= .6 ? 2 : 1, S = seg*2 + 1;
+  const key = [w, h, d, r, cx, cy, cz].map(v => (+v).toFixed(3)).join() + seg;
+  if (RB[key]) return RB[key];
+  const g = new THREE.BoxGeometry(1, 1, 1, S, S, S), P = g.attributes.position, N = g.attributes.normal;
+  const half = [w/2 - r, h/2 - r, d/2 - r], t = [0, 0, 0], q = [0, 0, 0], n = new THREE.Vector3();
+  for (let i = 0; i < P.count; i++){
+    const u = [P.getX(i), P.getY(i), P.getZ(i)];
+    for (let a = 0; a < 3; a++){ const k = Math.round((u[a] + .5)*S);
+      t[a] = k <= seg ? -(seg - k)/seg : k >= S - seg ? (k - (S - seg))/seg : 0; q[a] = k <= seg ? -half[a] : half[a]; }
+    n.set(t[0], t[1], t[2]).normalize();
+    P.setXYZ(i, q[0] + n.x*r + cx, q[1] + n.y*r + cy, q[2] + n.z*r + cz); N.setXYZ(i, n.x, n.y, n.z);
+  }
+  g.parameters = {width: w, height: h, depth: d, widthSegments: 1, heightSegments: 1, depthSegments: 1};
+  g.userData.shared = true; return RB[key] = g;
+}
+function softBox(geo, mat){
+  if (!SOFT || NOSOFT || !geo || geo.type !== 'BoxGeometry' || geo.userData.shared) return geo;
+  const p = geo.parameters, mn = Math.min(p.width, p.height, p.depth);
+  if (mn < .12 || [].concat(mat).some(m => !m || m.map || m.transparent)) return geo;
+  geo.computeBoundingBox(); geo.boundingBox.getSize(_rbS); geo.boundingBox.getCenter(_rbC);
+  if (Math.abs(_rbS.x - p.width) > 1e-3 || Math.abs(_rbS.y - p.height) > 1e-3 || Math.abs(_rbS.z - p.depth) > 1e-3) return geo;   // rotated or scaled before add: leave it
+  const out = roundBox(p.width, p.height, p.depth, Math.min(.35, mn*.22), _rbC.x, _rbC.y, _rbC.z);
+  geo.dispose(); return out;
+}
 const add = (parent, geo, mat, x=0, y=0, z=0, cast=true) => {
-  const m = new THREE.Mesh(geo, mat); m.position.set(x,y,z); m.castShadow = cast; m.receiveShadow = true; parent.add(m); return m;
+  geo = softBox(geo, mat);
+  // sacred meshes are tagged so tests can check they are identical in both looks
+  const m = new THREE.Mesh(geo, mat); if (NOSOFT) m.userData.sacred = 1; m.position.set(x,y,z); m.castShadow = cast; m.receiveShadow = true; parent.add(m); return m;
 };
 const ell = (parent, mat, x, y, z, sx, sy, sz, seg=24) => { const m = add(parent, new THREE.SphereGeometry(1, seg, Math.max(8, seg*.66|0)), mat, x, y, z); m.scale.set(sx, sy, sz); return m; };
 function garland(parent, pts, r, color, beads){
@@ -706,6 +778,7 @@ const col = (x, z, r) => colliders.push({x, z, r});
 
 /* ---------- textures ---------- */
 function noiseTex(base, specks, n, size=256){
+  if (SOFT) { base = cssPastel(base); specks = specks.map(cssPastel); }
   const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d');
   g.fillStyle = base; g.fillRect(0,0,size,size);
   for (let i=0;i<n;i++){ g.fillStyle = pick(specks); g.globalAlpha = rand(.15,.5); g.fillRect(Math.random()*size, Math.random()*size, rand(1,4), rand(1,4)); }
@@ -773,6 +846,7 @@ function holedShape(outer, holes){
   return s;
 }
 function softTex(size, base, blobs, specks, strokes){
+  if (SOFT) { const P = v => typeof v === 'string' ? cssPastel(v) : Array.isArray(v) ? v.map(P) : v; base = P(base); blobs = P(blobs); specks = P(specks); strokes = P(strokes); }
   const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d');
   g.fillStyle = base; g.fillRect(0,0,size,size);
   const blob = (x, y, r, col, a) => { for (const ox of [-size,0,size]) for (const oy of [-size,0,size]) { const gr = g.createRadialGradient(x+ox,y+oy,0,x+ox,y+oy,r); gr.addColorStop(0, col.replace('A', a)); gr.addColorStop(1, col.replace('A', 0)); g.fillStyle = gr; g.fillRect(x+ox-r, y+oy-r, 2*r, 2*r); } };
@@ -825,7 +899,7 @@ for (let i=0;i<11;i++){
   const pos = geo.attributes.position;
   for (let v=0; v<pos.count; v++){ if (pos.getY(v) < h/2 - .1){ pos.setX(v, pos.getX(v)*rand(.85,1.15)); pos.setZ(v, pos.getZ(v)*rand(.85,1.15)); pos.setY(v, pos.getY(v)+rand(-4,4)); } }
   geo.computeVertexNormals();
-  const m = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({color: i%2? 0x5e7c78 : 0x6b8780, flatShading:true, shininess:0}));
+  const m = new THREE.Mesh(geo, SOFT ? new THREE.MeshLambertMaterial({color: pastel(i%2? 0x5e7c78 : 0x6b8780)}) : new THREE.MeshPhongMaterial({color: i%2? 0x5e7c78 : 0x6b8780, flatShading:true, shininess:0}));
   m.position.set(Math.cos(ang)*dist, h/2-6, Math.sin(ang)*dist); scene.add(m);
 }
 
@@ -834,7 +908,7 @@ const flames = [];
 const flameGeo = new THREE.ConeGeometry(.05, .17, 8); flameGeo.translate(0, .085, 0);
 const flameMat = new THREE.MeshBasicMaterial({color:0xffc04a});
 const diyaGeo = new THREE.SphereGeometry(.09, 10, 6, 0, Math.PI*2, Math.PI/2, Math.PI/2);
-const brass = new THREE.MeshStandardMaterial({color:0xc9962e, metalness:.75, roughness:.3});
+NOSOFT++; const brass = new THREE.MeshStandardMaterial({color:0xc9962e, metalness:.75, roughness:.3}); NOSOFT--;   // shared by the sacred places' lamps and bells: it keeps its shine in both looks
 function makeFlame(parent, x, y, z, s=1, diyaMat){
   const g = new THREE.Group(); g.position.set(x,y,z); g.scale.setScalar(s);
   const d = new THREE.Mesh(diyaGeo, diyaMat || M(0xa4552e)); d.position.y = .06; g.add(d);
@@ -848,6 +922,7 @@ function glowAt(parent, x, y, z, s, color=0xffb060){
   sp.position.set(x,y,z); sp.scale.setScalar(s); parent.add(sp); return sp;
 }
 
+NOSOFT++;   // from here to the trees: Dhyanalinga, Darshan screen, Nandi, Linga Bhairavi, the kunds, Adiyogi and the Yogeshwar Linga keep their own look
 /* ---------- Dhyanalinga ---------- */
 const GAP = .55;
 const domeGeo = () => new THREE.SphereGeometry(R, 64, 24, Math.PI/2 + GAP/2, Math.PI*2 - GAP, 0, Math.PI/2);
@@ -1205,6 +1280,7 @@ KUNDS.forEach(buildKund);
   [[-3.4,-2.6],[3.4,-2.6],[-3.4,2.6],[3.4,2.6]].forEach(([x,z]) => col(A.x - x, A.z - 20 - z, .4));
 })();
 
+NOSOFT--;
 /* ---------- trees: areca groves, coconut palms, broadleaf ---------- */
 (() => {
   const avoid = [[D.x,D.z,19],[B.x,B.z,12],[-26,-6,10],   // [-26,-6]: the Kalabhairava shrine and its front yard (arati devotees stand there)
@@ -1227,18 +1303,22 @@ KUNDS.forEach(buildKund);
     if (ok(x,z) && arecas.every(([ax,az]) => Math.hypot(ax-x, az-z) > 2.2)) arecas.push([x, z, rand(.85,1.2)]);
   }
   const dummy = new THREE.Object3D();
-  const trunkI = new THREE.InstancedMesh(new THREE.CylinderGeometry(.22,.34,2.4,7), M(0x6e4a2e), rounds.length);
-  const crownI = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.7, 0), new THREE.MeshPhongMaterial({color:0x4f7d36, flatShading:true, shininess:0}), rounds.length*2);
+  const trunkI = new THREE.InstancedMesh(new THREE.CylinderGeometry(.22,.34,2.4,SOFT ? 12 : 7), M(0x6e4a2e), rounds.length);
+  // soft look: round, smooth lollipop crowns in a few minty greens; classic: faceted dark crowns
+  const crownI = SOFT ? new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.75, 1), new THREE.MeshLambertMaterial({color: 0xffffff}), rounds.length*2)
+    : new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.7, 0), new THREE.MeshPhongMaterial({color:0x4f7d36, flatShading:true, shininess:0}), rounds.length*2);
+  const CROWN = [0x7fbf6e, 0x6fb47f, 0x8cc86a, 0x68ae82, 0x96cc78].map(c => new THREE.Color(c));
   rounds.forEach(([x,z,s], i) => {
     dummy.position.set(x, 1.2*s, z); dummy.rotation.set(0,0,0); dummy.scale.setScalar(s); dummy.updateMatrix(); trunkI.setMatrixAt(i, dummy.matrix);
     dummy.position.set(x, 3.2*s, z); dummy.rotation.set(rand(0,3), rand(0,3), 0); dummy.scale.set(s*1.2, s, s*1.2); dummy.updateMatrix(); crownI.setMatrixAt(i*2, dummy.matrix);
     dummy.position.set(x+rand(-.6,.6)*s, 4.2*s, z+rand(-.6,.6)*s); dummy.scale.setScalar(s*.75); dummy.updateMatrix(); crownI.setMatrixAt(i*2+1, dummy.matrix);
+    if (SOFT) { const c = pick(CROWN); crownI.setColorAt(i*2, c); crownI.setColorAt(i*2+1, c); }
     col(x, z, .45*s);
   });
   const leafGeo = new THREE.BoxGeometry(.5, .05, 3.2); leafGeo.translate(0, 0, 1.6);
   const ptrunk = new THREE.CylinderGeometry(.16, .26, 7, 7); ptrunk.translate(0, 3.5, 0);
   const palmI = new THREE.InstancedMesh(ptrunk, M(0x8a6a4a), palms.length);
-  const leafI = new THREE.InstancedMesh(leafGeo, new THREE.MeshLambertMaterial({color:0x5c8d34}), palms.length*7);
+  const leafI = new THREE.InstancedMesh(leafGeo, new THREE.MeshLambertMaterial({color:pastel(0x5c8d34)}), palms.length*7);
   palms.forEach(([x,z,s], i) => {
     const tilt = rand(-.12,.12), tilt2 = rand(-.12,.12);
     dummy.position.set(x,0,z); dummy.rotation.set(tilt, 0, tilt2); dummy.scale.setScalar(s); dummy.updateMatrix(); palmI.setMatrixAt(i, dummy.matrix);
@@ -1289,7 +1369,7 @@ const POSES = {
 };
 const PX_KEYS = ['lL', 'lR', 'aL', 'aR', 'spin', 'oL', 'oR'];
 Object.values(POSES).forEach(p => PX_KEYS.forEach(k => { if (p[k] === undefined) p[k] = 0; }));
-const ROBE = 0xe2731f, ROBE2 = 0xc65a14, DIVINE_SKIN = 0x4a7fd8;
+const ROBE = 0xe2731f, ROBE2 = 0xc65a14, DIVINE_SKIN = 0x4a7fd8; KEEP_HEX.add(DIVINE_SKIN);
 const crownFeatherTex = (() => { const c = document.createElement("canvas"); c.width = 64; c.height = 160; const g = c.getContext('2d');
   g.strokeStyle = '#3f8a3a'; g.lineWidth = 3; g.beginPath(); g.moveTo(32, 160); g.lineTo(32, 10); g.stroke();
   for (let y = 18; y < 150; y += 5) { g.strokeStyle = y < 70 ? 'rgba(60,150,110,.9)' : 'rgba(70,160,90,.75)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(32, y); g.lineTo(32 - (y < 70 ? 26 : 16), y + 10); g.moveTo(32, y); g.lineTo(32 + (y < 70 ? 26 : 16), y + 10); g.stroke(); }
@@ -1300,18 +1380,28 @@ const PRICE = {acc: {1: 40, 2: 60, 3: 50, 4: 60, 5: 90, 6: 180, 7: 150, 8: 70}, 
 const owns = (k, i) => !PRICE[k][i] || (Array.isArray(save.owned) && save.owned.includes(k + i));
 const ACC_ICON = ['—', '🌼', '🌸', '🤍', '🪷', '📿', '🧣', '🪶', '🌹'];
 const HAIR = 0x1a120d;
+// soft look: shared "toy" parts for every avatar: thicker limbs, and bean-shaped torsos (rounded shoulders, same size)
+const AVG = {};
+const avGeo = (k, f) => AVG[k] || (AVG[k] = (g => (g.userData.shared = true, g))(f()));
+function beanGeo(rt, rb, h, seg){
+  return avGeo(['bean', rt, rb, h, seg].join(), () => { const V2 = (x, y) => new THREE.Vector2(x, y), c = Math.min(.1, rt*.34), cb = .05, pts = [V2(0, -h/2)];
+    for (let i = 0; i <= 2; i++){ const a = -Math.PI/2 + i/2*Math.PI/2; pts.push(V2(rb - cb + Math.cos(a)*cb, -h/2 + cb + Math.sin(a)*cb)); }
+    pts.push(V2((rt + rb)/2 + .02, (cb - c)/2));
+    for (let i = 0; i <= 3; i++){ const a = i/3*Math.PI/2; pts.push(V2(rt - c + Math.cos(a)*c, h/2 - c + Math.sin(a)*c)); }
+    pts.push(V2(0, h/2)); return new THREE.LatheGeometry(pts, 16); });
+}
 function makeAvatar(o){
   const g = new THREE.Group(), root = new THREE.Group(); g.add(root);
   const skin = M(o.skin), cloth = M(o.body), pant = M(o.pant || 0xefe9dc), hair = M(HAIR);
   const sashM = new THREE.MeshLambertMaterial({color:o.sash, side:THREE.DoubleSide});
-  const legGeo = new THREE.CylinderGeometry(.12, .11, .42, 10); legGeo.translate(0, -.21, 0);
+  const legGeo = SOFT ? avGeo('leg', () => new THREE.CylinderGeometry(.14, .125, .42, 12).translate(0, -.21, 0)) : new THREE.CylinderGeometry(.12, .11, .42, 10); if (!SOFT) legGeo.translate(0, -.21, 0);
   const style = o.style || 0, accent = M(o.sash), veshti = M(0xf5f0e4);
   const legMat = o.gender === 'f' ? (style === 1 ? accent : cloth) : (style === 1 ? veshti : pant);
   let armMat = cloth;
   const legMeshes = [], armMeshes = [];
   const legs = [-1,1].map(s => { const p = new THREE.Group(); p.position.set(s*.15, .44, 0); root.add(p);
     legMeshes.push(add(p, legGeo, legMat));
-    const foot = add(p, new THREE.SphereGeometry(.11, 10, 8), skin, 0, -.43, .05); foot.scale.set(1, .6, 1.5); return p; });
+    const foot = add(p, SOFT ? avGeo('foot', () => new THREE.SphereGeometry(.13, 10, 8)) : new THREE.SphereGeometry(.11, 10, 8), skin, 0, -.43, .05); foot.scale.set(1, .6, 1.5); return p; });
   const nRoot0 = root.children.length;
   if (o.gender === 'f' && style === 1) {          // salwar kameez with dupatta
     add(root, new THREE.CylinderGeometry(.3, .44, .62, 18), cloth, 0, .76, 0);
@@ -1346,10 +1436,13 @@ function makeAvatar(o){
   const robeM = M(ROBE), robe2 = new THREE.MeshLambertMaterial({color:ROBE2, side:THREE.DoubleSide}), robe = new THREE.Group(); robe.visible = false; root.add(robe);
   add(robe, new THREE.CylinderGeometry(.3, .47, .84, 18), robeM, 0, .63, 0);
   add(robe, new THREE.CylinderGeometry(.38, .45, .22, 18, 1, true), robe2, 0, .86, 0).rotation.z = -.7;
-  const armGeo = new THREE.CylinderGeometry(.085, .075, .4, 8); armGeo.translate(0, -.2, 0);
+  // soft look: the main torso pieces become rounded "beans" (open drapes and bands stay as they are)
+  if (SOFT) [outfit, robe].forEach(G => G.children.forEach(m => { const q = m.geometry && m.geometry.type === 'CylinderGeometry' && m.geometry.parameters;
+    if (q && !q.openEnded && q.radiusBottom >= .3 && q.height >= .3) { m.geometry.dispose(); m.geometry = beanGeo(q.radiusTop, q.radiusBottom, q.height, q.radialSegments); } }));
+  const armGeo = SOFT ? avGeo('arm', () => new THREE.CylinderGeometry(.1, .088, .4, 10).translate(0, -.2, 0)) : new THREE.CylinderGeometry(.085, .075, .4, 8); if (!SOFT) armGeo.translate(0, -.2, 0);
   const hands = [];
   const arms = [-1,1].map(s => { const p = new THREE.Group(); p.position.set(s*.36, .98, 0); root.add(p);
-    armMeshes.push(add(p, armGeo, armMat)); add(p, new THREE.SphereGeometry(.09, 10, 8), skin, 0, -.43, 0);
+    armMeshes.push(add(p, armGeo, armMat)); add(p, SOFT ? avGeo('hand', () => new THREE.SphereGeometry(.108, 10, 8)) : new THREE.SphereGeometry(.09, 10, 8), skin, 0, -.43, 0);
     const h = new THREE.Group(); h.position.set(0, -.47, .04); p.add(h); hands.push(h);
     if (o.gender === 'f') add(p, new THREE.TorusGeometry(.085, .02, 6, 14), M(0xe1b13c), 0, -.36, 0, false).rotation.x = Math.PI/2;
     return p; });
@@ -1357,7 +1450,9 @@ function makeAvatar(o){
   add(head, new THREE.SphereGeometry(.55, 24, 18), skin);
   add(head, new THREE.SphereGeometry(.575, 24, 14, 0, Math.PI*2, 0, Math.PI*.45), hair).rotation.x = -.42;
   [-1,1].forEach(s => add(head, new THREE.SphereGeometry(.11, 10, 8), skin, s*.54, -.04, 0));
-  const eyes = [-1,1].map(s => { const e = add(head, new THREE.SphereGeometry(.055, 10, 8), M(0x1b120c), s*.19, -.04, .5, false); e.scale.z = .5; return e; });
+  const eyes = [-1,1].map(s => { const e = add(head, new THREE.SphereGeometry(.055, 10, 8), M(0x1b120c), s*.19, -.04, .5, false); e.scale.z = .5;
+    if (SOFT) add(e, avGeo('glint', () => new THREE.SphereGeometry(.017, 6, 4)), M(0xffffff), .016, .02, .05, false);   // a tiny glint; it blinks and closes with the eye
+    return e; });
   [-1,1].forEach(s => { const b = add(head, new THREE.CircleGeometry(.07, 14), M(0xe0866a), s*.3, -.17, .465, false); b.rotation.y = s*.55; });
   add(head, new THREE.TorusGeometry(.07, .014, 6, 12, Math.PI), M(0x4a2216), 0, -.2, .52, false).rotation.z = Math.PI;
   if (o.gender === 'f') {
@@ -2281,10 +2376,10 @@ const birds = [];
   while (n < N && tries++ < 5000) { const cx = rand(-70, 70), cz = rand(-60, 95); if (bad(cx, cz)) continue;
     const k = 3 + (Math.random()*4|0);
     for (let j = 0; j < k && n < N; j++) { d.position.set(cx + rand(-.5, .5), 0, cz + rand(-.5, .5)); d.rotation.set(rand(-.25, .25), rand(0, 6), rand(-.25, .25)); d.scale.setScalar(rand(.6, 1.3)); d.updateMatrix();
-      inst.setMatrixAt(n, d.matrix); inst.setColorAt(n, c3.setHSL(rand(.22, .3), rand(.45, .6), rand(.26, .38))); n++; } }
+      inst.setMatrixAt(n, d.matrix); inst.setColorAt(n, SOFT ? c3.setHSL(rand(.25, .34), rand(.38, .5), rand(.42, .52)) : c3.setHSL(rand(.22, .3), rand(.45, .6), rand(.26, .38))); n++; } }
   inst.count = n; scene.add(inst);
   const fgeo = new THREE.SphereGeometry(.075, 6, 5), FN = 1500, fi = new THREE.InstancedMesh(fgeo, new THREE.MeshLambertMaterial({color: 0xffffff}), FN);
-  const FC = [0xf29b1d, 0xf6c445, 0xe0531f, 0xff6fa8, 0xffffff].map(c => new THREE.Color(c)); let fn = 0;
+  const FC = [0xf29b1d, 0xf6c445, 0xe0531f, 0xff6fa8, 0xffffff].map(c => new THREE.Color(pastel(c))); let fn = 0;
   const bush = (bx, bz) => { if (blocked(bx, bz)) return; const c = pick(FC); for (let j = 0; j < 9 && fn < FN; j++) { d.position.set(bx + rand(-.35, .35), rand(.08, .35), bz + rand(-.35, .35)); d.rotation.set(0, 0, 0); d.scale.setScalar(rand(.8, 1.3)); d.updateMatrix(); fi.setMatrixAt(fn, d.matrix); fi.setColorAt(fn, c); fn++; } };
   for (let z = -15; z < 66; z += 3.2) [-1, 1].forEach(s => { const x = s*rand(3.6, 4.4); if (!STALLS.some(st => Math.hypot(st.x - x, st.z - z) < 3) && Math.hypot(x - N.x, z - N.z) > 5) bush(x, z); });
   for (let a = 0; a < Math.PI*2; a += .42) { const dd = Math.abs(Math.atan2(Math.sin(a - Math.PI/2), Math.cos(a - Math.PI/2))); if (dd > .5) bush(D.x + Math.cos(a)*16, D.z + Math.sin(a)*16); }
@@ -2293,20 +2388,20 @@ const birds = [];
   // pebbles lining the paths
   { const pg = new THREE.IcosahedronGeometry(.13, 0); pg.scale(1, .55, 1); pg.translate(0, .03, 0);
     const PN = 2600, pi = new THREE.InstancedMesh(pg, new THREE.MeshLambertMaterial({color: 0xffffff}), PN); let pn = 0;
-    const PC = [0xcdbda3, 0xb8a68b, 0xa8957c, 0xdccdb3, 0x9c8b74].map(c => new THREE.Color(c));
+    const PC = [0xcdbda3, 0xb8a68b, 0xa8957c, 0xdccdb3, 0x9c8b74].map(c => new THREE.Color(pastel(c)));
     for (const e of pathEdges) { const L = Math.hypot(e.x2 - e.x1, e.z2 - e.z1), ux = (e.x2 - e.x1)/L, uz = (e.z2 - e.z1)/L;
       for (let t = 0; t < L && pn < PN; t += rand(.22, .6)) for (const sd of [-1, 1]) { if (Math.random() < .18) continue; const off = e.w/2 + rand(-.08, .16), x = e.x1 + ux*t - uz*off*sd, z = e.z1 + uz*t + ux*off*sd;
         if (blocked(x, z) || heightAt(x, z) !== 0 || pathEdges.some(o => o !== e && segDist(x, z, {x:o.x1, z:o.z1}, {x:o.x2, z:o.z2}) < o.w/2 - .05) || Math.hypot(x - D.x, z - D.z) < 17.3 || Math.hypot(x - A.x, z - (A.z - 14)) < 38.3) continue;
         d.position.set(x, 0, z); d.rotation.set(0, rand(0, 6), 0); d.scale.setScalar(rand(.75, 1.3)); d.updateMatrix(); pi.setMatrixAt(pn, d.matrix); pi.setColorAt(pn, pick(PC)); pn++; } }
     pi.count = pn; pi.receiveShadow = true; scene.add(pi); }
   // round shrubs, rocks and wild flowers scattered on the grass
-  { const sg = new THREE.IcosahedronGeometry(.5, 1); sg.scale(1, .72, 1); sg.translate(0, .3, 0);
-    const SN = 520, si = new THREE.InstancedMesh(sg, new THREE.MeshLambertMaterial({color: 0xffffff, flatShading: true}), SN); let sn = 0;
-    const rg = new THREE.DodecahedronGeometry(.45, 0); rg.scale(1, .6, .85); rg.translate(0, .12, 0);
-    const RN = 160, ri = new THREE.InstancedMesh(rg, new THREE.MeshLambertMaterial({color: 0xffffff, flatShading: true}), RN); let rn = 0;
+  { const sg = new THREE.IcosahedronGeometry(.5, 1); sg.scale(1, .72, 1); sg.translate(0, .3, 0);   // soft look: smooth round bushes and pebbles
+    const SN = 520, si = new THREE.InstancedMesh(sg, new THREE.MeshLambertMaterial({color: 0xffffff, flatShading: !SOFT}), SN); let sn = 0;
+    const rg = SOFT ? new THREE.SphereGeometry(.45, 9, 6) : new THREE.DodecahedronGeometry(.45, 0); rg.scale(1, .6, .85); rg.translate(0, .12, 0);
+    const RN = 160, ri = new THREE.InstancedMesh(rg, new THREE.MeshLambertMaterial({color: 0xffffff, flatShading: !SOFT}), RN); let rn = 0;
     const wg = new THREE.SphereGeometry(.06, 4, 3), WN = 1600, wi = new THREE.InstancedMesh(wg, new THREE.MeshLambertMaterial({color: 0xffffff}), WN); let wn = 0;
-    const SC = [0x4f7d36, 0x5b8a3a, 0x6a9a44, 0x46733a].map(c => new THREE.Color(c)), RC = [0xa89c8c, 0xb8ad9d, 0x968a7b].map(c => new THREE.Color(c));
-    const WC = [0xffffff, 0xf6d24a, 0xf4a3c0, 0xc9a7f2, 0xffe9a8].map(c => new THREE.Color(c));
+    const SC = [0x4f7d36, 0x5b8a3a, 0x6a9a44, 0x46733a].map(c => new THREE.Color(pastel(c))), RC = [0xa89c8c, 0xb8ad9d, 0x968a7b].map(c => new THREE.Color(pastel(c)));
+    const WC = [0xffffff, 0xf6d24a, 0xf4a3c0, 0xc9a7f2, 0xffe9a8].map(c => new THREE.Color(pastel(c)));
     let tries = 0;
     while (tries++ < 9000 && (sn < SN - 3 || rn < RN || wn < WN - 8)) {
       const x = rand(-75, 75), z = rand(-65, 100); if (bad(x, z) || heightAt(x, z) !== 0 || pathEdges.some(o => segDist(x, z, {x:o.x1, z:o.z1}, {x:o.x2, z:o.z2}) < o.w/2 + .5)) continue;
@@ -2509,6 +2604,7 @@ const Preview = (() => {
   try {
     r = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
     r.setPixelRatio(Math.min(devicePixelRatio, 2));
+    softGrade(r);
     sc = new THREE.Scene();
     camP = new THREE.PerspectiveCamera(30, 1, .1, 50);
     sc.add(new THREE.HemisphereLight(0xfff1dc, 0x5a3a22, 1.05));
@@ -3681,8 +3777,15 @@ function tzOpts(sel){
   sel.value = save.tz || '';
 }
 // sky keyframes by local hour: [hour, sky top, sky middle, horizon, fog, hemisphere sky, ground, hemisphere strength, sun colour, sun strength, clouds]
-const NIGHT = [0x0a1430, 0x1a2646, 0x151c30, 0x192236, 0x7d93c6, 0x1b1d2b, .3, 0x9fb4ff, .14, 0x3a4460];
-const KF = [[0, ...NIGHT], [4.8, ...NIGHT],
+const NIGHT = SOFT ? [0x262b58, 0x46457a, 0x3a3a66, 0x3c3b68, 0xa6b0ea, 0x3e3856, .44, 0xc0bcff, .18, 0x6c6c9c] : [0x0a1430, 0x1a2646, 0x151c30, 0x192236, 0x7d93c6, 0x1b1d2b, .3, 0x9fb4ff, .14, 0x3a4460];
+// [hour, sky top, sky middle, horizon, fog, hemisphere sky, hemisphere ground, hemisphere strength, sun colour, sun strength, clouds]
+const KF = SOFT ? [[0, ...NIGHT], [4.8, ...NIGHT],
+  [6.0, 0xa9b6e2, 0xffd0c4, 0xf6d2c8, 0xf4d4ca, 0xfff0e8, 0x9c8ca8, .66, 0xffc8a8, .58, 0xffe8e2],
+  [8.0, 0x8ec2ec, 0xdcecf4, 0xf2ead8, 0xf0e8d8, 0xfff8ee, 0xb4ac9c, .8, 0xfff0d8, .7, 0xffffff],
+  [16.5, 0x8ec2ec, 0xdcecf4, 0xf2ead8, 0xf0e8d8, 0xfff8ee, 0xb4ac9c, .8, 0xfff0d8, .7, 0xffffff],
+  [18.3, 0x8c90cc, 0xffbca6, 0xf6c6b6, 0xf2c4b4, 0xffe2d4, 0x8c7c96, .64, 0xffac86, .52, 0xffd4c6],
+  [19.5, 0x424a88, 0x8c6c9c, 0x6c5c88, 0x6c5e8a, 0xbab2ea, 0x4c4264, .48, 0xc4b4ff, .22, 0x9c8cb4],
+  [20.7, ...NIGHT], [24, ...NIGHT]] : [[0, ...NIGHT], [4.8, ...NIGHT],
   [6.0, 0x8fa8c8, 0xf5c9a0, 0xe8c4a8, 0xe8c8b0, 0xfde6d0, 0x5e5240, .5, 0xffc08a, .7, 0xffe2cc],
   [8.0, 0x7b9fc0, 0xf1dcc0, 0xe9d6bc, 0xead8bf, 0xfdf2e2, 0x6b6440, .66, 0xffdcaa, 1.02, 0xfff6ea],
   [16.5, 0x7b9fc0, 0xf1dcc0, 0xe9d6bc, 0xead8bf, 0xfdf2e2, 0x6b6440, .66, 0xffdcaa, 1.02, 0xfff6ea],
@@ -4426,6 +4529,7 @@ $('#gpBox').addEventListener('click', e => { if (e.target.id === 'gpBox') $('#gp
 
 /* ---------- release 2: Vastra stall, Naga Shrine, Kalabhairava Sthanam ---------- */
 (() => { const T = __I18N_core-05__; for (const l in T) { I18N[l] = I18N[l] || {}; Object.assign(I18N[l], T[l]); } })();
+NOSOFT++;   // the Naga Shrine and Kalabhairava keep their own look
 const stone = M(0x8f887c), granite = M(0x2c2a27), brassM = M(0xd9a441), redCloth = M(0xa3121a);
 /* Naga Shrine: a dark stone panel with a coiled cobra in relief, facing the Suryakund's front */
 (() => {
@@ -4485,6 +4589,7 @@ const stone = M(0x8f887c), granite = M(0x2c2a27), brassM = M(0xd9a441), redCloth
   col(KBH.x, KBH.z, 1.7);
   [[-2.8, -2.8], [2.8, -2.8], [-2.8, 2.8], [2.8, 2.8]].forEach(([x, z]) => { const w = g.localToWorld(new THREE.Vector3(x, 0, z)); col(w.x, w.z, .45); });
 })();
+NOSOFT--;
 /* offerings */
 ACTIONS.nagaFlower = () => { const s = {x: NAGA.x + rand(-.6, .6), z: NAGA.z + 1.3, ry: Math.PI};
   goTo(routeFor(s), () => { place(player.a, s); timedPose(player.a, 'bow', 1.8);
@@ -4662,7 +4767,7 @@ window.__vyResolve = p => { const q = VY.nearest(p.x, p.z); if (!q) return;
   const {S, LEN, crossY} = VY;
   const PATH = [0x8a7a68, 0x8b6b4a, 0x7d7468, 0x8f7552, 0x6f5d48, 0x9a7a52, 0x857c72];   // stone steps, bamboo, rocky ridge, camp meadow, misty forest, grassland, summit rocks
   const BANK = [0x5f8a3a, 0x4f8a35, 0x7a7a5c, 0x6f9a40, 0x3f6a3a, 0x8a9a4a, 0x7f7f72];
-  const col = c => new THREE.Color(c);
+  const col = c => new THREE.Color(pastel(c));
   const pos = [], clr = [], idx = []; let rows = 0, ncol = 0;
   for (let i = 0; i <= LEN; i += 2) {
     const p = S[i], w = p.w, o3 = Math.max(40, w + 32), o2 = Math.max(26, w + 20), o1 = Math.max(16, w + 11), offs = [-o3, -o2, -o1, -(w + 7), -(w + 5), -(w + 3.2), -(w + 1.5), -(w + .7), -w, -w*.5, 0, w*.5, w, w + .7, w + 1.5, w + 3.2, w + 5, w + 7, o1, o2, o3];
@@ -4688,7 +4793,7 @@ window.__vyResolve = p => { const q = VY.nearest(p.x, p.z); if (!q) return;
     else trees.push([a.x, a.y, a.z, sc, rnd()*6]); }
   window.__vyObs = {trees, pines, bamboo, rocks};
   const trunk = new THREE.CylinderGeometry(.12, .2, 3, 6); trunk.translate(0, 1.5, 0);
-  const crown = new THREE.IcosahedronGeometry(1.5, 0); crown.translate(0, 3.6, 0);
+  const crown = new THREE.IcosahedronGeometry(1.5, SOFT ? 1 : 0); crown.translate(0, 3.6, 0);   // soft look: round, smooth crowns
   const pine = new THREE.ConeGeometry(1.2, 4.2, 7); pine.translate(0, 2.6, 0);
   const bam = new THREE.CylinderGeometry(.06, .07, 6, 5); bam.translate(0, 3, 0);
   const rock = new THREE.DodecahedronGeometry(.8, 0); rock.translate(0, .3, 0);

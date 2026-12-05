@@ -26,7 +26,7 @@ for (let i = 0; i < 9; i++) { const a = i/9*Math.PI*2 + rnd()*.3, r = 8.5 + rnd(
   limb(V(Math.cos(a)*.6, y0, Math.sin(a)*.6), tip, .55, .22, bark); tips.push(tip);
   for (let j = 0; j < 2; j++) { const k = .45 + j*.35, p = V(Math.cos(a)*r*k, y0 + (y1 - y0)*k - .1, Math.sin(a)*r*k); limb(p, V(p.x + (rnd() - .5)*.6, 0, p.z + (rnd() - .5)*.6), .05, .16, bark2); col(TX + p.x, TZ + p.z, .3); } }
 // canopy clumps
-const CL = []; const cg = new THREE.IcosahedronGeometry(1, 1);
+const CL = []; const cg = new THREE.IcosahedronGeometry(1, SOFT ? 2 : 1);
 const leafM = [M(0x3f6b34), M(0x4a7a3c), M(0x55853f), M(0x3a6230)];
 for (let i = 0; i < 46; i++) { const a = rnd()*Math.PI*2, r = Math.sqrt(rnd())*11.5, y = 8.2 + rnd()*2.6 - r*.12, s = 2.4 + rnd()*1.6, m = new THREE.Mesh(cg, leafM[i % 4]);
   m.position.set(Math.cos(a)*r, y, Math.sin(a)*r); m.scale.set(s, s*.62, s); m.castShadow = true; m.receiveShadow = true; TB.add(m); CL.push(m); }

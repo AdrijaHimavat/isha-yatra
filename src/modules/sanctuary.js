@@ -26,8 +26,8 @@ const CUSH = [S('Saffron'), S('Indigo'), S('Green')], CUSHC = [0xe08a1e, 0x3d3f8
 
 /* ---------- the private world: ground, distant hills, a backdrop painting through the window ---------- */
 const W0 = new THREE.Group(); W0.position.set(SX, 0, SZ); scene.add(W0);
-const add2 = (p, geo, mat, x = 0, y = 0, z = 0, cast = true) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; p.add(m); return m; };
-const MC = {}; const Mc = (c, o) => MC[c + (o ? JSON.stringify(o) : '')] || (MC[c + (o ? JSON.stringify(o) : '')] = new THREE.MeshLambertMaterial(Object.assign({color: c}, o || {})));
+const add2 = (p, geo, mat, x = 0, y = 0, z = 0, cast = true) => { const m = new THREE.Mesh(softBox(geo, mat), mat); m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; p.add(m); return m; };
+const MC = {}; const Mc = (c, o) => MC[c + (o ? JSON.stringify(o) : '')] || (MC[c + (o ? JSON.stringify(o) : '')] = new THREE.MeshLambertMaterial(Object.assign({color: pastel(c)}, o || {})));
 const groundM = new THREE.MeshLambertMaterial({color: 0x7e9a5a}); const gnd = add2(W0, new THREE.CircleGeometry(160, 40), groundM, 0, -.02, 0, false); gnd.rotation.x = -Math.PI/2;
 const SNOW = []; for (let i = 0; i < 26; i++) { const a = i/26*Math.PI*2, r = 95 + (i % 3)*18, h = 30 + (i*37 % 40), w = 28 + (i % 4)*6; const c = add2(W0, new THREE.ConeGeometry(w, h, 6), Mc([0x5f7a63, 0x6d8a6a, 0x74859a][i % 3]), Math.cos(a)*r, h/2 - 2, Math.sin(a)*r, false); c.rotation.y = i;
   const cap = add2(W0, new THREE.ConeGeometry(w*.32, h*.32, 6), Mc(0xf4f6fa), Math.cos(a)*r, h - 2 - h*.16 + .2, Math.sin(a)*r, false); cap.rotation.y = i; cap.visible = false; SNOW.push(cap); }
@@ -44,7 +44,7 @@ function windowWall(len, h, z, mat, ww, wh, wy){ const side = (len - ww)/2; cons
   parts.forEach(([w, hh, x, y]) => add2(g, new THREE.BoxGeometry(w, hh, .3), mat, x, y, z));
   const fr = Mc(0x5a3a22); [[ww + .2, .12, 0, wy + wh/2], [ww + .2, .12, 0, wy - wh/2]].forEach(([w, hh, x, y]) => add2(g, new THREE.BoxGeometry(w, hh, .4), fr, x, y, z));
   add2(g, new THREE.BoxGeometry(.1, wh, .4), fr, 0, wy, z); CUT.push({m: g, x: 0, z, nx: 0, nz: -1}); return g; }
-function clearRoom(){ while (ROOM.children.length) { const c = ROOM.children.pop(); c.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } CUT = []; COLS = []; for (let i = flames.length - 1; i >= 0; i--) { let inS = false; flames[i].traverseAncestors(a => { if (a === scene) inS = true; }); if (!inS) flames.splice(i, 1); } }
+function clearRoom(){ while (ROOM.children.length) { const c = ROOM.children.pop(); c.traverse(o => { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); }); } CUT = []; COLS = []; for (let i = flames.length - 1; i >= 0; i--) { let inS = false; flames[i].traverseAncestors(a => { if (a === scene) inS = true; }); if (!inS) flames.splice(i, 1); } }
 function trees(n, r0, r1, seed){ let s = seed; const rnd = () => (s = (s*16807) % 2147483647)/2147483647; for (let i = 0; i < n; i++) { const a = rnd()*Math.PI*2, r = r0 + rnd()*(r1 - r0), x = Math.cos(a)*r, z = Math.sin(a)*r;
   add2(ROOM, new THREE.CylinderGeometry(.18, .26, 4, 6), Mc(0x6b4a2e), x, 2, z); const f = add2(ROOM, new THREE.ConeGeometry(1.6 + rnd(), 4.5 + rnd()*2, 7), Mc([0x3f6b3a, 0x4f7a44, 0x5a8a4a][i % 3]), x, 5.6, z); f.rotation.y = rnd()*3; } }
 let water = null;
