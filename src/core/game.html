@@ -1207,7 +1207,8 @@ KUNDS.forEach(buildKund);
 
 /* ---------- trees: areca groves, coconut palms, broadleaf ---------- */
 (() => {
-  const avoid = [[D.x,D.z,19],[B.x,B.z,12],[STAND.x,STAND.z,6],[N.x,N.z,8],[A.x,A.z-10,40],[0,60,10], ...KUNDS.map(k => [k.x, k.z+1, 14]), ...STALLS.map(s => [s.x, s.z, 10]),
+  const avoid = [[D.x,D.z,19],[B.x,B.z,12],[-26,-6,10],   // [-26,-6]: the Kalabhairava shrine and its front yard (arati devotees stand there)
+                 [STAND.x,STAND.z,6],[N.x,N.z,8],[A.x,A.z-10,40],[0,60,10], ...KUNDS.map(k => [k.x, k.z+1, 14]), ...STALLS.map(s => [s.x, s.z, 10]),
     [BH.x,BH.z,15],[BH.x-14,BH.z,5],[YH.x,YH.z,12.5],[KG.x,KG.z,13.5],[FM.x,FM.z,13],[GS.x,GS.z,12.5],[GS.x-11,GS.z,4]];
   const SEGS = [[{x:-19,z:-25},{x:YH.x+4,z:YH.z+6.6}], [{x:3,z:22},{x:BH.x-10.5,z:BH.z}], [{x:16,z:50},{x:GS.x-9,z:GS.z}], [{x:-16,z:50},{x:KG.x+9,z:KG.z}], [{x:10,z:-15},{x:FM.x,z:FM.z+6.5}], [{x:0,z:-8},{x:-20,z:-20}], [{x:0,z:-8},{x:KUNDS[0].x,z:KUNDS[0].z1+3}], [{x:0,z:8},{x:KUNDS[1].x,z:KUNDS[1].z1+3}], ...ROUTE.map((a,i) => [a, ROUTE[(i+1)%ROUTE.length]])];
   const clearOfRoads = (x,z) => SEGS.every(([a,b]) => segDist(x,z,a,b) > 4);
@@ -2717,7 +2718,7 @@ ACTIONS.photo = () => {
 };
 function flash(){ const f = $('#flash'); f.style.transition = 'none'; f.style.opacity = 1; void f.offsetWidth; f.style.transition = 'opacity .7s'; f.style.opacity = 0; }
 function showPhoto(url){
-  const img = new Image();
+  window.__photoName = null; const img = new Image();
   img.onload = () => {
     const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
     g.fillStyle = '#fbf6ec'; g.fillRect(0, 0, W, H);
@@ -2735,7 +2736,7 @@ function showPhoto(url){
 }
 $('#photoSave').addEventListener('click', async () => {
   if (!downloadsNS || !photoBlob) return;
-  try { const r = await downloadsNS.save({filename:'isha-yatra-peacock.jpg', data:photoBlob}); if (r && r.status === 'saved') toast(tr('Photo saved')); }
+  try { const r = await downloadsNS.save({filename: window.__photoName || 'isha-yatra-peacock.jpg', data:photoBlob}); if (r && r.status === 'saved') toast(tr('Photo saved')); }
   catch (e) { if (!e || (e.code !== 'declined' && e.code !== 'rate_limited')) { $('#photoSave').hidden = true; $('#photoHint').hidden = false; } }
 });
 $('#photoClose').addEventListener('click', () => { $('#photoBox').hidden = true; });
@@ -3310,6 +3311,7 @@ function refreshUI(){
   if (window.__saUI) try { const o = __saUI(primary, sec); if (o) { ({primary, sec} = o); name = o.name || name; info = o.info || info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } } catch (e) { reportErr(e, 'ui:__saUI'); }
   if (window.__jrUI) try { const o = __jrUI(primary, sec); if (o) { ({primary, sec} = o); name = o.name; info = o.info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } } catch (e) { reportErr(e, 'ui:__jrUI'); }
   if (window.__vyUI) try { const o = __vyUI(z, primary, sec, name, info); if (o) { ({primary, sec, name, info} = o); $('#placeName').textContent = name; $('#placeInfo').textContent = info; } } catch (e) { reportErr(e, 'ui:__vyUI'); }
+  if (window.__drUI) try { const o = __drUI(primary, sec); if (o) { ({primary, sec} = o); if (o.name) { name = o.name; info = o.info || info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } } } catch (e) { reportErr(e, 'ui:__drUI'); }
   if (PRES.on && !player.sitting && !player.riding) { primary = B_('🙏 Sit with closed eyes', 'presSit'); }
   const pb = $('#primary'), pl = $('#primaryLink');
   if (primary.href) { pb.hidden = true; pl.hidden = false; pl.href = primary.href; pl.textContent = primary.label; }
@@ -3895,7 +3897,7 @@ function coverCheck(){   // real time, so slow devices pause just as quickly
   for (const el of document.querySelectorAll(COVER_SOFT)) if (shown(el)) { COVER.mode = 1; return; }
 }
 const netUpd = (a, b) => Net.update(a, b);
-const TICKS = [['vy', '__vyTick'], ['jr', '__jrTick'], ['lv', '__lvTick'], ['sa', '__saTick'], ['toh', '__tohTick'], ['ak', '__akTick'], ['mg', '__mgTick'], ['vyfix', '__vyfixTick'], ['hub', '__hubTick'], ['yatra', '__yatraTick']];
+const TICKS = [['vy', '__vyTick'], ['jr', '__jrTick'], ['lv', '__lvTick'], ['sa', '__saTick'], ['toh', '__tohTick'], ['ak', '__akTick'], ['mg', '__mgTick'], ['vyfix', '__vyfixTick'], ['hub', '__hubTick'], ['yatra', '__yatraTick'], ['drops', '__dropsTick']];
 function frame(){
   requestAnimationFrame(frame);
   try { frameBody(); } catch (e) { reportErr(e, 'frame'); try { renderer.render(scene, camera); } catch (_) {} }
@@ -4015,7 +4017,7 @@ function frameBody(){
     camera.position.lerp(photoV.set(photo.camP.x, h + 1.7, photo.camP.z), Math.min(1, photo.t*2.5)); camera.lookAt(photo.look.x, h + 1.15, photo.look.z); }
   sky.position.copy(camera.position); updateMotes(t, pp); dsTick();
   { const f = (innerHeight > innerWidth ? 58 : 50) + (inside ? 18 : 0); if (Math.abs(camera.fov - f) > .05) { camera.fov += (f - camera.fov) * Math.min(1, dt*4); camera.updateProjectionMatrix(); } }
-  if (player.label) player.label.visible = pa.g.visible && !dsWatch && camera.position.distanceTo(pp) > 5.2;
+  if (player.label) player.label.visible = pa.g.visible && !dsWatch && !window.__phOn && camera.position.distanceTo(pp) > 5.2;
   if (innerWidth !== lastW || innerHeight !== lastH) { lastW = innerWidth; lastH = innerHeight; renderer.setSize(innerWidth, innerHeight); fitCam(); }
   sun.position.set(pp.x + 55, 85, pp.z + 35); sun.target.position.set(pp.x, 0, pp.z);
   updateRoofs();

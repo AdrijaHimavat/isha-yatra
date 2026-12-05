@@ -274,6 +274,8 @@ book.innerHTML = `<div class="y-sheet" role="dialog" aria-modal="true" aria-labe
   <div class="y-body" id="yBody"></div></div>`;
 document.body.appendChild(book);
 let bookTab = 'today';
+const XTABS = [], XGATHER = [];
+function addTab(o){ if (XTABS.some(x => x.id === o.id)) return; const b = document.createElement('button'); b.type = 'button'; b.dataset.ytab = o.id; b.textContent = tr(o.label); o.btn = b; XTABS.push(o); book.querySelector('.y-tabs').appendChild(b); }
 function openBook(tab){ bookTab = tab || bookTab; book.hidden = false; renderBook(); setTimeout(() => { const b = book.querySelector('.y-x'); b && b.focus({preventScroll: true}); }, 30); }
 function closeBook(){ book.hidden = true; }
 book.addEventListener('click', e => {
@@ -289,7 +291,8 @@ book.addEventListener('click', e => {
     if (p.tab >= 0) { const b = document.querySelector(`#tabs [data-tab="${p.tab}"]`); if (b) b.click(); }
     else if (p.x != null) { standUp(); player.path = null; player.a.g.position.set(p.x, heightAt(p.x, p.z), p.z); }
     return; }
-  if (v === 'guide') { closeBook(); if (window.__tour && __tour.compStart) __tour.compStart(); }
+  if (v === 'guide') { closeBook(); if (window.__tour && __tour.compStart) __tour.compStart(); return; }
+  const xt = XTABS.find(o => o.id === bookTab); if (xt && xt.click) xt.click(a, v);
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !book.hidden) { e.stopPropagation(); closeBook(); } }, true);
 function untilTxt(h, m){ const now = new Date(), t = new Date(now); t.setHours(h, m, 0, 0); if (t <= now) t.setDate(t.getDate() + 1); const mins = Math.round((t - now)/60000);
@@ -297,6 +300,8 @@ function untilTxt(h, m){ const now = new Date(), t = new Date(now); t.setHours(h
 function renderBook(){
   book.querySelectorAll('[data-ytab]').forEach(b => { b.classList.toggle('on', b.dataset.ytab === bookTab); b.setAttribute('aria-selected', b.dataset.ytab === bookTab); });
   const y = Y(), body = book.querySelector('#yBody');
+  XTABS.forEach(o => { o.btn.textContent = tr(o.label); });
+  const xt = XTABS.find(o => o.id === bookTab); if (xt) { xt.render(body); return; }
   if (bookTab === 'today') {
     const L = lightLevel();
     const light = `<div class="y-light"><span class="y-lamp" style="--l:${(L/12).toFixed(2)}"></span><div><b>${esc(tr('Your inner light'))}</b><small>${esc(tr(L < 1 ? 'A small flame. It grows with every sacred moment.' : L < 5 ? 'Your light is growing.' : L < 9 ? 'Your light is bright and steady.' : 'Your light shines for everyone around you.'))}</small></div></div>`;
@@ -307,7 +312,7 @@ function renderBook(){
       return `<li class="${done ? 'done' : ''}"><span class="y-chk">${done ? '✓' : ''}</span><div><span>${esc(tr(k.t))}${k.on.sit && !done ? `<small>${sitLeft(k)}</small>` : ''}</span>${tag}</div>${way}</li>`; }).join('');
     const msw = (typeof mswText === 'function' && mswText()) ? `<p class="y-note">🔱 ${esc(mswText())}</p>` : '';
     body.innerHTML = `<div class="y-day"><h3>${esc(tr(d.title))}</h3><p>${esc(tr(d.lead))}</p></div><ul class="y-tasks">${rows}</ul>
-      <div class="y-live"><b>${esc(tr('Gatherings'))}</b><span>🌅 ${esc(tr('Guru Pooja'))} · 5:30 AM · ${esc(untilTxt(5, 30))}</span><span>🪷 ${esc(tr('Presence Time'))} · 6:20 PM · ${esc(untilTxt(18, 20))}</span></div>
+      <div class="y-live"><b>${esc(tr('Gatherings'))}</b><span>🌅 ${esc(tr('Guru Pooja'))} · 5:30 AM · ${esc(untilTxt(5, 30))}</span><span>🪷 ${esc(tr('Presence Time'))} · 6:20 PM · ${esc(untilTxt(18, 20))}</span>${XGATHER.map(f => { try { return f() || ''; } catch (_) { return ''; } }).join('')}</div>
       ${msw}${light}<button type="button" class="y-btn" data-y="guide">🙏 ${esc(tr('Walk with the guide'))}</button>`;
   } else if (bookTab === 'passport') {
     const found = PLACES.filter(p => y.f[p.id]).length;
@@ -383,5 +388,6 @@ function hideLocked(){
 }
 hideLocked();
 try { const mo = new MutationObserver(hideLocked); ['#genderSeg', '#clothSeg'].forEach(q => { const el = document.querySelector('#start ' + q); if (el) mo.observe(el, {childList: true, subtree: true}); }); } catch (_) {}
-window.__yatra = {DAYS, PLACES, MOMENTS, Y, openBook, closeBook, lightLevel, complete, dayDone, render, emit: e => QUEUE.push(e)};
+window.__yatra = {DAYS, PLACES, MOMENTS, Y, openBook, closeBook, lightLevel, complete, dayDone, render, emit: e => QUEUE.push(e),
+  addTab, addGather: f => { XGATHER.push(f); }, addMoment: (id, icon, name) => { if (!MOMENTS[id]) MOMENTS[id] = [icon, name]; }, stamp: stampMoment};
 })();

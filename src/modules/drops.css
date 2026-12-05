@@ -1,0 +1,71 @@
+/* ===== Drops: the 30-day calendar, speech bubbles, photo mode, errands, kolam ===== */
+/* four tabs fit on a small phone */
+.y-tabs button{min-width:0;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){.y-tabs{gap:4px;padding:4px 10px 10px}.y-tabs button{font-size:12.5px}}
+/* a small dot when something new is waiting */
+.y-bookbtn.dr-new,[data-ytab="drops"].dr-new{position:relative}
+.y-bookbtn.dr-new::before,[data-ytab="drops"].dr-new::before{content:'';position:absolute;top:4px;inset-inline-end:6px;width:9px;height:9px;border-radius:50%;background:#ff5a4f;box-shadow:0 0 0 2px #fff8ec}
+/* the calendar */
+.dr-head h3{margin:4px 0 2px}
+.dr-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 6px}
+@media (max-width:380px){.dr-grid{grid-template-columns:repeat(5,1fr)}}
+.dr-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:6px 2px;border:0;border-radius:var(--y-r2);background:var(--y-surface2);color:var(--y-soft);font:600 11px var(--font);cursor:pointer}
+.dr-cell span{font-size:21px;line-height:1}
+.dr-cell.lock{opacity:.55;cursor:default}
+.dr-cell.lock span{font-size:15px;filter:grayscale(1)}
+.dr-cell.open{background:#fff;color:var(--y-ink);box-shadow:inset 0 0 0 1.5px rgba(232,137,46,.35)}
+.dr-cell.today{box-shadow:inset 0 0 0 2.5px var(--y-accent),0 0 16px rgba(232,137,46,.45);animation:drGlow 2.4s ease-in-out infinite}
+.dr-cell.sel{background:#ffe7c9}
+.dr-cell.new::after{content:'';position:absolute;top:5px;inset-inline-end:5px;width:8px;height:8px;border-radius:50%;background:#ff5a4f}
+.dr-cell:focus-visible{outline:3px solid var(--y-accent);outline-offset:2px}
+@keyframes drGlow{50%{box-shadow:inset 0 0 0 2.5px var(--y-accent),0 0 26px rgba(232,137,46,.7)}}
+.dr-det{display:flex;gap:12px;align-items:flex-start;margin:6px 0 4px;padding:12px;border-radius:var(--y-r2);background:#fff;box-shadow:0 2px 10px rgba(43,29,18,.08)}
+.dr-det-i{font-size:34px;line-height:1}
+.dr-det small{color:var(--y-soft)}.dr-det b{display:block;font-size:16.5px;margin:1px 0 2px}.dr-det p{margin:0 0 8px;color:var(--y-soft);font-size:14px}
+/* the day card */
+.dr-card{text-align:center}
+.dr-gift{font-size:46px;line-height:1;margin:2px 0 4px;animation:drPop .7s cubic-bezier(.2,1.6,.4,1)}
+.dr-n{display:block;color:var(--y-soft);font-weight:600}
+.dr-btns{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+@keyframes drPop{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+/* speech bubble over a pilgrim */
+.dr-bub{position:fixed;left:0;top:0;z-index:25;max-width:min(76vw,290px);padding:8px 13px 9px;border-radius:16px;background:#fff8ec;color:#2b1d12;font:15px/1.35 var(--font);box-shadow:0 6px 20px rgba(0,0,0,.22);pointer-events:none;transition:opacity .2s;margin-top:-12px}
+.dr-bub[hidden]{display:none}
+.dr-bub::after{content:'';position:absolute;left:calc(50% + var(--tx,0px));bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff8ec}
+.dr-bub b{display:block;font-size:12.5px;color:var(--y-accent2,#c0632e)}.dr-bub b small{font-weight:600;color:#7a6550}
+/* the errand you are on */
+#drQ{position:absolute;left:max(12px,env(safe-area-inset-left));z-index:20;max-width:min(300px,calc(100vw - 110px));display:flex;gap:6px;align-items:center;padding:7px 12px;border:0;border-radius:14px;color:var(--cream);font:600 13px var(--font);text-align:start;cursor:pointer}
+#drQ[hidden]{display:none}
+#drQ i{font-style:normal;opacity:.75}
+body.rtl #drQ{left:auto;right:max(12px,env(safe-area-inset-right))}
+/* photo mode: everything but the view and the photo controls steps aside */
+body.dr-photo #hud > *,body.dr-photo #yWp,body.dr-photo .dr-bub,body.dr-photo #yTrack{visibility:hidden!important}
+#drPh{position:fixed;inset:0;z-index:28;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 14px)}
+#drPh[hidden]{display:none}
+#drPh button{pointer-events:auto;cursor:pointer}
+.dr-ph-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dr-ph-top span{flex:1;text-align:center;color:#fff;font:600 13px var(--font);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.dr-ph-x,.dr-ph-b{min-width:var(--y-tap);min-height:var(--y-tap);padding:0 14px;border:0;border-radius:999px;background:rgba(20,14,8,.55);color:#fff;font:600 14px var(--font);backdrop-filter:blur(6px)}
+.dr-ph-b.on{background:var(--y-accent)}
+.dr-ph-bot{display:flex;flex-direction:column;align-items:center;gap:12px}
+.dr-ph-f{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dr-ph-f button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:rgba(20,14,8,.55);color:#fff;font:600 13.5px var(--font)}
+.dr-ph-f button.on{background:#fff;color:var(--y-ink)}
+.dr-ph-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(420px,100%);gap:12px}
+.dr-ph-row .dr-ph-b{justify-self:end}
+.dr-shut{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.28);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.dr-shut:active{transform:scale(.92);background:#fff}
+.dr-ph-x:focus-visible,.dr-ph-b:focus-visible,.dr-shut:focus-visible,.dr-ph-f button:focus-visible{outline:3px solid #ffd79a;outline-offset:2px}
+/* kolam */
+.dr-ko{position:relative;width:min(440px,100%);text-align:center}
+.dr-ko .y-x{position:absolute;top:10px;inset-inline-end:10px}
+.dr-ko h3{margin:6px 40px 2px}
+.dr-ko-tip{margin:0 0 8px;color:var(--y-soft);font-size:14px}
+.dr-ko canvas{width:100%;max-width:min(380px,62vh);aspect-ratio:1;border-radius:14px;touch-action:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);cursor:crosshair}
+.dr-ko-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.dr-ko-a{width:40px;height:40px;border:0;border-radius:50%;background:var(--y-surface2);color:var(--y-ink);font-size:20px;cursor:pointer}
+.dr-ko-name{min-width:84px;font-weight:700}
+.dr-ko-cols{display:inline-flex;gap:6px;margin-inline-start:8px}
+.dr-ko-cols button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.2);cursor:pointer}
+.dr-ko-cols button.on{box-shadow:0 0 0 3px var(--y-accent)}
+@media (prefers-reduced-motion:reduce){.dr-cell.today,.dr-gift{animation:none}}

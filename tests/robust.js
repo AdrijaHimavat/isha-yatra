@@ -24,6 +24,10 @@ const results = []; const check = (name, ok, info) => { results.push(ok); consol
 
   // 2. remote players joining and leaving 50 times: GPU memory returns to where it was
   const mem = () => p.evaluate(() => Object.assign({}, __dbg.renderer.info.memory));
+  // warm-up: draw the whole scene once without frustum culling, so things that merely walk into view during the
+  // loop (NPCs, name tags) are already on the GPU and only real leaks can raise the count
+  await p.evaluate(() => { const R = __dbg.renderer, S = __dbg.scene, C = __dbg.camera, off = [];
+    S.traverse(o => { if (o.frustumCulled) { o.frustumCulled = false; off.push(o); } }); R.render(S, C); off.forEach(o => { o.frustumCulled = true; }); });
   const m0 = await mem();
   await p.evaluate(async () => { const N = __dbg.Net; for (let i = 0; i < 50; i++) { N.upsert('tst' + (1000 + i), {n: 'Guest' + i, l: [i % 2 ? 'm' : 'f', 0, 0, 1, i % 5, 0], x: 2 + (i % 5), z: 20, r: 0, p: 'idle'}); await new Promise(r => requestAnimationFrame(r)); N.remove('tst' + (1000 + i)); } });
   await p.waitForTimeout(500); const m1 = await mem();

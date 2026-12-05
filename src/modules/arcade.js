@@ -83,6 +83,7 @@ const ICONS = {
   mango: mk(10, 10, g => { R_(g, '#f2a52c', 2, 2, 6, 7); R_(g, '#e0662c', 2, 6, 6, 3); R_(g, '#fff3b0', 3, 3, 1, 2); R_(g, '#5f8a3a', 5, 0, 1, 2); R_(g, '#7aa84a', 6, 0, 3, 1); }),
   diya: mk(10, 10, g => { R_(g, '#b8642e', 1, 6, 8, 3); R_(g, '#8a4a20', 2, 8, 6, 1); R_(g, '#ffd35c', 4, 2, 2, 4); R_(g, '#fff3b0', 4, 3, 1, 2); R_(g, '#ff7a2a', 5, 1, 1, 2); }),
   beads: mk(10, 10, g => { for (let i = 0; i < 10; i++) { const a = i/10*Math.PI*2; R_(g, i % 3 ? '#8a3a20' : '#c0632e', Math.round(4 + Math.cos(a)*3.5), Math.round(4 + Math.sin(a)*3.5), 2, 2); } R_(g, '#ffd35c', 4, 8, 2, 2); }),
+  umbrella: mk(10, 10, g => { R_(g, '#3f7fd8', 1, 2, 8, 3); R_(g, '#6aa8ff', 2, 1, 6, 1); R_(g, '#2a5fa8', 1, 4, 8, 1); R_(g, '#3a2a1a', 5, 4, 1, 5); R_(g, '#3a2a1a', 3, 8, 2, 1); }),
   chai: mk(10, 10, g => { R_(g, '#e6d2b0', 2, 4, 6, 5); R_(g, '#b89a6a', 2, 4, 1, 5); R_(g, '#c27a3a', 3, 4, 4, 1); R_(g, '#e6d2b0', 8, 5, 1, 2); R_(g, '#fff', 3, 1, 1, 2); R_(g, '#fff', 6, 0, 1, 2); })};
 const DOG = mk(22, 11, g => { const n = '#a87a4e', N = '#7a5234', e = '#2a1d2e'; R_(g, n, 3, 5, 15, 5); R_(g, N, 3, 8, 15, 2); R_(g, n, 15, 2, 6, 6); R_(g, N, 16, 1, 2, 2); R_(g, N, 19, 1, 2, 2); R_(g, e, 20, 5, 1, 1); R_(g, e, 17, 4, 2, 1); R_(g, N, 0, 6, 4, 2); R_(g, '#c99a6e', 6, 6, 6, 1); });
 const COW = mk(30, 17, g => { const w = '#f6f2e8', W = '#cfc8b6', k = '#4a3a3a'; R_(g, w, 2, 6, 22, 9); R_(g, W, 2, 12, 22, 3); R_(g, k, 6, 8, 5, 3); R_(g, k, 15, 7, 4, 4); R_(g, w, 21, 3, 8, 8); R_(g, W, 21, 8, 8, 3); R_(g, '#e8b0a0', 26, 8, 3, 3); R_(g, k, 25, 5, 1, 1);
@@ -114,11 +115,17 @@ TILE.crack = mk(16, 6, g => { R_(g, '#a8784a', 0, 0, 16, 6); R_(g, '#6b4428', 3,
 TILE.cloud = mk(16, 8, g => { R_(g, '#f4f0ff', 1, 2, 14, 5); R_(g, '#ffffff', 3, 0, 8, 3); R_(g, '#d6d0ee', 1, 6, 14, 2); });
 TILE.lotus = mk(16, 16, g => { R_(g, '#d8c49a', 0, 0, 16, 16); R_(g, '#a88a5a', 0, 15, 16, 1); R_(g, '#a88a5a', 15, 0, 1, 16); R_(g, '#f4e7c8', 0, 0, 16, 1); R_(g, '#f4e7c8', 0, 0, 1, 16);
   R_(g, '#e8892e', 7, 3, 2, 7); R_(g, '#ffb02e', 7, 3, 1, 3); R_(g, '#e8892e', 5, 6, 2, 4); R_(g, '#e8892e', 9, 6, 2, 4); R_(g, '#e8892e', 3, 8, 2, 2); R_(g, '#e8892e', 11, 8, 2, 2); R_(g, '#c0392b', 4, 11, 8, 1); R_(g, '#c0392b', 3, 12, 10, 1); });
+TILE.wet = mk(16, 16, g => { R_(g, '#7f8a96', 0, 0, 16, 16); R_(g, '#a9b8c8', 0, 0, 16, 2); R_(g, '#5c6672', 0, 14, 16, 2); R_(g, '#5c6672', 7, 2, 1, 12); R_(g, '#cfe6ff', 2, 3, 4, 1); R_(g, '#cfe6ff', 10, 6, 3, 1); R_(g, '#9fb2c6', 3, 8, 2, 3); });
+const FROG = [0, 1].map(f => mk(12, 9, g => { R_(g, '#3f8f2f', 2, 3, 8, 5); R_(g, '#5fb84a', 3, 3, 6, 2); R_(g, '#3f8f2f', 2, 1, 3, 3); R_(g, '#3f8f2f', 7, 1, 3, 3); R_(g, '#fff', 3, 1, 1, 1); R_(g, '#fff', 8, 1, 1, 1); R_(g, '#1a1a1a', 3, 2, 1, 1); R_(g, '#1a1a1a', 8, 2, 1, 1);
+  if (f) { R_(g, '#2f6f22', 0, 6, 3, 2); R_(g, '#2f6f22', 9, 6, 3, 2); } else { R_(g, '#2f6f22', 1, 7, 2, 2); R_(g, '#2f6f22', 9, 7, 2, 2); } }));
 TILE.used = mk(16, 16, g => { R_(g, '#9a8a6a', 0, 0, 16, 16); R_(g, '#7a6a4e', 0, 15, 16, 1); R_(g, '#7a6a4e', 15, 0, 1, 16); R_(g, '#b8a888', 0, 0, 16, 1); R_(g, '#b8a888', 0, 0, 1, 16); R_(g, '#8a7a5a', 6, 6, 4, 4); });
 /* ---------- the level ---------- */
 // tiles: 1 ground top, 2 ground body, 3 plank, 4 lotus block, 5 used, 6 stone, 7 crumbling plank, 8 cloud
 const LW = 262, FIN = 249*TS;
-let MAP, BLK, ENT, STN, DECO, MOV, CART_E;
+let MAP, BLK, ENT, STN, DECO, MOV, CART_E, LV = 1;
+// levels open day by day (the 30-day calendar in drops.js); level 1 is always open
+const LVS = [[1, '🌅', S('Dawn run')], [2, '🌧️', S('Rainy morning')]];
+const lvOpen = n => n === 1 || !!(window.__dropOpen && __dropOpen('lfs' + n));
 const set = (x, y, v) => { if (x >= 0 && x < LW && y >= 0 && y < ROWS) MAP[y*LW + x] = v; };
 function build(){
   MAP = new Uint8Array(LW*ROWS); BLK = {}; ENT = []; STN = []; DECO = []; MOV = []; CART_E = null;
@@ -127,6 +134,27 @@ function build(){
   const block = (x, y, kind) => { set(x, y, 4); BLK[x + ',' + y] = kind; };
   const coins = (a, b, y, arc) => { for (let x = a; x <= b; x++) { const k = (x - a)/Math.max(1, b - a), yy = arc ? y - Math.sin(k*Math.PI)*arc : y; ENT.push({t: 'coin', x: x*TS + 3, y: yy*TS + 3, w: 10, h: 10}); } };
   const ob = (t, x, ex) => ENT.push(Object.assign({t, x: x*TS, y: 0, w: 0, h: 0, ph: Math.random()*6}, ex || {}));
+  // level 2: a rainy morning — wide puddles, slippery wet stones, leaky roofs, frogs, and umbrellas
+  const level2 = () => {
+    ground(0, 34); ground(38, 66); ground(70, 92);
+    DECO.push({t: 'cottage', x: 1*TS});
+    coins(6, 10, 5, 1); block(9, 3, 'umbrella'); ob('puddle', 13, {w: 36}); STN.push({k: 'shower', x: 20*TS, done: false});
+    row(23, 27, 4, 9); coins(23, 27, 3); ob('frog', 29); block(32, 4, 'coin'); block(33, 4, 'beads'); coins(35, 37, 5, 1.5);
+    ob('drip', 41); ob('puddle', 44); ob('dog', 47); row(50, 53, 4, 9); coins(50, 53, 3);
+    row(55, 57, 2, 8); row(59, 61, 1, 8); ENT.push({t: 'glotus', x: 60*TS + 1, y: 0*TS + 2, w: 14, h: 12}); coins(55, 57, 1);   // golden lotus 1: above the rain clouds
+    STN.push({k: 'brush', x: 63*TS, done: false}); MOV.push({x: 67*TS, y: 6*TS + 6, w: 40, h: 8, x0: 66.6*TS, x1: 68.6*TS, sp: 26, dir: 1}); coins(67, 69, 4, 1);
+    ob('frog', 74); row(77, 80, 4, 9); block(78, 1, 'mango'); ob('cow', 86); ENT.push({t: 'glotus', x: 87*TS + 1, y: 3*TS, w: 14, h: 12});   // golden lotus 2: above the cow
+    MOV.push({x: 94*TS, y: 6*TS + 6, w: 40, h: 8, x0: 93.6*TS, x1: 97*TS, sp: 38, dir: 1}); coins(94, 99, 4, 1);
+    ground(101, 140); STN.push({k: 'clothes', x: 106*TS, done: false}); ob('frog', 111); block(115, 4, 'umbrella'); block(116, 4, 'coin5');
+    row(120, 123, 5, 7); row(124, 127, 3, 7); coins(124, 127, 2); ob('drip', 131); ob('puddle', 134, {w: 36}); coins(129, 139, 5, 1);
+    ground(143, 172); row(141, 142, 6, 3); STN.push({k: 'mat', x: 148*TS, done: false}); block(152, 4, 'chai'); block(153, 4, 'coin'); ob('frog', 157); ob('dog', 162);
+    row(165, 167, 4, 9); ENT.push({t: 'glotus', x: 166*TS + 1, y: 2*TS + 2, w: 14, h: 12}); block(170, 4, 'bike');   // golden lotus 3: on the wet ledge
+    ground(175, 262); CART_E = {x: 176*TS, y: 7*TS - 30, w: 48, h: 30, x0: 176*TS, x1: 212*TS, on: false, done: false};
+    for (let i = 0; i < 14; i++) ENT.push({t: 'coin', x: (180 + i*2.4)*TS, y: (2 + (i % 3))*TS, w: 10, h: 10});
+    ob('peacock', 220); ob('frog', 225); block(229, 4, 'coin5'); block(230, 4, 'umbrella'); ob('puddle', 234, {w: 36}); coins(238, 245, 5, 1);
+    DECO.push({t: 'lamp', x: 232}, {t: 'lamp', x: 238}, {t: 'lamp', x: 244}, {t: 'crowd', x: 246*TS}, {t: 'adiyogi', x: 253*TS});
+  };
+  if (LV === 2) level2(); else {
   // part 1: cottage → bath area
   ground(0, 39); ground(42, 72); ground(75, 92);
   DECO.push({t: 'cottage', x: 1*TS});
@@ -148,8 +176,11 @@ function build(){
   for (let i = 0; i < 14; i++) ENT.push({t: 'coin', x: (180 + i*2.4)*TS, y: (2 + (i % 3))*TS, w: 10, h: 10});
   ob('peacock', 220); ob('monkey', 225); block(229, 4, 'coin5'); block(230, 4, 'mango'); ob('cow', 234); coins(238, 245, 5, 1);
   DECO.push({t: 'lamp', x: 232}, {t: 'lamp', x: 238}, {t: 'lamp', x: 244}, {t: 'crowd', x: 246*TS}, {t: 'adiyogi', x: 253*TS});
+  }
   for (const e of ENT) {
-    if (e.t === 'puddle') { e.w = 20; e.h = 3; e.y = 7*TS - 3; }
+    if (e.t === 'puddle') { e.w = e.w || 20; e.h = 3; e.y = 7*TS - 3; }
+    if (e.t === 'frog') { e.w = 10; e.h = 8; e.y = 7*TS - 8; e.vy = 0; e.base = e.y; e.bt = 0; }
+    if (e.t === 'drip') { e.x += 5; e.w = 5; e.h = 6; e.y = 3*TS; }
     if (e.t === 'dog') { e.w = 20; e.h = 9; e.y = 7*TS - 9; }
     if (e.t === 'cow') { e.w = 26; e.h = 14; e.y = 7*TS - 14; }
     if (e.t === 'monkey') { e.w = 12; e.h = 13; e.y = 7*TS - 13; e.vy = 0; e.base = e.y; e.thrown = false; }
@@ -158,7 +189,7 @@ function build(){
     if (e.t === 'peacock') { e.w = 22; e.h = 11; e.y = 7*TS - 28; e.fly = false; } }
 }
 const tileAt = (tx, ty) => tx < 0 || tx >= LW || ty < 0 || ty >= ROWS ? 0 : MAP[ty*LW + tx];
-const solid = (tx, ty) => { if (tx < 0 || tx >= LW) return true; const v = tileAt(tx, ty); return v === 1 || v === 2 || v === 4 || v === 5 || v === 6; };
+const solid = (tx, ty) => { if (tx < 0 || tx >= LW) return true; const v = tileAt(tx, ty); return v === 1 || v === 2 || v === 4 || v === 5 || v === 6 || v === 9; };
 const oneway = (tx, ty) => { const v = tileAt(tx, ty); return v === 3 || v === 7 || v === 8; };
 /* ---------- overlay, HUD and controls ---------- */
 const ov = document.createElement('div'); ov.id = 'lfs'; ov.hidden = true;
@@ -169,9 +200,9 @@ document.body.appendChild(ov);
 const cv = ov.querySelector('#lfsCv'), g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
 const card = ov.querySelector('#lfsCard');
 const STEPS = [['shower', '🚿', S('Shower')], ['brush', '🪥', S('Brush teeth')], ['clothes', '👕', S('Sadhana clothes')], ['mat', '🧘', S('Yoga mat')]];
-const PWI = {bike: ['🚲', 10], magnet: ['🥭', 8], dj: ['📿', 10]};
+const PWI = {bike: ['🚲', 10], magnet: ['🥭', 8], dj: ['📿', 10], umb: ['☂️', 12]};
 const G_ = {st: 'title', t: 0, clock: 0, coins: 0, score: 0, lotus: 0, combo: 0, comboT: 0, hero: null, cam: 0, camY: 0, VW: 256, VHc: 144, OFFY: 0, pops: [], parts: [], freeze: 0, freezeK: null,
-  pw: {bike: 0, magnet: 0, dj: 0, shield: false}, keys: {L: false, R: false, J: false}, jumpBuf: 0, coyote: 0, djUsed: false, last: 0, music: 0, note: 0, raf: 0, fast: 1, shake: 0, stop: 0, hurried: false, hits: 0, fin: 0, tick: 0};
+  pw: {bike: 0, magnet: 0, dj: 0, umb: 0, shield: false}, keys: {L: false, R: false, J: false}, jumpBuf: 0, coyote: 0, djUsed: false, last: 0, music: 0, note: 0, raf: 0, fast: 1, shake: 0, stop: 0, hurried: false, hits: 0, fin: 0, tick: 0};
 function fit(){ const W = innerWidth, top = ov.querySelector('.lfs-top').offsetHeight, pad = ov.querySelector('.lfs-pad').offsetHeight, avH = innerHeight - top - pad - 16, avW = W - 16;
   const aspect = Math.max(160/144, Math.min(256/144, avW/avH)); G_.VW = Math.round(144*aspect);
   G_.VHc = aspect <= 160/144 + .001 ? Math.max(VH, Math.min(240, Math.round(G_.VW*avH/avW))) : VH; G_.OFFY = G_.VHc - VH;
@@ -185,18 +216,21 @@ function hud(){ const c = ov.querySelector('#lfsClock'); c.textContent = '⏰ ' 
   const P = G_.pw; ov.querySelector('#lfsPw').innerHTML = Object.keys(PWI).filter(k => P[k] > 0).map(k => `<span style="--p:${Math.round(P[k]/PWI[k][1]*100)}%">${PWI[k][0]}</span>`).join('') + (P.shield ? '<span class="sh">🪔</span>' : '');
   ov.querySelector('#lfsSteps').innerHTML = STEPS.map(([k, i, l]) => `<span class="${STN && STN.find(s => s.k === k && s.done) ? 'on' : ''}" title="${esc(tr(l))}">${i}</span>`).join(''); }
 const newHero = () => ({x: 3*TS, y: 7*TS - 22, vx: 0, vy: 0, w: 10, h: 22, on: true, face: 1, inv: 0, white: false, mat: false, safeX: 3*TS, run: 0, land: 0, onMov: null, riding: false, pose: null});
-function reset(){ build(); Object.assign(G_, {st: 'play', t: 0, clock: 0, coins: 0, score: 0, lotus: 0, combo: 0, comboT: 0, cam: 0, pops: [], parts: [], freeze: 0, freezeK: null, pw: {bike: 0, magnet: 0, dj: 0, shield: false},
+function reset(){ build(); Object.assign(G_, {st: 'play', t: 0, clock: 0, coins: 0, score: 0, lotus: 0, combo: 0, comboT: 0, cam: 0, pops: [], parts: [], freeze: 0, freezeK: null, pw: {bike: 0, magnet: 0, dj: 0, umb: 0, shield: false},
   jumpBuf: 0, coyote: 0, djUsed: false, music: 0, note: 0, shake: 0, stop: 0, hurried: false, hits: 0, fin: 0, tick: 0}); G_.hero = newHero(); card.hidden = true; ov.querySelector('#lfsHurry').hidden = true; hud(); }
-function open(){ ov.hidden = false; window.__lfsOn = true; document.body.classList.add('lfs-on'); try { Sound.hush && Sound.hush('lfs', true); } catch (_) {} heroSet(); fit(); G_.st = 'title'; build(); G_.hero = newHero();
-  G_.cam = 0; G_.clock = 0; G_.coins = 0; G_.lotus = 0; G_.pw = {bike: 0, magnet: 0, dj: 0, shield: false}; hud(); showTitle(); G_.last = performance.now(); cancelAnimationFrame(G_.raf); G_.raf = requestAnimationFrame(loop); }
+function open(lv){ if (lv && lvOpen(lv)) LV = lv; else if (!lvOpen(LV)) LV = 1; ov.hidden = false; window.__lfsOn = true; document.body.classList.add('lfs-on'); try { Sound.hush && Sound.hush('lfs', true); } catch (_) {} heroSet(); fit(); G_.st = 'title'; build(); G_.hero = newHero();
+  G_.cam = 0; G_.clock = 0; G_.coins = 0; G_.lotus = 0; G_.pw = {bike: 0, magnet: 0, dj: 0, umb: 0, shield: false}; hud(); showTitle(); G_.last = performance.now(); cancelAnimationFrame(G_.raf); G_.raf = requestAnimationFrame(loop); }
 function close(){ ov.hidden = true; window.__lfsOn = false; document.body.classList.remove('lfs-on'); cancelAnimationFrame(G_.raf); G_.st = 'off'; try { Sound.hush && Sound.hush('lfs', false); } catch (_) {} refreshUI(); }
-function showTitle(){ card.hidden = false; const best = save.lfsBestScore ? `<p class="lfs-fine">🏆 ${esc(tr('Best score'))}: ${save.lfsBestScore}</p>` : '';
-  card.innerHTML = `<div class="lfs-title">LATE FOR<br>SADHANA?</div><p>${esc(tr('Guru Pooja starts at 5:30 AM. Shower, brush your teeth, put on your sadhana clothes, grab your mat, and reach Adiyogi in time!'))}</p>
-  <div class="lfs-items"><span>🚲 ${esc(tr('Bicycle'))}</span><span>🥭 ${esc(tr('Coin magnet'))}</span><span>🪔 ${esc(tr('Shield'))}</span><span>📿 ${esc(tr('Double jump'))}</span><span>☕ ${esc(tr('+1 minute'))}</span><span>🪷 ${esc(tr('3 golden lotuses'))}</span></div>
+const bestOf = n => n === 1 ? save.lfsBestScore || 0 : (save.lfsLv && save.lfsLv[n] && save.lfsLv[n].s) || 0;
+function showTitle(){ card.hidden = false; const bs = bestOf(LV), best = bs ? `<p class="lfs-fine">🏆 ${esc(tr('Best score'))}: ${bs}</p>` : '';
+  const pick = LVS.some(([n]) => n > 1 && lvOpen(n)) ? `<div class="lfs-lv" role="radiogroup" aria-label="${esc(tr('Choose a level'))}">${LVS.filter(([n]) => lvOpen(n)).map(([n, i, t]) => `<button type="button" role="radio" aria-checked="${LV === n}" class="${LV === n ? 'on' : ''}" data-lfs="lv" data-n="${n}">${i} ${esc(tr('Level {n}', {n: (() => { try { return new Intl.NumberFormat(lang).format(n); } catch (_) { return n; } })()}))}<small>${esc(tr(t))}</small></button>`).join('')}<span class="lfs-soon">🔒 ${esc(tr('More levels soon'))}</span></div>` : '';
+  card.innerHTML = `<div class="lfs-title">LATE FOR<br>SADHANA?</div>${pick}<p>${esc(LV === 2 ? tr('Rain at dawn! Puddles everywhere, slippery wet stones and leaky roofs. Grab an umbrella and still reach Adiyogi by 5:30!') : tr('Guru Pooja starts at 5:30 AM. Shower, brush your teeth, put on your sadhana clothes, grab your mat, and reach Adiyogi in time!'))}</p>
+  <div class="lfs-items">${LV === 2 ? `<span>☂️ ${esc(tr('Umbrella'))}</span>` : ''}<span>🚲 ${esc(tr('Bicycle'))}</span><span>🥭 ${esc(tr('Coin magnet'))}</span><span>🪔 ${esc(tr('Shield'))}</span><span>📿 ${esc(tr('Double jump'))}</span><span>☕ ${esc(tr('+1 minute'))}</span><span>🪷 ${esc(tr('3 golden lotuses'))}</span></div>
   <p class="lfs-fine">${esc(tr('◀ ▶ to run, ⤒ to jump. Bump the lotus blocks from below. Jump over the sleepy dogs and cows.'))}</p>${best}<button type="button" class="lfs-go" data-lfs="start">▶ ${esc(tr('Start'))}</button>`;
   setTimeout(() => { const b = card.querySelector('.lfs-go'); b && b.focus({preventScroll: true}); }, 50); }
 ov.addEventListener('click', e => { const b = e.target.closest('[data-lfs]'); if (!b) return; const a = b.dataset.lfs;
   if (a === 'close') return close(); if (a === 'start' || a === 'again') { Sound.bell(784, .05); return reset(); }
+  if (a === 'lv') { const n = +b.dataset.n; if (!lvOpen(n) || n === LV) return; LV = n; build(); G_.hero = newHero(); G_.cam = 0; Sound.pop(); showTitle(); const nb = card.querySelector(`[data-lfs="lv"][data-n="${n}"]`); nb && nb.focus({preventScroll: true}); return; }
   if (a === 'adiyogi') { close(); const t = [...document.querySelectorAll('#tabs [data-tab]')].find(x => TABS[+x.dataset.tab].label === 'Adiyogi'); if (t) t.click(); } });
 ov.querySelectorAll('.lfs-b').forEach(b => { const k = b.dataset.k, on = v => e => { e.preventDefault(); G_.keys[k] = v; if (v && k === 'J') G_.jumpBuf = .12; b.classList.toggle('on', v); };
   b.addEventListener('pointerdown', on(true)); ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, on(false))); b.addEventListener('contextmenu', e => e.preventDefault()); });
@@ -207,7 +241,7 @@ addEventListener('keyup', e => { if (ov.hidden) return; const k = KMAP[e.code]; 
 document.addEventListener('visibilitychange', () => { if (document.hidden) Object.keys(G_.keys).forEach(k => G_.keys[k] = false); });
 /* ---------- sound ---------- */
 const T_ = (a, b, d, v, w, dl) => setTimeout(() => Sound.tone(a, b, d, v, w), dl || 0);
-const sfx = {jump: () => T_(420, 780, .12, .04, 'square'), dj: () => T_(600, 1100, .12, .04, 'square'), coin: n => T_(988*Math.pow(1.06, Math.min(12, n || 0)), 1480*Math.pow(1.06, Math.min(12, n || 0)), .08, .035, 'square'),
+const sfx = {ribbit: () => { T_(260, 200, .06, .025, 'square'); T_(300, 220, .06, .025, 'square', 90); }, thunder: () => { Sound.tone(70, 38, 1.6, .05, 'sawtooth'); Sound.tone(55, 30, 2.2, .04, 'sine', .1); }, jump: () => T_(420, 780, .12, .04, 'square'), dj: () => T_(600, 1100, .12, .04, 'square'), coin: n => T_(988*Math.pow(1.06, Math.min(12, n || 0)), 1480*Math.pow(1.06, Math.min(12, n || 0)), .08, .035, 'square'),
   bump: () => T_(150, 90, .09, .06, 'square'), hit: () => T_(330, 110, .28, .05, 'sawtooth'), splash: () => T_(900, 200, .2, .03, 'triangle'),
   power: () => [523, 659, 784, 1047, 1319].forEach((f, i) => T_(f, f, .09, .035, 'square', i*60)), bell: () => { T_(1760, 1700, .5, .04, 'triangle'); T_(2200, 2150, .4, .02, 'sine', 40); },
   ring: () => T_(1600, 1500, .12, .03, 'triangle'), tick: () => T_(2400, 2400, .03, .03, 'square'), lotus: () => [784, 988, 1175, 1568].forEach((f, i) => T_(f, f*1.01, .14, .035, 'triangle', i*80))};
@@ -232,6 +266,7 @@ function takeItem(it){ const P = G_.pw, h = G_.hero; it.gone = true; sfx.power()
   if (it.item === 'mango') { P.magnet = 8; pop(h.x, h.y - 10, '🥭 ' + tr('Coin magnet!'), '#ffd35c', true); }
   if (it.item === 'diya') { P.shield = true; pop(h.x, h.y - 10, '🪔 ' + tr('Shield!'), '#ffd35c', true); }
   if (it.item === 'beads') { P.dj = 10; pop(h.x, h.y - 10, '📿 ' + tr('Double jump!'), '#ffd35c', true); }
+  if (it.item === 'umbrella') { P.umb = 12; pop(h.x, h.y - 10, '☂️ ' + tr('Umbrella!'), '#9fd6ff', true); }
   if (it.item === 'chai') { G_.clock = Math.max(0, G_.clock - 1); pop(h.x, h.y - 10, '☕ +1 min', '#7be0a5', true); } hud(); }
 /* ---------- the game loop ---------- */
 function step(dt){
@@ -243,7 +278,7 @@ function step(dt){
       G_.clock += dt/MIN_S; if (G_.clock >= 40) return finish(false);
       if (G_.clock >= 35 && !G_.hurried) { G_.hurried = true; const hu = ov.querySelector('#lfsHurry'); hu.textContent = '⏰ ' + tr('HURRY!'); hu.hidden = false; setTimeout(() => hu.hidden = true, 1600); }
       if (G_.clock >= 35 && Math.floor(G_.clock*2) !== G_.tick) { G_.tick = Math.floor(G_.clock*2); sfx.tick(); }
-      const P = G_.pw; for (const k of ['bike', 'magnet', 'dj']) if (P[k] > 0) { P[k] = Math.max(0, P[k] - dt); if (!P[k]) hud(); }
+      const P = G_.pw; for (const k of ['bike', 'magnet', 'dj', 'umb']) if (P[k] > 0) { P[k] = Math.max(0, P[k] - dt); if (!P[k]) hud(); }
       if (G_.comboT > 0) { G_.comboT -= dt; if (G_.comboT <= 0) G_.combo = 0; }
       // the cart ride
       const C = CART_E;
@@ -251,8 +286,10 @@ function step(dt){
         if (G_.jumpBuf > 0) { h.riding = false; h.vy = -JUMP; h.on = false; G_.jumpBuf = 0; sfx.jump(); }
         if (C.x >= C.x1) { h.riding = false; C.done = true; h.vx = 60; h.vy = -200; h.on = false; pop(h.x, h.y - 10, tr('Thank you, cart!'), '#ffd35c'); } }
       else {
-        const max = P.bike > 0 ? BIKE : RUN, acc = h.on ? 950 : 650; const dir = (G_.keys.R ? 1 : 0) - (G_.keys.L ? 1 : 0);
-        if (dir) { h.vx += dir*acc*dt; h.face = dir; } else { const f = (h.on ? 1200 : 300)*dt; h.vx = Math.abs(h.vx) <= f ? 0 : h.vx - Math.sign(h.vx)*f; }
+        const wet = h.on && tileAt(Math.floor((h.x + h.w/2)/TS), Math.floor((h.y + h.h + 1)/TS)) === 9;
+        const max = P.bike > 0 ? BIKE : RUN, acc = h.on ? (wet ? 430 : 950) : 650; const dir = (G_.keys.R ? 1 : 0) - (G_.keys.L ? 1 : 0);
+        if (wet && Math.abs(h.vx) > 40 && Math.random() < dt*10) puff(h.x + 5, h.y + h.h, 1, '#cfe6ff', 25);
+        if (dir) { h.vx += dir*acc*dt; h.face = dir; } else { const f = (h.on ? (wet ? 170 : 1200) : 300)*dt; h.vx = Math.abs(h.vx) <= f ? 0 : h.vx - Math.sign(h.vx)*f; }
         h.vx = Math.max(-max, Math.min(max, h.vx));
         G_.jumpBuf -= dt; G_.coyote = h.on ? .09 : G_.coyote - dt; if (h.on) G_.djUsed = false;
         if (G_.jumpBuf > 0 && G_.coyote > 0) { h.vy = -(P.bike > 0 ? JUMP*1.1 : JUMP); h.on = false; G_.coyote = 0; G_.jumpBuf = 0; h.onMov = null; sfx.jump(); puff(h.x + 5, h.y + h.h, 4); }
@@ -291,13 +328,17 @@ function step(dt){
         if (e.t === 'palm' && !e.drop && e.x - h.x < 40 && e.x > h.x - 10) { e.drop = true; ENT.push({t: 'coconut', x: e.x + 4, y: 1*TS, w: 8, h: 8, vy: 0, warn: .45}); }
         if (e.t === 'coconut') { if (e.warn > 0) e.warn -= dt; else { e.vy += GRAV*dt; e.y += e.vy*dt; if (e.y > 7*TS - 8) { e.y = 7*TS - 8; e.gone = true; puff(e.x + 4, e.y + 8, 6, '#8a5a36', 60); } } }
         if (e.t === 'sprinkler') { e.ph += dt; e.on = (e.ph % 2.6) < 1.2; }
+        if (e.t === 'frog') { e.ph += dt; if (e.bt > 0) e.bt -= dt; if (e.vy === 0 && e.y >= e.base && Math.sin(e.ph*2.6) > .97) { e.vy = -150; if (Math.abs(e.x - h.x) < 120) sfx.ribbit(); } e.vy += GRAV*.6*dt; e.y = Math.min(e.base, e.y + e.vy*dt); if (e.y >= e.base) e.vy = 0; }
+        if (e.t === 'drip') { e.ph += dt; if (e.pt > 0) e.pt -= dt; const k = (e.ph % 1.25)/1.25; e.y = 3*TS + 4 + k*(4*TS - 10); if (k > .96 && !e.spl0) { e.spl0 = true; if (Math.abs(e.x - h.x) < 160) puff(e.x + 2, 7*TS, 3, '#9fd6ff', 40); } if (k < .5) e.spl0 = false; }
         if (e.t === 'peacock') { if (!e.fly && e.x - h.x < 150) { e.fly = true; e.warn = .6; } if (e.fly) { if (e.warn > 0) e.warn -= dt; else { e.x -= 110*dt; e.ph += dt*12; if (e.x < h.x - 220) e.gone = true; } } }
         const hitbox = e.t === 'sprinkler' ? (e.on ? e : null) : e;
         if (hitbox && h.x < e.x + e.w && h.x + h.w > e.x && h.y < e.y + e.h && h.y + h.h > e.y) {
           if (e.t === 'coin') { e.gone = true; addCoin(1); sparkle(e.x + 5, e.y + 5); }
           else if (e.t === 'glotus') { e.gone = true; G_.lotus++; G_.score += 500; sfx.lotus(); pop(e.x, e.y - 6, '🪷 ' + G_.lotus + '/3', '#ffd35c', true); hud(); }
           else if (e.t === 'monkey') { if (h.inv <= 0) { const n = Math.min(3, G_.coins); G_.coins -= n; h.inv = 1.2; h.vx = -110*h.face; h.vy = -150; pop(h.x, h.y - 8, n ? '🐒 −' + n + ' 🪙' : '🐒!', '#ffd35c'); sfx.hit(); hud(); } }
-          else if (e.t === 'puddle' || e.t === 'peel' || e.t === 'sprinkler') { if (e.t === 'puddle' && P.bike > 0) { if (!e.spl) { e.spl = true; puff(e.x + 10, e.y, 10, '#6ec1ff', 80); sfx.splash(); } } else slip(h); }
+          else if (e.t === 'frog') { if (e.bt > 0) {} else if (h.vy > 0 && h.y + h.h - e.y < 7) { h.vy = -260; e.bt = .4; G_.score += 50; sfx.ribbit(); puff(e.x + 5, e.y, 5, '#7be0a5', 40); pop(e.x, e.y - 8, '+50', '#7be0a5'); } else hurt(h); }
+          else if (e.t === 'drip') { if (P.umb > 0) { if (!(e.pt > 0)) { e.pt = .4; puff(h.x + 5, h.y, 4, '#9fd6ff', 50); } } else slip(h); }
+          else if (e.t === 'puddle' || e.t === 'peel' || e.t === 'sprinkler') { if (e.t === 'puddle' && (P.bike > 0 || P.umb > 0)) { if (!e.spl) { e.spl = true; puff(e.x + 10, e.y, 10, '#6ec1ff', 80); sfx.splash(); } } else slip(h); }
           else if (e.t === 'palm') {}
           else hurt(h); } }
       for (const it of G_.parts) if (it.item && !it.gone && it.t > .15) { const dx = h.x + 5 - (it.x + 6), dy = h.y + 11 - (it.y + 6), d = Math.hypot(dx, dy) || 1; if (d < 34) { it.x += dx/d*Math.min(d, 220*dt); it.y += dy/d*Math.min(d, 220*dt); } }
@@ -305,6 +346,7 @@ function step(dt){
       for (const s of STN) if (!s.done && h.x + h.w/2 >= s.x && G_.freeze <= 0 && !h.riding) { G_.freeze = .95; G_.freezeK = s; h.vx = 0; h.x = s.x - h.w/2; sfx.ring(); break; }
       if (h.x >= FIN) { G_.st = 'finale'; G_.fin = 0; G_.keys = {L: false, R: false, J: false}; sfx.bell(); }
     }
+    if (LV === 2 && G_.st === 'play') { G_.thT = (G_.thT == null ? 9 : G_.thT) - dt; if (G_.thT <= 0) { G_.thT = 12 + Math.random()*10; sfx.thunder(); G_.flashT = .25; } }
     G_.music -= dt; if (G_.music <= 0) { const sp = G_.clock > 35 ? .13 : G_.clock > 25 ? .16 : .19; G_.music = sp; const n = G_.note++, f = MEL[n % MEL.length];
       if (f) Sound.tone(f, f, sp*.85, .02, 'square'); if (n % 2 === 0) Sound.tone(BAS[(n >> 2) % 8], BAS[(n >> 2) % 8], sp*1.6, .022, 'triangle'); if (n % 4 === 2) Sound.tone(200, 60, .05, .02, 'square'); }
   }
@@ -326,9 +368,9 @@ function finish(onTime){ const h = G_.hero; G_.st = onTime ? 'win' : 'late'; G_.
   if (onTime) G_.score += Math.max(0, Math.round((40 - G_.clock)*50)) + 300;
   const today = new Date().toISOString().slice(0, 10), day = (save.lfsDay && save.lfsDay.d === today) ? save.lfsDay : {d: today, c: 0};
   const want = Math.min(40, G_.coins) + (onTime ? 10 : 0) + G_.lotus*5, give = Math.max(0, Math.min(want, 120 - day.c)); day.c += give; save.lfsDay = day;
-  const newBest = G_.score > (save.lfsBestScore || 0); if (newBest) save.lfsBestScore = G_.score; if (onTime && (!save.lfsBest || G_.t < save.lfsBest)) save.lfsBest = Math.round(G_.t*10)/10;
+  const newBest = G_.score > bestOf(LV); if (newBest) { if (LV === 1) save.lfsBestScore = G_.score; else { save.lfsLv = save.lfsLv && typeof save.lfsLv === 'object' ? save.lfsLv : {}; save.lfsLv[LV] = {s: G_.score}; } } if (onTime && (!save.lfsBest || G_.t < save.lfsBest)) save.lfsBest = Math.round(G_.t*10)/10;
   persist(); if (give > 0) addCoins(give);
-  if (onTime && window.__YE) __YE('lfsWin', {stars});
+  if (onTime && window.__YE) __YE('lfsWin', {stars, lv: LV});
   if (onTime) { Sound.bell(784, .1); setTimeout(() => Sound.bell(988, .08), 220); for (let i = 0; i < 120; i++) G_.parts.push({confetti: true, x: G_.cam + Math.random()*G_.VW, y: -10 - Math.random()*80, vx: (Math.random() - .5)*30, vy: 20 + Math.random()*40, c: ['#ffd35c', '#ff4fa3', '#7be0a5', '#8a5cff', '#ffa53a'][i % 5], t: 0, life: 4}); }
   else Sound.tone(392, 196, .6, .05, 'square');
   const coinLine = esc(tr('{n} coins', {n: give})) + (give < want ? ' · ' + esc(tr('daily coin limit reached')) : '');
@@ -410,7 +452,7 @@ function drawMap(){ const cam = G_.cam, x0 = Math.floor(cam/TS), x1 = Math.min(L
   for (let tx = x0; tx <= x1; tx++) { let gap = true;
     for (let ty = 0; ty < ROWS; ty++) { const v = MAP[ty*LW + tx]; if (!v) continue; if (ty >= 7) gap = false; const X = tx*TS - Math.floor(cam), Y = ty*TS;
       const bp = G_.parts.find(p => p.bump && p.x === tx && p.y === ty), cr = G_.parts.find(p => p.crumble && p.x === tx && p.y === ty), dy = bp ? -Math.round(Math.sin(Math.min(1, bp.t/.2)*Math.PI)*4) : 0, sx = cr ? Math.round(Math.sin(cr.t*60)) : 0;
-      const im = v === 1 ? TILE['top' + ((tx*7) % 3)] : v === 2 ? TILE.body : v === 3 ? TILE.plank : v === 4 ? TILE.lotus : v === 5 ? TILE.used : v === 6 ? TILE.stone : v === 7 ? TILE.crack : TILE.cloud;
+      const im = v === 1 ? TILE['top' + ((tx*7) % 3)] : v === 2 ? TILE.body : v === 3 ? TILE.plank : v === 4 ? TILE.lotus : v === 5 ? TILE.used : v === 6 ? TILE.stone : v === 7 ? TILE.crack : v === 9 ? TILE.wet : TILE.cloud;
       g.drawImage(im, X + sx, Y + dy + (v === 8 ? Math.round(Math.sin(G_.t*2 + tx)) : 0));
       if (v === 4) { const s = (G_.t*1.5 + tx*.3) % 2; if (s < .2) { g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(X + 2 + Math.floor(s*60), Y + 2, 2, 2); } } }
     if (gap) { const X = tx*TS - Math.floor(cam); R_(g, '#1f6aa8', X, 8*TS + 2, TS, 14); R_(g, '#2f8ad8', X, 8*TS + 2, TS, 3); g.fillStyle = '#9fd6ff'; g.fillRect(X + Math.floor((G_.t*20 + tx*5) % 12), 8*TS + 3, 4, 1); } }
@@ -430,6 +472,9 @@ function drawEnts(){ const cam = G_.cam, t = G_.t;
     else if (e.t === 'glotus') { g.fillStyle = 'rgba(255,220,120,' + (.25 + .15*Math.sin(t*4)) + ')'; g.beginPath(); g.arc(x + 7, y + 6, 11, 0, 7); g.fill(); g.drawImage(GLOTUS, x, y + Math.round(Math.sin(t*2)*2)); }
     else if (e.t === 'puddle') { R_(g, '#1f6aa8', x, 7*TS - 2, e.w, 2); R_(g, '#6ec1ff', x + 2, 7*TS - 2, e.w - 4, 1); if (Math.sin(t*3 + e.x) > .9) R_(g, '#ffffff', x + 6, 7*TS - 3, 2, 1); }
     else if (e.t === 'peel') g.drawImage(PEEL, x, y);
+    else if (e.t === 'frog') g.drawImage(FROG[e.vy !== 0 ? 1 : 0], x, y);
+    else if (e.t === 'drip') { R_(g, '#6b4a2e', x - 14, 3*TS - 6, 34, 4); R_(g, '#8e2a20', x - 16, 3*TS - 9, 38, 3); R_(g, '#5a3a24', x - 12, 3*TS - 2, 2, 4*TS + 2); R_(g, '#5a3a24', x + 14, 3*TS - 2, 2, 4*TS + 2);
+      R_(g, '#9fd6ff', x, y, 2, 4); R_(g, '#dff1ff', x, y, 1, 2); }
     else if (e.t === 'dog') { g.drawImage(DOG, x - 1, y - 2); if (Math.sin(t*1.8 + e.ph) > .1) { g.fillStyle = '#fff'; g.font = 'bold 7px monospace'; g.fillText('z', x + 20, Math.floor(y - 4 - (t*6 % 5))); g.fillText('z', x + 24, Math.floor(y - 9 - (t*6 % 5))); } }
     else if (e.t === 'cow') { g.drawImage(COW, x - 2, y - 3); R_(g, '#cfc8b6', x - 3, y + 2 + Math.round(Math.sin(t*4)*2), 2, 5); }
     else if (e.t === 'monkey') g.drawImage(MONKEY[e.vy !== 0 ? 1 : 0], x, y);
@@ -466,11 +511,16 @@ function drawFx(){ const cam = G_.cam;
   for (const p of G_.pops) { const s = p.big ? 9 : 8; g.font = 'bold ' + s + 'px monospace'; const hw = g.measureText(p.txt).width/2 + 2, x = Math.floor(Math.max(hw, Math.min(G_.VW - hw, p.x - cam + 6))), y = Math.floor(Math.max(12, p.y - p.t*20)); g.globalAlpha = Math.min(1, (1.2 - p.t)*3);
     g.fillStyle = '#1a1028'; g.fillText(p.txt, x + 1, y + 1); g.fillStyle = p.col; g.fillText(p.txt, x, y); g.globalAlpha = 1; } g.textAlign = 'left';
   if (G_.clock > 35 && G_.st === 'play') { const a = .18 + .12*Math.sin(G_.t*8); const gr = g.createRadialGradient(G_.VW/2, VH/2 - (G_.OFFY || 0)/2, VH*.4, G_.VW/2, VH/2, VH); gr.addColorStop(0, 'rgba(255,80,40,0)'); gr.addColorStop(1, 'rgba(255,80,40,' + a + ')'); g.fillStyle = gr; g.fillRect(0, -(G_.OFFY || 0), G_.VW, VH + (G_.OFFY || 0)); } }
+function rainSky(){ const VW = G_.VW, cam = G_.cam; g.fillStyle = 'rgba(58,72,98,.34)'; g.fillRect(-4, -400, VW + 8, VH + 800);
+  g.fillStyle = 'rgba(40,46,64,.55)'; for (let i = -1; i < VW/60 + 2; i++) { const X = Math.floor(i*60 - (cam*.08 + G_.t*4) % 60); g.beginPath(); g.ellipse(X + 30, 14 + (i % 2)*6, 34, 10, 0, 0, 7); g.fill(); } }
+function rain(){ const W = cv.width, H = cv.height, t = G_.t; g.fillStyle = 'rgba(200,222,255,.5)';
+  for (let i = 0; i < 90; i++) { const x = ((i*53.7 + t*40 - G_.cam*.3) % (W + 30) + W + 30) % (W + 30) - 15, y = ((i*37.3 + t*(230 + (i % 3)*40)) % (H + 20)) - 10; g.fillRect(Math.floor(x), Math.floor(y), 1, 4); }
+  if (G_.flashT > 0) { G_.flashT -= 1/60; g.fillStyle = 'rgba(255,255,255,' + Math.max(0, G_.flashT)*1.4 + ')'; g.fillRect(0, 0, W, H); } }
 function draw(){ const sx = G_.shake > 0 ? Math.round((Math.random() - .5)*4) : 0, sy = G_.shake > 0 ? Math.round((Math.random() - .5)*3) : 0;
-  g.setTransform(1, 0, 0, 1, sx, (G_.OFFY || 0) + sy - Math.round(G_.camY)); drawBg(); drawDeco(); drawMap(); drawStations(); drawEnts(); drawHero(); drawFx(); g.setTransform(1, 0, 0, 1, 0, 0);
+  g.setTransform(1, 0, 0, 1, sx, (G_.OFFY || 0) + sy - Math.round(G_.camY)); drawBg(); if (LV === 2) rainSky(); drawDeco(); drawMap(); drawStations(); drawEnts(); drawHero(); if (G_.pw.umb > 0 && G_.hero && !G_.hero.riding) { const h = G_.hero, bl = G_.pw.umb < 2 && Math.floor(G_.t*8) % 2; if (!bl) g.drawImage(ICONS.umbrella, Math.floor(h.x - G_.cam), Math.floor(h.y - 9)); } drawFx(); g.setTransform(1, 0, 0, 1, 0, 0); if (LV === 2) rain();
   const say = ov.querySelector('#lfsSay'), a = G_.freeze > 0 && G_.freezeK; if (a) { const l = STEPS.find(q => q[0] === a.k); const tt = l[1] + ' ' + tr(l[2]) + '!'; if (say.textContent !== tt) say.textContent = tt; say.hidden = false; } else if (!say.hidden) say.hidden = true; }
 function loop(now){ if (ov.hidden) return; const dt = Math.min(.05, (now - G_.last)/1000)*G_.fast; G_.last = now; step(dt); draw(); G_.raf = requestAnimationFrame(loop); }
-const LFS = {open, close, G: G_, reset, finish, STN: () => STN, ENT: () => ENT, MOV: () => MOV, CART: () => CART_E, takeItem,
+const LFS = {open, close, G: G_, reset, finish, step, lv: () => LV, lvOpen, STN: () => STN, ENT: () => ENT, MOV: () => MOV, CART: () => CART_E, takeItem,
   hole: h => [3, 7].some(d => { const tx = Math.floor((h.x + h.w + d)/TS); return !solid(tx, 7) && !oneway(tx, 7) && !MOV.some(m => m.x < tx*TS + 16 && m.x + m.w > tx*TS); })};
 ACTIONS.lfsPlay = () => open();
 

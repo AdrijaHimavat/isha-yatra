@@ -83,3 +83,10 @@
 .lfs-top{position:relative}
 .lfs-clock{white-space:nowrap}
 .lfs-pw{position:absolute;top:100%;inset-inline-start:12px;margin-top:8px;z-index:3;pointer-events:none}
+/* level picker on the title card */
+.lfs-lv{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 8px}
+.lfs-lv button{display:flex;flex-direction:column;align-items:center;min-width:118px;min-height:46px;padding:5px 12px;border:2px solid #c9b48e;border-radius:12px;background:#fff8ec;color:#3a2410;font:800 14px Mukta,system-ui,sans-serif;cursor:pointer}
+.lfs-lv button small{font-weight:600;font-size:12px;color:#7a6550}
+.lfs-lv button.on{border-color:#e8892e;background:#ffe7c9;box-shadow:0 3px 0 #a85a14}
+.lfs-lv button:focus-visible{outline:3px solid #e8892e;outline-offset:2px}
+.lfs-soon{flex-basis:100%;font-size:12px;color:#7a6550}
