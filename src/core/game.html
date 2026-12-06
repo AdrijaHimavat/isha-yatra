@@ -634,6 +634,7 @@ const pick = arr => arr[Math.floor(Math.random()*arr.length)];
 const KEY = 'isha-yatra-v2';
 let save = {name:'', gender:'f', style:0, skin:1, cloth:0, lamps:0, flowers:0, dips:0, medSec:0, divine:false, acc:0, coins:0, meals:0, fed:0};
 try { Object.assign(save, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) {}
+{ const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); if (q && LANGS.some(([c]) => c === q)) save.lang = q; }   // ?lang=fa in a shared link
 lang = save.lang || ((LANGS.find(([c]) => (navigator.language || 'en').toLowerCase().startsWith(c)) || ['en'])[0]);
 const persist = () => { save.t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(save)); } catch(e) {} if (window.__cloudSave) window.__cloudSave(); };
 

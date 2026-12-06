@@ -26,9 +26,11 @@ html,body{margin:0;height:100%;background:#2a1d14;color:#fff3e2;font-family:syst
 (function(){
   var GAME = '__GAME__', FILES = __I18N_FILES__, CODES = __LANGS__;
   function fail(){ document.getElementById('msg').textContent = 'Could not load the game. Please check your connection and refresh.'; }
-  // the same choice the game makes: saved language, else the browser's, else English
+  // the same choice the game makes: ?lang= in the link, else the saved language, else the browser's, else English
   var s = {}; try { s = JSON.parse(localStorage.getItem('isha-yatra-v2')) || {}; } catch (e) {}
   var nav = (navigator.language || 'en').toLowerCase(), L = s.lang;
+  var q = ((location.search.match(/[?&]lang=([a-zA-Z-]+)/) || [])[1] || '').toLowerCase();   // a shared link like ?lang=fa opens in that language
+  if (q && CODES.indexOf(q) >= 0) L = q;
   if (!L) { L = 'en'; for (var i = 0; i < CODES.length; i++) if (nav.indexOf(CODES[i]) === 0) { L = CODES[i]; break; } }
   var pack = FILES[L] ? fetch(FILES[L]).then(function(r){ return r.ok ? r.text() : 'null'; }).catch(function(){ return 'null'; }) : Promise.resolve('null');
   var game = fetch(GAME).then(function(r){ if (!r.ok) throw 0; return r.text(); });
