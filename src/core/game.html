@@ -2827,7 +2827,8 @@ const Net = {
       .on('broadcast', {event: 'st'}, m => this.cloudState(m && m.payload))
       .on('broadcast', {event: 'chat'}, m => this.cloudChat(m && m.payload))
       .on('broadcast', {event: 'x'}, m => Priv.onX(m && m.payload))
-      .on('broadcast', {event: 'ak'}, m => window.__akRecv && __akRecv(m && m.payload));
+      .on('broadcast', {event: 'ak'}, m => window.__akRecv && __akRecv(m && m.payload))
+      .on('broadcast', {event: 'qz'}, m => window.__qzRecv && __qzRecv(m && m.payload));
     await new Promise((res, rej) => { const to = setTimeout(() => rej('timeout'), 15000);
       ch.subscribe(st => { if (st === 'SUBSCRIBED') { clearTimeout(to); res(); if (this.mode === 'cloud' && this.cl && this.cl.ch === ch && this.state !== 'live') this.cloudBack(); } else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') { clearTimeout(to); if (this.mode === 'cloud' && this.cl && this.cl.ch === ch) this.cloudLost(); rej(st); } }); });
     this.mode = 'cloud'; this.state = 'live'; this.since = performance.now();
@@ -2966,12 +2967,13 @@ function renderLog(){
 }
 function renderPeople(){
   const el = $('#chatPeople'); if (!el) return;
-  const sig = Net.state + '|' + (save.name || '') + '|' + lang + '|' + Voice.ok() + '|' + !!Voice.peer + '|' + [...Net.remotes.values()].map(r => r.id + ':' + r.name + ':' + !!Priv.peerKey(r.id) + ':' + (Priv.unread.get(r.id) || 0) + ':' + MUTED.has(r.name)).join(',');
+  const sig = Net.state + '|' + (save.name || '') + '|' + lang + '|' + Voice.ok() + '|' + !!Voice.peer + '|' + [...Net.remotes.values()].map(r => r.id + ':' + r.name + ':' + !!Priv.peerKey(r.id) + ':' + (Priv.unread.get(r.id) || 0) + ':' + MUTED.has(r.name)).join(',') + '|' + (window.__qzSig ? __qzSig() : '');
   if (el.dataset.sig === sig) return; el.dataset.sig = sig; el.textContent = '';
   if (Net.state !== 'live') return;
   const me = document.createElement('span'); me.className = 'me'; me.textContent = (save.name || 'Pilgrim') + ' · ' + tr('You'); el.appendChild(me);
   for (const r of Net.remotes.values()) { const s = document.createElement('span'); const mu = MUTED.has(r.name); s.textContent = (mu ? '🔇 ' : '🟢 ') + r.name; if (mu) s.classList.add('muted');
     { const b = document.createElement('button'); b.type = 'button'; b.className = 'mute'; b.dataset.mute = r.name; b.textContent = mu ? '🔈' : '🔇'; b.title = tr(mu ? 'Unmute' : 'Mute'); b.setAttribute('aria-label', b.title + ' ' + r.name); s.appendChild(b); }
+    if (!mu && window.__qzInv) { const q = __qzInv(r.id); if (q) { const b = document.createElement('button'); b.type = 'button'; b.className = 'qzi'; b.dataset.qzinv = r.id; b.textContent = '⚡'; b.title = tr(q === 2 ? 'Invited' : 'Invite to Rapid Fire'); b.setAttribute('aria-label', b.title + ' ' + r.name); b.disabled = q === 2; s.appendChild(b); } }
     if (Net.mode && Priv.peerKey(r.id)) { s.className = 'pp'; const u = Priv.unread.get(r.id);
       if (u) { const i = document.createElement('i'); i.textContent = u; s.appendChild(i); }
       const d = document.createElement('button'); d.type = 'button'; d.dataset.dm = r.id; d.textContent = '💬'; d.title = tr('Private chat'); d.setAttribute('aria-label', d.title); s.appendChild(d);
@@ -3215,7 +3217,7 @@ $('#voiceAccept').addEventListener('click', () => Voice.accept());
 $('#voiceDecline').addEventListener('click', () => Voice.decline());
 $('#voiceHang').addEventListener('click', () => Voice.hang());
 $('#voiceMute').addEventListener('click', () => Voice.toggleMute());
-$('#chatPeople').addEventListener('click', e => { const mb = e.target.closest('[data-mute]'); if (mb) { const n = mb.dataset.mute; if (MUTED.has(n)) MUTED.delete(n); else MUTED.add(n); save.muted = [...MUTED].slice(-60); persist(); renderPeople(); renderLog(); return; } const b = e.target.closest('[data-dm],[data-call]'); if (!b) return; if (b.dataset.dm) Priv.openDm(b.dataset.dm); else Voice.call(b.dataset.call); });
+$('#chatPeople').addEventListener('click', e => { const qb = e.target.closest('[data-qzinv]'); if (qb) { if (window.__qzInvite) __qzInvite(qb.dataset.qzinv); return; } const mb = e.target.closest('[data-mute]'); if (mb) { const n = mb.dataset.mute; if (MUTED.has(n)) MUTED.delete(n); else MUTED.add(n); save.muted = [...MUTED].slice(-60); persist(); renderPeople(); renderLog(); return; } const b = e.target.closest('[data-dm],[data-call]'); if (!b) return; if (b.dataset.dm) Priv.openDm(b.dataset.dm); else Voice.call(b.dataset.call); });
 addEventListener('beforeunload', () => { if (Voice.peer) Voice.hang(); });
 
 
@@ -3887,7 +3889,7 @@ function safeHook(name, f, a, b){
   }
 }
 const SCENE_HIDDEN = new Set(); window.__hideScene = (why, on) => { if (on) SCENE_HIDDEN.add(why); else SCENE_HIDDEN.delete(why); };
-const COVER_FULL = '#lfs:not([hidden]),.mg-book:not([hidden]),.mg-end:not([hidden]),.vyr:not([hidden]),#vySleep:not([hidden]),#jr:not([hidden])';
+const COVER_FULL = '#lfs:not([hidden]),.mg-book:not([hidden]),.mg-end:not([hidden]),.vyr:not([hidden]),#vySleep:not([hidden]),#jr:not([hidden]),#qz:not([hidden])';
 const COVER_SOFT = '.hub-back:not([hidden]),#akPan:not([hidden]),#saPan:not([hidden]),#tohPan:not([hidden]),.vyb-back:not([hidden]),#photoBox:not([hidden]),#donateBox:not([hidden]),#tzBox:not([hidden]),#askBox:not([hidden]),#infoBox:not([hidden]),#gpBox:not([hidden]),#dressBox:not([hidden]),#vyShop:not([hidden]),#vyIntro:not([hidden])';
 const COVER = {mode: 0, next: 0, last: 0};
 function coverCheck(){   // real time, so slow devices pause just as quickly
@@ -3897,7 +3899,7 @@ function coverCheck(){   // real time, so slow devices pause just as quickly
   for (const el of document.querySelectorAll(COVER_SOFT)) if (shown(el)) { COVER.mode = 1; return; }
 }
 const netUpd = (a, b) => Net.update(a, b);
-const TICKS = [['vy', '__vyTick'], ['jr', '__jrTick'], ['lv', '__lvTick'], ['sa', '__saTick'], ['toh', '__tohTick'], ['ak', '__akTick'], ['mg', '__mgTick'], ['vyfix', '__vyfixTick'], ['hub', '__hubTick'], ['yatra', '__yatraTick'], ['drops', '__dropsTick']];
+const TICKS = [['vy', '__vyTick'], ['jr', '__jrTick'], ['lv', '__lvTick'], ['sa', '__saTick'], ['toh', '__tohTick'], ['ak', '__akTick'], ['mg', '__mgTick'], ['vyfix', '__vyfixTick'], ['hub', '__hubTick'], ['yatra', '__yatraTick'], ['drops', '__dropsTick'], ['quiz', '__qzTick']];
 function frame(){
   requestAnimationFrame(frame);
   try { frameBody(); } catch (e) { reportErr(e, 'frame'); try { renderer.render(scene, camera); } catch (_) {} }

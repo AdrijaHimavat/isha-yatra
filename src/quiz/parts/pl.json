@@ -1,0 +1,602 @@
+[
+ {
+  "id": "pl001",
+  "cat": "pl",
+  "lvl": 1,
+  "type": "mc",
+  "q": "The Isha Yoga Center sits at the foothills of which mountains?",
+  "a": "Velliangiri Mountains",
+  "w": [
+   "Palani Hills",
+   "Kolli Hills",
+   "Javadi Hills"
+  ],
+  "fact": "The center, on the outskirts of Coimbatore, is the headquarters of Isha Foundation and a space for inner growth.",
+  "src": "https://isha.sadhguru.org/en/center/isha-yoga-center-coimbatore",
+  "ev": "the isha yoga center situated at the foothills of velliangiri, on the outskirts of coimbatore, is the headquarters for isha foundation."
+ },
+ {
+  "id": "pl002",
+  "cat": "pl",
+  "lvl": 1,
+  "type": "mc",
+  "q": "The 112-ft Adiyogi at the Isha Yoga Center stands in which Indian state?",
+  "a": "Tamil Nadu",
+  "w": [
+   "Kerala",
+   "Andhra Pradesh",
+   "Maharashtra"
+  ],
+  "fact": "Adiyogi was unveiled there on the night of Mahashivratri in February 2017.",
+  "src": "https://isha.sadhguru.org/en/center/consecrated-spaces/112-feet-adiyogi",
+  "ev": "velliangiri foothills, ishana vihar post, coimbatore, tamil nadu, 641114"
+ },
+ {
+  "id": "pl003",
+  "cat": "pl",
+  "lvl": 1,
+  "type": "mc",
+  "q": "How tall is the Adiyogi face at the Isha Yoga Center?",
+  "a": "112 feet",
+  "w": [
+   "64 feet",
+   "84 feet",
+   "108 feet"
+  ],
+  "fact": "Its height stands for the 112 ways Adiyogi offered for people to reach their ultimate nature.",
+  "src": "https://isha.sadhguru.org/en/center/consecrated-spaces/112-feet-adiyogi",
+  "ev": "the face of adiyogi is 112 feet high, representing the 112 ways he offered"
+ },
+ {
+  "id": "pl004",
+  "cat": "pl",
+  "lvl": 1,
+  "type": "mc",
+  "q": "In the name Dhyanalinga, what does dhyana mean?",
+  "a": "Meditation",
+  "w": [
+   "Light",
+   "Temple",
+   "Devotion"
+  ],
+  "fact": "Isha says Dhyanalinga needs no ritual, prayer or worship; just sitting silently for a few minutes is enough.",
+  "src": "https://isha.sadhguru.org/en/center/consecrated-spaces/dhyanalinga",
+  "ev": "\"dhyana\" in sanskrit means meditation and \"linga\" means the form."
+ },
+ {
+  "id": "pl005",
+  "cat": "pl",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Which of the two Theerthakunds at Isha is for women?",
+  "a": "Chandrakund",
+  "w": [
+   "Suryakund",
+   "Agnikund",
+   "Vayukund"
+  ],
+  "fact": "Isha says a dip in a Theerthakund helps one become more receptive before visiting the Dhyanalinga.",
+  "src": "https://isha.sadhguru.org/en/center/consecrated-spaces/theerthakund",
+  "ev": "the chandrakund, for women, is consecrated with a slightly feminine energy and the suryakund, for men, is more masculine in nature."
+ },
+ {
+  "id": "pl006",
+  "cat": "pl",
+  "lvl": 1,
+  "type": "tf",
+  "q": "Isha describes the Nandi at the Dhyanalinga entrance as a symbol of eternal waiting.",
+  "a": "true",
+  "fact": "This 15-foot Nandi is said to be the largest of its kind, filled with sacred ash, herbs and other ingredients.",
+  "src": "https://isha.sadhguru.org/en/blog/article/everything-you-need-to-know-about-the-isha-yoga-center-and-more",
+  "ev": "the nandi is a symbol of eternal waiting, the essential quality for receptivity."
+ },
+ {
+  "id": "pl007",
+  "cat": "pl",
+  "lvl": 1,
+  "type": "mc",
+  "q": "How many nights does the name Navratri refer to?",
+  "a": "Nine",
+  "w": [
+   "Three",
+   "Seven",
+   "Twelve"
+  ],
+  "fact": "Isha explains that Navratri is a special time for Devi, the feminine nature of the divine.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/what-is-navratri-nine-days-of-navratri-explained",
+  "ev": "navratri literally means \"nine nights.\""
+ },
+ {
+  "id": "pl008",
+  "cat": "pl",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Mahashivratri celebrates the grace of whom, seen as the Adi Guru or first guru?",
+  "a": "Shiva",
+  "w": [
+   "Agastya Muni",
+   "Patanjali",
+   "Markandeya"
+  ],
+  "fact": "Isha calls Mahashivratri the darkest night of the year, when there is a natural upsurge of energy in the human system.",
+  "src": "https://isha.sadhguru.org/mahashivratri/",
+  "ev": "the festival celebrates the grace of shiva, who is considered the adi guru or the first guru"
+ },
+ {
+  "id": "pl009",
+  "cat": "pl",
+  "lvl": 1,
+  "type": "mc",
+  "q": "In which US state is the Isha Institute of Inner-sciences?",
+  "a": "Tennessee",
+  "w": [
+   "California",
+   "Texas",
+   "Colorado"
+  ],
+  "fact": "The institute is a 1,400-acre mountain retreat for classical yoga and meditation, home to Adi Yogi: The Abode of Yoga.",
+  "src": "https://isha.sadhguru.org/en/center/isha-institute-inner-sciences-usa",
+  "ev": "a tranquil oasis nestled in tennessee's spectacular upper cumberland"
+ },
+ {
+  "id": "pl010",
+  "cat": "pl",
+  "lvl": 1,
+  "type": "mc",
+  "q": "In Tamil Nadu, the festival of Makar Sankranti is called what?",
+  "a": "Pongal",
+  "w": [
+   "Onam",
+   "Ugadi",
+   "Vishu"
+  ],
+  "fact": "Isha notes that Pongal falls in the Tamil month of Thai and includes Bhogi, Mattu Pongal and Kaanum Pongal.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/pongal-significance-of-harvest-festival",
+  "ev": "the festivals of makar sankranti or pongal, as it is called in tamil nadu."
+ },
+ {
+  "id": "pl011",
+  "cat": "pl",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Isha calls the Velliangiri Mountains the Kailash of the...?",
+  "a": "South",
+  "w": [
+   "North",
+   "East",
+   "West"
+  ],
+  "fact": "Isha says the mountain is known as the Seven Hills, because climbers feel seven undulations on the way up.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/velliangiri-a-space-of-grace",
+  "ev": "sadhguru speaks about the velliangiri mountains, the kailash of the south"
+ },
+ {
+  "id": "pl012",
+  "cat": "pl",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Which martial art does Isha call probably the oldest on the planet?",
+  "a": "Kalaripayattu",
+  "w": [
+   "Karate",
+   "Judo",
+   "Taekwondo"
+  ],
+  "fact": "Isha traces Kalaripayattu back to the sage Agastya Muni.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/kalaripayattu-the-oldest-martial-art",
+  "ev": "kalari is probably the oldest martial art form on the planet."
+ },
+ {
+  "id": "pl013",
+  "cat": "pl",
+  "lvl": 1,
+  "type": "tf",
+  "q": "The Gaushala at the Isha Yoga Center mainly raises imported foreign cattle breeds.",
+  "a": "false",
+  "fact": "Isha's Gaushala is a sanctuary for rearing indigenous cattle, helping to preserve endangered native breeds.",
+  "src": "https://isha.sadhguru.org/en/blog/article/preserving-tradition-nurturing-life-bullock-cart-service-at-isha-yoga-center",
+  "ev": "isha yoga center's gaushala, a sanctuary dedicated to rearing indigenous varieties of cattle."
+ },
+ {
+  "id": "pl014",
+  "cat": "pl",
+  "lvl": 1,
+  "type": "mc",
+  "q": "How many major paths of yoga does the Isha Yoga Center offer?",
+  "a": "Four",
+  "w": [
+   "Two",
+   "Seven",
+   "Eight"
+  ],
+  "fact": "Isha names them as kriya (energy), gnana (knowledge), karma (action) and bhakti (devotion).",
+  "src": "https://isha.sadhguru.org/en/center/isha-yoga-center-coimbatore",
+  "ev": "the center offers all four major paths of yoga"
+ },
+ {
+  "id": "pl015",
+  "cat": "pl",
+  "lvl": 1,
+  "type": "tf",
+  "q": "At the Isha Yoga Center, Mahashivratri is celebrated as a nightlong festival.",
+  "a": "true",
+  "fact": "The night includes music and dance by eminent artists and the Adiyogi Divya Darshanam video show.",
+  "src": "https://isha.sadhguru.org/mahashivratri/",
+  "ev": "the exuberant nightlong festival at the isha yoga center sets the ideal ambience"
+ },
+ {
+  "id": "pl016",
+  "cat": "pl",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Guru Purnima is the full moon of which month?",
+  "a": "Ashadha",
+  "w": [
+   "Kartika",
+   "Magha",
+   "Chaitra"
+  ],
+  "fact": "Isha says it is the day Adiyogi became the Adi Guru and began transmitting yoga to the seven Saptarishis.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/why-celebrate-guru-purnima-sadhguru-answers",
+  "ev": "the full moon day of ashadha is guru purnima."
+ },
+ {
+  "id": "pl017",
+  "cat": "pl",
+  "lvl": 2,
+  "type": "mc",
+  "q": "On Mattu Pongal, who is honored?",
+  "a": "Animals that help in farming",
+  "w": [
+   "Ancestors",
+   "Teachers",
+   "Rivers"
+  ],
+  "fact": "Isha says bulls and cows are decorated and pampered on this day as an expression of gratitude.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/pongal-significance-of-harvest-festival",
+  "ev": "mattu pongal, which honors all the animals that traditionally play an important role in agriculture."
+ },
+ {
+  "id": "pl018",
+  "cat": "pl",
+  "lvl": 2,
+  "type": "mc",
+  "q": "What do the three high entrance steps of the Dhyanalinga symbolize?",
+  "a": "The three gunas",
+  "w": [
+   "The three worlds",
+   "Three great kings",
+   "The three seasons"
+  ],
+  "fact": "Isha names the three gunas, or qualities of the mind, as tamas, rajas and sattva.",
+  "src": "https://isha.sadhguru.org/en/blog/article/everything-you-need-to-know-about-the-isha-yoga-center-and-more",
+  "ev": "three unusually high entrance steps symbolizing the three gunas or qualities of the mind - tamas, rajas and sattva."
+ },
+ {
+  "id": "pl019",
+  "cat": "pl",
+  "lvl": 2,
+  "type": "mc",
+  "q": "What shape is the Dhyanalinga dome, per Isha?",
+  "a": "A section of an ellipse",
+  "w": [
+   "A perfect hemisphere",
+   "A cone",
+   "A square pyramid"
+  ],
+  "fact": "Isha says the dome uses no steel, concrete or cement; it is held together by brick, mud, lime and herbal additives.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/a-labor-of-love-the-dhyanalinga-dome",
+  "ev": "it may look like a hemisphere, but it is actually a section of an ellipse."
+ },
+ {
+  "id": "pl020",
+  "cat": "pl",
+  "lvl": 2,
+  "type": "tf",
+  "q": "Inside the Dhyanalinga, a bell rings every 15 minutes to mark when you can enter and leave.",
+  "a": "true",
+  "fact": "Isha asks visitors to stay at least 15 minutes to experience the energies of Dhyanalinga.",
+  "src": "https://isha.sadhguru.org/en/center/consecrated-spaces/dhyanalinga",
+  "ev": "a bell rings every 15 minutes to indicate when you can enter and leave."
+ },
+ {
+  "id": "pl021",
+  "cat": "pl",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Devi Abhishekam at Linga Bhairavi is a set of how many offerings?",
+  "a": "11",
+  "w": [
+   "5",
+   "9",
+   "24"
+  ],
+  "fact": "Isha says these offerings are made to Linga Bhairavi three times a day in an atmosphere of gratitude.",
+  "src": "https://isha.sadhguru.org/en/center/consecrated-spaces/linga-bhairavi",
+  "ev": "devi abhishekam a set of 11 offerings are made to linga bhairavi thrice a day"
+ },
+ {
+  "id": "pl022",
+  "cat": "pl",
+  "lvl": 2,
+  "type": "mc",
+  "q": "To offer a vastram to Adiyogi, what do devotees tie on a trishul around him?",
+  "a": "A black cloth",
+  "w": [
+   "A red thread",
+   "A yellow scarf",
+   "A string of bells"
+  ],
+  "fact": "Isha says devotees may also write down specific wishes and appeal to Adiyogi's grace with this offering.",
+  "src": "https://isha.sadhguru.org/en/center/consecrated-spaces/112-feet-adiyogi",
+  "ev": "devotees can offer a vastram to adiyogi by tying a black cloth on one of the trishuls surrounding adiyogi."
+ },
+ {
+  "id": "pl023",
+  "cat": "pl",
+  "lvl": 2,
+  "type": "mc",
+  "q": "On which night did Sadhguru establish Kalabhairava at the Isha Yoga Center?",
+  "a": "Phalguna Purnima",
+  "w": [
+   "Guru Purnima",
+   "Diwali night",
+   "Vijayadashami"
+  ],
+  "fact": "As the kshetrapala, Isha says Kalabhairava serves as the guardian and protector of the consecrated space.",
+  "src": "https://isha.sadhguru.org/en/center/consecrated-spaces/kalabhairava-sthanam",
+  "ev": "on the auspicious night of phalguna purnima, sadhguru established kalabhairava at isha yoga center coimbatore"
+ },
+ {
+  "id": "pl024",
+  "cat": "pl",
+  "lvl": 2,
+  "type": "tf",
+  "q": "At Kalabhairava Sthanam, arati is offered only once a day.",
+  "a": "false",
+  "fact": "Arati is offered three times daily, and an elaborate bhasma abhishekam takes place on every Ashtami, the eighth lunar day.",
+  "src": "https://isha.sadhguru.org/en/center/consecrated-spaces/kalabhairava-sthanam",
+  "ev": "an arati is offered to kalabhairava thrice daily at 6:30 am, 12:00 pm and 6:00 pm"
+ },
+ {
+  "id": "pl025",
+  "cat": "pl",
+  "lvl": 2,
+  "type": "mc",
+  "q": "What does biksha, as in Isha's Biksha Hall, traditionally mean?",
+  "a": "Alms, or food which is offered",
+  "w": [
+   "A hall of silence",
+   "A sacred lamp",
+   "A cooking pot"
+  ],
+  "fact": "Annadanam is served there twice a day, and the meal is taken in silence after an invocation.",
+  "src": "https://isha.sadhguru.org/en/blog/article/annadhanam-a-sacred-offering-of-food",
+  "ev": "biksha traditionally meaning \"alms\" or \"food which is offered\"."
+ },
+ {
+  "id": "pl026",
+  "cat": "pl",
+  "lvl": 2,
+  "type": "mc",
+  "q": "The Yaksha festival of music and dance at Isha culminates in which festival?",
+  "a": "Mahashivratri",
+  "w": [
+   "Guru Purnima",
+   "Navratri",
+   "Pongal"
+  ],
+  "fact": "Yaksha is a 3-day festival of Indian classical music and dance, named after celestial beings called yakshas.",
+  "src": "https://isha.sadhguru.org/en/blog/article/everything-you-need-to-know-about-the-isha-yoga-center-and-more",
+  "ev": "culminating in the nightlong celebration of the mahashivratri festival."
+ },
+ {
+  "id": "pl027",
+  "cat": "pl",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Isha Vidhya schools offer quality English education mainly to whom?",
+  "a": "Rural children",
+  "w": [
+   "Monks in training",
+   "Overseas visitors",
+   "University students"
+  ],
+  "fact": "Isha says most Isha Vidhya students are supported by need-based scholarships.",
+  "src": "https://isha.sadhguru.org/en/blog/article/isha-vidhya-new-perspectives-for-rural-education",
+  "ev": "isha vidhya offers a life-changing opportunity to rural children: high quality, english education affordable to even the poorest families."
+ },
+ {
+  "id": "pl028",
+  "cat": "pl",
+  "lvl": 2,
+  "type": "mc",
+  "q": "What kind of campaign was Rally for Rivers, as Isha describes it?",
+  "a": "An awareness campaign",
+  "w": [
+   "A river-cleaning drive",
+   "A dam-building project",
+   "A boat race"
+  ],
+  "fact": "Isha says it aimed to change river policy, and was followed by Cauvery Calling for action on the ground.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/rally-for-rivers-led-cauvery-calling",
+  "ev": "rally for rivers was purely an awareness campaign to get people's support to change the policy of how we treat our rivers."
+ },
+ {
+  "id": "pl029",
+  "cat": "pl",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Isha Gramotsavam is a celebration of what?",
+  "a": "Village life and rural sports",
+  "w": [
+   "Classical dance",
+   "Film and theatre",
+   "Temple architecture"
+  ],
+  "fact": "Its main tournaments are volleyball for men and throwball for women, alongside folk arts, drama and food.",
+  "src": "https://isha.sadhguru.org/en/blog/article/fourteenth-isha-gramotsavam",
+  "ev": "isha gramotsavam is a celebration of village life showcasing the essence of rural tamil nadu through an elaborate display of rural games"
+ },
+ {
+  "id": "pl030",
+  "cat": "pl",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Cauvery Calling supports farmers in shifting to which practice?",
+  "a": "Agroforestry",
+  "w": [
+   "Hydroponics",
+   "Desalination",
+   "Cloud seeding"
+  ],
+  "fact": "Isha explains agroforestry as planting trees alongside conventional crops, which also improves soil and water.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/cauvery-calling-complete-solution-indias-water-crisis",
+  "ev": "we have supported 69,760 farmers to shift from conventional crops to agroforestry"
+ },
+ {
+  "id": "pl031",
+  "cat": "pl",
+  "lvl": 3,
+  "type": "mc",
+  "q": "The vault over the Chandrakund has a mural of what?",
+  "a": "The Mahakumbha Mela",
+  "w": [
+   "The churning of the ocean",
+   "A lotus pond",
+   "The Cauvery river"
+  ],
+  "fact": "Isha says Chandrakund lies 30 feet below ground, reached by 32 massive steps and framed by huge granite stones.",
+  "src": "https://isha.sadhguru.org/en/center/consecrated-spaces/theerthakund",
+  "ev": "vaulted by a colorful mural depicting the mahakumbha mela."
+ },
+ {
+  "id": "pl032",
+  "cat": "pl",
+  "lvl": 3,
+  "type": "mc",
+  "q": "Which tires help Isha's bullock carts reduce strain on the bulls?",
+  "a": "Royal Enfield Bullet tires",
+  "w": [
+   "Tractor tires",
+   "Bicycle tires",
+   "Solid wooden wheels"
+  ],
+  "fact": "Isha says the fees from the bullock cart rides go toward the care and maintenance of the cattle.",
+  "src": "https://isha.sadhguru.org/en/blog/article/preserving-tradition-nurturing-life-bullock-cart-service-at-isha-yoga-center",
+  "ev": "features like ball bearings and royal enfield bullet tires ensure a comfortable ride while reducing strain on the animals."
+ },
+ {
+  "id": "pl033",
+  "cat": "pl",
+  "lvl": 3,
+  "type": "mc",
+  "q": "About how many rudraksh beads are in the mala around Adiyogi's neck?",
+  "a": "100,008",
+  "w": [
+   "108",
+   "1,008",
+   "10,008"
+  ],
+  "fact": "Isha says the beads absorb energy for a year and are then given out as prasadam on Mahashivratri.",
+  "src": "https://isha.sadhguru.org/en/blog/article/12-things-about-112-ft-adiyogi",
+  "ev": "with 100,008 rudraksh beads"
+ },
+ {
+  "id": "pl034",
+  "cat": "pl",
+  "lvl": 3,
+  "type": "mc",
+  "q": "The Spanda Hall mural uses a painting style from which temple town?",
+  "a": "Guruvayur",
+  "w": [
+   "Madurai",
+   "Thanjavur",
+   "Hampi"
+  ],
+  "fact": "The 140 ft by 12 ft mural, depicting the life of the first yogi, uses only vegetable dyes and earth extracts.",
+  "src": "https://isha.sadhguru.org/en/center/consecrated-spaces/spanda-hall",
+  "ev": "a dying art from the temple town of guruvayur in the state of kerala"
+ },
+ {
+  "id": "pl035",
+  "cat": "pl",
+  "lvl": 3,
+  "type": "tf",
+  "q": "The Nandi at Dhyanalinga is carved from one single block of stone.",
+  "a": "false",
+  "fact": "Isha says it is made of small metal pieces and filled with sesame seeds, turmeric, vibhuti, oils, sand and soil.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/what-makes-nandi-a-meditative-bull",
+  "ev": "small pieces of metal, each one not more than six to nine inches in size, were put together to form the surface."
+ },
+ {
+  "id": "pl036",
+  "cat": "pl",
+  "lvl": 3,
+  "type": "tf",
+  "q": "Sadhguru Sannidhi, Bengaluru, with its Adiyogi, lies near Nandi Hills in Chikkaballapura district.",
+  "a": "true",
+  "fact": "Its 112-ft Adiyogi was unveiled in January 2023, with a face designed to exude exuberance, stillness and intoxication.",
+  "src": "https://isha.sadhguru.org/en/center/consecrated-spaces/adiyogi-chikkaballapur-bangalore",
+  "ev": "sadhguru sannidhi, bengaluru is located near nandi hills in chikkaballapura district"
+ },
+ {
+  "id": "pl037",
+  "cat": "pl",
+  "lvl": 3,
+  "type": "tf",
+  "q": "Isha says Navratri's nine nights are counted from the day after the full moon.",
+  "a": "false",
+  "fact": "They begin the day after Amavasya, the new moon; Isha says the October Navratri honors Sharada, goddess of learning.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/what-is-navratri-nine-days-of-navratri-explained",
+  "ev": "these nine nights are counted from the day after new moon day or amavasya"
+ },
+ {
+  "id": "pl038",
+  "cat": "pl",
+  "lvl": 3,
+  "type": "mc",
+  "q": "How many saplings did school children plant in one day for Project GreenHands in Erode?",
+  "a": "600,000",
+  "w": [
+   "6,000",
+   "60,000",
+   "6 million"
+  ],
+  "fact": "Isha says this Green School Movement aimed to grow green consciousness by having children raise saplings themselves.",
+  "src": "https://isha.sadhguru.org/en/blog/article/project-green-hands-600000-saplings-planted-on-a-single-day",
+  "ev": "600,000 saplings were planted by the school children"
+ },
+ {
+  "id": "pl039",
+  "cat": "pl",
+  "lvl": 3,
+  "type": "mc",
+  "q": "At what age do children usually join Isha Samskriti?",
+  "a": "Between six and eight",
+  "w": [
+   "Between 12 and 14",
+   "Between 15 and 17",
+   "At 18"
+  ],
+  "fact": "Isha Samskriti trains children in classical arts such as music, dance, martial practices, yoga and Sanskrit.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/isha-samskriti-cultivating-human-potential",
+  "ev": "the children come to us between the ages of six and eight, which is the ideal time"
+ },
+ {
+  "id": "pl040",
+  "cat": "pl",
+  "lvl": 3,
+  "type": "mc",
+  "q": "How many serpents are carved on the Naga shrine at Sadhguru Sannidhi, Bengaluru?",
+  "a": "112",
+  "w": [
+   "12",
+   "64",
+   "1,008"
+  ],
+  "fact": "Isha notes that Adiyogi is depicted wearing a Naga, a serpent, around his neck.",
+  "src": "https://isha.sadhguru.org/en/center/consecrated-spaces/naga-chikkaballapur-bangalore",
+  "ev": "a potent process with the 112 serpents carved on the naga shrine."
+ }
+]

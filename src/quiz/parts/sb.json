@@ -1,0 +1,602 @@
+[
+ {
+  "id": "sb001",
+  "cat": "sb",
+  "lvl": 1,
+  "type": "mc",
+  "q": "In Isha's teaching, what is a sandhya kala?",
+  "a": "A time of transition in the day",
+  "w": [
+   "A kind of temple offering",
+   "A kind of mantra",
+   "A sacred river bank"
+  ],
+  "fact": "Isha describes the sandhya kalas, around sunrise and sunset, as twilight times when everything is in a state of flux.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/best-time-to-practice-yoga",
+  "ev": "at these times of transition, in the twilight zone between night and day. during the sandhya kalas , around sunrise and sunset"
+ },
+ {
+  "id": "sb002",
+  "cat": "sb",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Per Isha, when is it best to practice if you are looking only for physical health?",
+  "a": "The sandhya around sunrise",
+  "w": [
+   "Right after a big meal",
+   "In the heat of the afternoon",
+   "Whenever you feel sleepy"
+  ],
+  "fact": "Isha's article adds that for spiritual progress, practices are best started even earlier, at Brahma Muhurta, before sunrise.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/best-time-to-practice-yoga",
+  "ev": "if you are looking just for physical health, then the sandhya kala around sunrise is the best time to do practices"
+ },
+ {
+  "id": "sb003",
+  "cat": "sb",
+  "lvl": 1,
+  "type": "mc",
+  "q": "What does the name Brahma Muhurta mean?",
+  "a": "The time of the creator",
+  "w": [
+   "The hour of deep sleep",
+   "The time of the harvest",
+   "The moment of moonrise"
+  ],
+  "fact": "Isha explains that Brahma Muhurta is a time when you can, in a sense, create yourself the way you want to be.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/brahma-muhurta-time-to-create-yourself",
+  "ev": "brahma muhurta means the time of the creator."
+ },
+ {
+  "id": "sb004",
+  "cat": "sb",
+  "lvl": 1,
+  "type": "mc",
+  "q": "How many fundamental chakras are generally spoken about?",
+  "a": "Seven",
+  "w": [
+   "Three",
+   "Five",
+   "Twelve"
+  ],
+  "fact": "Isha says there are actually 114 chakras; the familiar seven are seven categories that form the basis of seven schools of yoga.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/7-chakras-mystical-dimensions-body-seven-chakras",
+  "ev": "it is these seven dimensions which are generally being referred to as the 7 chakras"
+ },
+ {
+  "id": "sb005",
+  "cat": "sb",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Where is the Muladhara chakra located?",
+  "a": "At the perineum",
+  "w": [
+   "At the top of the head",
+   "Between the eyebrows",
+   "At the pit of the throat"
+  ],
+  "fact": "Isha calls Muladhara the most basic chakra, the foundation of both the physical body and the energy body.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/muladhara-chakra",
+  "ev": "the muladhara chakra is located at the perineum"
+ },
+ {
+  "id": "sb006",
+  "cat": "sb",
+  "lvl": 1,
+  "type": "mc",
+  "q": "What does the word Muladhara mean?",
+  "a": "Foundation",
+  "w": [
+   "Crown",
+   "Wheel of fire",
+   "Lotus of light"
+  ],
+  "fact": "Isha compares Muladhara to the foundation of a building: when it is stable, everything built above it becomes easier.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/muladhara-chakra",
+  "ev": "mula - adhaar means foundation."
+ },
+ {
+  "id": "sb007",
+  "cat": "sb",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Which chakra is located between the eyebrows?",
+  "a": "Ajna",
+  "w": [
+   "Anahata",
+   "Manipuraka",
+   "Swadhisthana"
+  ],
+  "fact": "Isha says that when energies are dominant in Ajna, one is intellectually realized, which brings a certain peace and stability.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/7-chakras-mystical-dimensions-body-seven-chakras",
+  "ev": "ajna , which is between the eyebrows"
+ },
+ {
+  "id": "sb008",
+  "cat": "sb",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Which chakra is at the top of the head?",
+  "a": "Sahasrara",
+  "w": [
+   "Muladhara",
+   "Vishuddhi",
+   "Manipuraka"
+  ],
+  "fact": "Isha notes that Sahasrara is also called Brahmarandra, at the spot on the head that is soft when a child is born.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/7-chakras-mystical-dimensions-body-seven-chakras",
+  "ev": "sahasrara , also known as brahmarandra , which is at the top of the head"
+ },
+ {
+  "id": "sb009",
+  "cat": "sb",
+  "lvl": 1,
+  "type": "mc",
+  "q": "What does the name Vishuddhi essentially mean?",
+  "a": "Filter",
+  "w": [
+   "Flame",
+   "Mirror",
+   "Seed"
+  ],
+  "fact": "Isha says an active Vishuddhi filters what enters you, so wrong thoughts, emotions or impulses do not poison your life.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/vishuddhi-chakra-the-power-of-blue",
+  "ev": "vishuddhi, or vishuddha, essentially means filter."
+ },
+ {
+  "id": "sb010",
+  "cat": "sb",
+  "lvl": 1,
+  "type": "tf",
+  "q": "Isha teaches that the word nadi means nerve.",
+  "a": "false",
+  "fact": "Nadis are pathways of prana in the energy body; Isha notes you would not find them by cutting the body open.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/the-three-fundamental-nadis",
+  "ev": "does not mean nerve. nadis are pathways or channels of prana in the system."
+ },
+ {
+  "id": "sb011",
+  "cat": "sb",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Ekadashi is which day after the full moon and after the new moon?",
+  "a": "The 11th day",
+  "w": [
+   "The 3rd day",
+   "The 5th day",
+   "The 7th day"
+  ],
+  "fact": "Isha explains that on Ekadashi, keeping the body light helps one's awareness turn inward more easily.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/what-is-ekadashi-why-to-fast-on-ekadashi",
+  "ev": "ekadashi is the 11 th day after the full moon and the 11 th day after the new moon."
+ },
+ {
+  "id": "sb012",
+  "cat": "sb",
+  "lvl": 1,
+  "type": "mc",
+  "q": "What does Amavasya mean?",
+  "a": "New moon day",
+  "w": [
+   "Full moon day",
+   "Half moon day",
+   "Harvest day"
+  ],
+  "fact": "Isha says that for those seeking wellbeing Pournami is sacred, while for those seeking liberation Amavasya is sacred.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/meaning-of-amavasya-significance",
+  "ev": "amavasya means no moon day or new moon day."
+ },
+ {
+  "id": "sb013",
+  "cat": "sb",
+  "lvl": 1,
+  "type": "mc",
+  "q": "During Uttarayana, the sun's run shifts toward which direction?",
+  "a": "North",
+  "w": [
+   "South",
+   "East",
+   "West"
+  ],
+  "fact": "Isha calls Uttarayana a period of harvest, which is why harvest festivals like Pongal fall in this time.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/significance-uttarayana",
+  "ev": "the sun's run in relation to planet earth will shift from the southern run to the northern run - from dakshinayana to uttarayana."
+ },
+ {
+  "id": "sb014",
+  "cat": "sb",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Which of these is NOT one of the five elements (pancha bhutas)?",
+  "a": "Metal",
+  "w": [
+   "Earth",
+   "Water",
+   "Akasha"
+  ],
+  "fact": "Isha teaches that both the human body and the larger cosmic body are made of the same five elements.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/five-elements-pancha-bhuta",
+  "ev": "they are made of five elements or the pancha bhutas - earth, water, fire, air and akasha."
+ },
+ {
+  "id": "sb015",
+  "cat": "sb",
+  "lvl": 1,
+  "type": "mc",
+  "q": "In the yogic tradition, which element is called vayu?",
+  "a": "Air",
+  "w": [
+   "Fire",
+   "Water",
+   "Earth"
+  ],
+  "fact": "Isha says air is the most accessible of the five elements, which is why so many yogic practices are built around it.",
+  "src": "https://isha.sadhguru.org/en/wisdom/sadhguru-spot/vayu-the-element-of-air",
+  "ev": "the yogic tradition, we refer to air as \"vayu,\" which not just means air as a mixture of nitrogen, oxygen"
+ },
+ {
+  "id": "sb016",
+  "cat": "sb",
+  "lvl": 2,
+  "type": "mc",
+  "q": "According to Isha, how many nadis are there in the energy body?",
+  "a": "72,000",
+  "w": [
+   "108",
+   "1,008",
+   "7,200"
+  ],
+  "fact": "Isha explains that all these nadis spring from three basic ones: ida, pingala and sushumna.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/the-three-fundamental-nadis",
+  "ev": "in the pranamayakosha or the energy body, there are 72,000 nadis"
+ },
+ {
+  "id": "sb017",
+  "cat": "sb",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Which of the three fundamental nadis is the central one?",
+  "a": "Sushumna",
+  "w": [
+   "Ida",
+   "Pingala",
+   "Kundalini"
+  ],
+  "fact": "Isha says most people live in ida and pingala, while sushumna, the most significant, stays dormant.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/the-three-fundamental-nadis",
+  "ev": "the left, the right and the central - the ida, pingala, and sushumna"
+ },
+ {
+  "id": "sb018",
+  "cat": "sb",
+  "lvl": 2,
+  "type": "mc",
+  "q": "What does Swadhisthana mean?",
+  "a": "Abode of the self",
+  "w": [
+   "Wheel of time",
+   "Seat of fire",
+   "Gate of breath"
+  ],
+  "fact": "Isha calls working with Swadhisthana among the most complex and beautiful things one can do in the yogic system.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/swadhishthana-chakra",
+  "ev": "swadhisthana means \"abode of the self.\""
+ },
+ {
+  "id": "sb019",
+  "cat": "sb",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Isha describes the Manipura chakra as the body's what?",
+  "a": "Maintenance center",
+  "w": [
+   "Memory store",
+   "Cooling system",
+   "Sound chamber"
+  ],
+  "fact": "Isha explains that anything created needs upkeep, like a garden, and Manipura is what maintains the body.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/manipura-maintenance-center",
+  "ev": "it is a maintenance center. swadhishthana and muladhara together generate life"
+ },
+ {
+  "id": "sb020",
+  "cat": "sb",
+  "lvl": 2,
+  "type": "mc",
+  "q": "How is the Anahata chakra generally symbolized?",
+  "a": "Two intersecting triangles",
+  "w": [
+   "A single circle",
+   "A square within a square",
+   "Three spiralling rings"
+  ],
+  "fact": "Isha says this six-pointed star shows how the lower three and the upper three chakras meet at Anahata.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/anahata-chakra-take-explore-anahata",
+  "ev": "the anahata chakra is generally symbolized by two intersecting triangles that form a six-pointed star with a dot in the center."
+ },
+ {
+  "id": "sb021",
+  "cat": "sb",
+  "lvl": 2,
+  "type": "tf",
+  "q": "The symbol of the Isha Yoga Center is the symbol of the Agna (Ajna) chakra.",
+  "a": "true",
+  "fact": "The Isha symbol is a triangle with a circle around it; Isha links Agna with clarity and the highest discernment.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/agna-chakra-clarity-beyond-color",
+  "ev": "the symbol of isha yoga center is a triangle with a circle around it - this is the symbol of the agna."
+ },
+ {
+  "id": "sb022",
+  "cat": "sb",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Isha's article on Vishuddhi says whose throat turned blue?",
+  "a": "Adiyogi",
+  "w": [
+   "Agastya Muni",
+   "Bhishma",
+   "Markandeya"
+  ],
+  "fact": "Isha notes that names like Neelakantha and Vishakantha describe Adiyogi as an embodiment of Vishuddhi.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/vishuddhi-chakra-the-power-of-blue",
+  "ev": "adiyogi is the master of vishuddhi occult. that is why his throat has turned blue."
+ },
+ {
+  "id": "sb023",
+  "cat": "sb",
+  "lvl": 2,
+  "type": "mc",
+  "q": "In Isha's analogy, the kundalini is like which household item?",
+  "a": "A plug-point",
+  "w": [
+   "A water tap",
+   "A wall clock",
+   "A mirror"
+  ],
+  "fact": "In the same analogy, Isha likens the seventh chakra to a light bulb that glows once one is properly plugged in.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/what-is-kundalini",
+  "ev": "kundalini is the plug-point. it is not a 3-pin point, it is a 5-pin point."
+ },
+ {
+  "id": "sb024",
+  "cat": "sb",
+  "lvl": 2,
+  "type": "mc",
+  "q": "According to Isha, Uttarayana begins with which event?",
+  "a": "The winter solstice",
+  "w": [
+   "The summer solstice",
+   "The spring equinox",
+   "The autumn equinox"
+  ],
+  "fact": "Isha calls the start of Uttarayana a time of harvest; Pongal, the harvest festival, is celebrated then.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/significance-uttarayana",
+  "ev": "uttarayana, which begins with the winter solstice"
+ },
+ {
+  "id": "sb025",
+  "cat": "sb",
+  "lvl": 2,
+  "type": "mc",
+  "q": "What does Isha call the six months of Dakshinayana?",
+  "a": "Sadhana pada",
+  "w": [
+   "Ananda pada",
+   "Bhakti pada",
+   "Moksha pada"
+  ],
+  "fact": "Isha says this is the time to do the right things, so that the right harvest comes when its season arrives.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/the-significance-of-dakshinayana",
+  "ev": "these six months are the sadhana pada and this time is important because now you can do the right things."
+ },
+ {
+  "id": "sb026",
+  "cat": "sb",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Adiyogi sat facing south to begin teaching. What name does this give him?",
+  "a": "Dakshinamurthy",
+  "w": [
+   "Uttaramurthy",
+   "Suryamurthy",
+   "Purvamurthy"
+  ],
+  "fact": "Isha says he began teaching in Dakshinayana, the sun's southern run, a time when beings are receptive.",
+  "src": "https://isha.sadhguru.org/en/wisdom/sadhguru-spot/anaadhi-the-shift-of-the-equinox",
+  "ev": "he sat facing south and hence he is known as dakshinamurthy, or the one who faced south."
+ },
+ {
+  "id": "sb027",
+  "cat": "sb",
+  "lvl": 2,
+  "type": "tf",
+  "q": "Isha says that for a meditative person, Pournami is better than Amavasya.",
+  "a": "true",
+  "fact": "Isha adds that Amavasya, with its rawer and more powerful energy, is a good day for certain rituals and processes.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/what-is-the-difference-between-pournami-and-amavasya",
+  "ev": "for a meditative person, pournami is better. but amavasya is a good day to do certain rituals and processes."
+ },
+ {
+  "id": "sb028",
+  "cat": "sb",
+  "lvl": 2,
+  "type": "tf",
+  "q": "Isha says the day before Pournami, the full moon, is known as Shivaratri.",
+  "a": "false",
+  "fact": "It is the day before Amavasya, the new moon, that is called Shivaratri, which Isha explains as Shiva's night.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/meaning-of-amavasya-significance",
+  "ev": "one day before amavasya is known as shivarathri because it is shiva's night."
+ },
+ {
+  "id": "sb029",
+  "cat": "sb",
+  "lvl": 2,
+  "type": "tf",
+  "q": "Isha says practices done at the transition between day and night generate less ushna, or heat.",
+  "a": "true",
+  "fact": "Isha explains that this transition reduces friction within the system, one reason yoga is practiced morning and evening.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/best-time-to-practice-yoga",
+  "ev": "between day and night, there is a transition that reduces the friction within the system, and therefore, the practices will generate less ushna."
+ },
+ {
+  "id": "sb030",
+  "cat": "sb",
+  "lvl": 2,
+  "type": "tf",
+  "q": "Isha describes sleep as servicing time for the body.",
+  "a": "true",
+  "fact": "Isha's article explains that how much rest one needs depends on how much repair the body has to do.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/how-to-sleep-less",
+  "ev": "sleep means servicing time for the body."
+ },
+ {
+  "id": "sb031",
+  "cat": "sb",
+  "lvl": 3,
+  "type": "mc",
+  "q": "According to Isha, how many chakras are there in the body in all?",
+  "a": "114",
+  "w": [
+   "36",
+   "64",
+   "100"
+  ],
+  "fact": "Of these 114, Isha says two lie outside the physical body and 108 can actually be worked upon.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/7-chakras-mystical-dimensions-body-seven-chakras",
+  "ev": "there are actually 114 chakras in the body."
+ },
+ {
+  "id": "sb032",
+  "cat": "sb",
+  "lvl": 3,
+  "type": "mc",
+  "q": "Per Isha, the larger prana breaks down into how many pranas?",
+  "a": "84",
+  "w": [
+   "12",
+   "36",
+   "1,008"
+  ],
+  "fact": "Of these, Isha says five, the pancha pranas, are enough for the day-to-day needs of most people.",
+  "src": "https://isha.sadhguru.org/en/wisdom/sadhguru-spot/vayu-the-element-of-air",
+  "ev": "this larger prana breaks down into eighty-four pranas."
+ },
+ {
+  "id": "sb033",
+  "cat": "sb",
+  "lvl": 3,
+  "type": "mc",
+  "q": "In Jatharagni, one of the inner fires, what does jathara mean?",
+  "a": "Stomach or digestion",
+  "w": [
+   "Mind and memory",
+   "The spine",
+   "The heart"
+  ],
+  "fact": "Isha's article on fire also describes chitagni, the fire of the mind and beyond, along with bhutagni and sarvagni.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/fire-element-four-types-of-agni",
+  "ev": "jathara means stomach or digestive process."
+ },
+ {
+  "id": "sb034",
+  "cat": "sb",
+  "lvl": 3,
+  "type": "mc",
+  "q": "During the Tamil month of Margazhi, which chakra does Isha say becomes dominant?",
+  "a": "Muladhara",
+  "w": [
+   "Sahasrara",
+   "Vishuddhi",
+   "Anahata"
+  ],
+  "fact": "Isha notes that in Margazhi, women traditionally draw geometric kolam patterns in front of their homes.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/margazhi-a-time-of-stability",
+  "ev": "because of a general pull downward, the muladhara (the foundation chakra), and thus the preservative nature of life, become dominant."
+ },
+ {
+  "id": "sb035",
+  "cat": "sb",
+  "lvl": 3,
+  "type": "tf",
+  "q": "Isha says Kayakalpa is a dimension of yoga related to the Sahasrara chakra.",
+  "a": "false",
+  "fact": "Kayakalpa relates to Muladhara; Isha explains that kaya means body and kalpa means a very long period of time, an eon.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/muladhara-chakra",
+  "ev": "one dimension of yoga that is related to the muladhara is referred to as kayakalpa"
+ },
+ {
+  "id": "sb036",
+  "cat": "sb",
+  "lvl": 3,
+  "type": "mc",
+  "q": "In yoga, Isha says the solar system is seen as what?",
+  "a": "A potter's wheel",
+  "w": [
+   "A spinning top",
+   "A lotus flower",
+   "A water wheel"
+  ],
+  "fact": "Isha also points to the number 108, citing an ancient text: the Sun-Earth distance is 108 times the Sun's diameter.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/rhythms-of-earth-cycles-of-life",
+  "ev": "in yoga, we see the solar system as the potter's wheel out of which we have been churned."
+ },
+ {
+  "id": "sb037",
+  "cat": "sb",
+  "lvl": 3,
+  "type": "mc",
+  "q": "In the word vairagya, what does raga mean, according to Isha?",
+  "a": "Color",
+  "w": [
+   "Breath",
+   "Time",
+   "Earth"
+  ],
+  "fact": "So vairagya means beyond color: Isha describes it as being transparent, able to take on any color without being stained.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/7-chakras-mystical-dimensions-body-seven-chakras",
+  "ev": "\"vai\" means beyond, and \"raga\" means color."
+ },
+ {
+  "id": "sb038",
+  "cat": "sb",
+  "lvl": 3,
+  "type": "tf",
+  "q": "Isha says all 72,000 nadis meet and redistribute themselves at the Anahata chakra.",
+  "a": "false",
+  "fact": "That meeting point is the Manipura, which Isha says is why the Manipura can be moved more than other chakras.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/manipura-maintenance-center",
+  "ev": "the manipura is vital. moving manipura this is the only place where all the seventy-two thousand nadis meet and redistribute themselves."
+ },
+ {
+  "id": "sb039",
+  "cat": "sb",
+  "lvl": 3,
+  "type": "mc",
+  "q": "Mauni Amavasya is the last Amavasya before which festival?",
+  "a": "Mahashivratri",
+  "w": [
+   "Guru Purnima",
+   "Navratri",
+   "Pongal"
+  ],
+  "fact": "Isha explains that maun means silence as we know it, an attempt to reach nishabd, that which is not sound.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/silence-is-the-way-mauni-amavasya",
+  "ev": "mauni amavasya is the last amavasya before mahashivratri."
+ },
+ {
+  "id": "sb040",
+  "cat": "sb",
+  "lvl": 3,
+  "type": "mc",
+  "q": "Of India's five Pancha Bhuta temples, how many does Isha say are in Tamil Nadu?",
+  "a": "Four",
+  "w": [
+   "One",
+   "Two",
+   "Five"
+  ],
+  "fact": "Isha says these temples, one for each element, were created not for worship but for sadhana on each element.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/five-elements-pancha-bhuta",
+  "ev": "four in tamil nadu, and one in andhra pradesh."
+ }
+]

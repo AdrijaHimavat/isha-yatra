@@ -9,10 +9,10 @@ const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStor
 TABS.push({label: 'Late for Sadhana?', game: 'lfs'});
 const CATS = [['sacred', '🛕', S('Sacred')], ['ashram', '🏡', S('Ashram')], ['play', '🎮', S('Play')]];
 const CAT_OF = {Adiyogi: 'sacred', Dhyanalinga: 'sacred', Bhairavi: 'sacred', Nandi: 'sacred', Suryakund: 'sacred', Chandrakund: 'sacred', 'Naga Shrine': 'sacred', Kalabhairava: 'sacred',
-  'Akshaya Kitchen': 'play', 'Social Hub': 'play', 'Late for Sadhana?': 'play', 'Velliangiri Yatra': 'play', 'Bullock cart': 'play'};
+  'Akshaya Kitchen': 'play', 'Social Hub': 'play', 'Late for Sadhana?': 'play', 'Velliangiri Yatra': 'play', 'Bullock cart': 'play', 'Rapid Fire': 'play'};
 const ICON = {Adiyogi: '🔱', Dhyanalinga: '🕉️', Bhairavi: '🔥', Nandi: '🐂', Suryakund: '☀️', Chandrakund: '🌙', 'Naga Shrine': '🐍', Kalabhairava: '🪔', Entrance: '🚪', 'Upa Yoga Hall': '🧘',
   'Bhiksha Hall': '🍛', Gaushala: '🐄', 'Kalari Ground': '🥋', 'Save Soil Farm': '🌱', 'Tree of Humanity': '🌳', 'Mango Garden': '🥭', 'Akshaya Kitchen': '🍲', 'Social Hub': '📱',
-  'Late for Sadhana?': '⏰', 'Velliangiri Yatra': '⛰️', 'Bullock cart': '🛞'};
+  'Late for Sadhana?': '⏰', 'Velliangiri Yatra': '⛰️', 'Bullock cart': '🛞', 'Rapid Fire': '⚡'};
 const PM = {cat: null};
 const tabsEl = $('#tabs'); tabsEl.classList.add('pm');
 renderTabs = function(){
@@ -27,7 +27,7 @@ const pmClose = () => { if (PM.cat) { PM.cat = null; renderTabs(); } };
 tabsEl.addEventListener('click', e => {
   const c = e.target.closest('[data-cat]'); if (c) { e.stopPropagation(); PM.cat = c.dataset.cat === 'close' || PM.cat === c.dataset.cat ? null : c.dataset.cat; renderTabs(); const f = tabsEl.querySelector('.pm-tile:not([hidden])'); f && f.focus({preventScroll: true}); return; }
   const b = e.target.closest('[data-tab]'); if (!b) return; const t = TABS[+b.dataset.tab];
-  if (t && t.game) { e.stopPropagation(); pmClose(); return LFS.open(); }
+  if (t && t.game) { e.stopPropagation(); pmClose(); if (t.game === 'lfs') return LFS.open(); const g = window.__games && __games[t.game]; return g && g(); }
   setTimeout(pmClose, 0); }, true);
 document.addEventListener('pointerdown', e => { if (PM.cat && !e.target.closest('#tabs')) pmClose(); }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && PM.cat) pmClose(); });

@@ -1,0 +1,602 @@
+[
+ {
+  "id": "pr001",
+  "cat": "pr",
+  "lvl": 1,
+  "type": "mc",
+  "q": "In the name Isha Kriya, what does the word 'Isha' refer to?",
+  "a": "The source of creation",
+  "w": [
+   "The rising sun",
+   "The silent mind",
+   "The breath of life"
+  ],
+  "fact": "Isha refers to the source of creation, and kriya means an inward action towards it. Isha Kriya is offered as a free guided meditation.",
+  "src": "https://isha.sadhguru.org/yoga-meditation/in/en/isha-kriya-meditation",
+  "ev": "isha means 'that which is the source of creation.'"
+ },
+ {
+  "id": "pr002",
+  "cat": "pr",
+  "lvl": 1,
+  "type": "tf",
+  "q": "Isha Kriya can only be learned by attending a long residential program.",
+  "a": "false",
+  "fact": "No program is needed: Isha says Isha Kriya can be taught to anyone, by anyone, anywhere, in a short time.",
+  "src": "https://isha.sadhguru.org/en/sadhguru/mission/guided-meditation",
+  "ev": "it does not require you to sit through a program to learn it, but can be taught to anyone, by anyone, anywhere"
+ },
+ {
+  "id": "pr003",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "mc",
+  "q": "As Isha explains it, what does the 'upa' in Upa-yoga mean?",
+  "a": "Sub- or pre-yoga",
+  "w": [
+   "Supreme yoga",
+   "Ancient yoga",
+   "Silent yoga"
+  ],
+  "fact": "Upa-yoga is a simple set of practices for the joints, muscles and energy system, and a good starting point for people new to yoga.",
+  "src": "https://isha.sadhguru.org/yoga-meditation/in/en/upa-yoga",
+  "ev": "upa-yoga means sub- or pre-yoga"
+ },
+ {
+  "id": "pr004",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Isha offers Nada Yoga as a free quick practice mainly for what?",
+  "a": "Joy",
+  "w": [
+   "Strength",
+   "Sleep",
+   "Digestion"
+  ],
+  "fact": "Among Isha's free quick practices, Nada Yoga is offered as yoga for joy, and Nadi Shuddhi as yoga for peace.",
+  "src": "https://isha.sadhguru.org/yoga-meditation/in/en/upa-yoga",
+  "ev": "yoga for joy - nada yoga create an inner atmosphere where joy becomes a natural"
+ },
+ {
+  "id": "pr005",
+  "cat": "pr",
+  "lvl": 1,
+  "type": "mc",
+  "q": "About how long is the Shambhavi Mahamudra Kriya taught in Inner Engineering?",
+  "a": "21 minutes",
+  "w": [
+   "7 minutes",
+   "45 minutes",
+   "90 minutes"
+  ],
+  "fact": "Along with the 21-minute Shambhavi Mahamudra Kriya, Inner Engineering also teaches a 10-minute Upa-yoga practice.",
+  "src": "https://isha.sadhguru.org/us/en/inner-engineering",
+  "ev": "shambhavi mahamudra kriya 21-min practice upa-yoga 10-min practice"
+ },
+ {
+  "id": "pr006",
+  "cat": "pr",
+  "lvl": 3,
+  "type": "mc",
+  "q": "The online Inner Engineering program is structured in how many steps?",
+  "a": "7",
+  "w": [
+   "3",
+   "12",
+   "21"
+  ],
+  "fact": "Steps 1 to 6 can be done at your own pace, while step 7, the transmission of Shambhavi, is offered live over a weekend.",
+  "src": "https://isha.sadhguru.org/us/en/inner-engineering",
+  "ev": "program structure 7 steps total duration: 22 hours"
+ },
+ {
+  "id": "pr007",
+  "cat": "pr",
+  "lvl": 3,
+  "type": "mc",
+  "q": "How many days does the in-person Inner Engineering Retreat last?",
+  "a": "Four days",
+  "w": [
+   "One day",
+   "Ten days",
+   "Twenty-one days"
+  ],
+  "fact": "The Inner Engineering Retreat is held at Isha Yoga Center in India and at the Isha Institute of Inner-sciences in the USA.",
+  "src": "https://isha.sadhguru.org/us/en/inner-engineering",
+  "ev": "inner engineering retreat a four-day program at isha yoga center, india and isha institute of inner-sciences, usa"
+ },
+ {
+  "id": "pr008",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "mc",
+  "q": "The word 'mudra' in Shambhavi Mahamudra literally means what?",
+  "a": "A seal",
+  "w": [
+   "A circle",
+   "A sound",
+   "A flame"
+  ],
+  "fact": "Sadhguru explains that Shambhavi is called a mahamudra because, like a seal, it locks your energies into a new direction.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/what-is-shambhavi-mahamudra",
+  "ev": "the word \"mudra\" literally means a seal"
+ },
+ {
+  "id": "pr009",
+  "cat": "pr",
+  "lvl": 1,
+  "type": "mc",
+  "q": "How long is the daily guided meditation in Isha's free Miracle of Mind app?",
+  "a": "7 minutes",
+  "w": [
+   "21 minutes",
+   "1 minute",
+   "40 minutes"
+  ],
+  "fact": "The app is free, and Isha Foundation describes itself as a volunteer-run non-profit.",
+  "src": "https://isha.sadhguru.org/us/en/miracle-of-mind",
+  "ev": "just one meditation 7 minutes a day"
+ },
+ {
+  "id": "pr010",
+  "cat": "pr",
+  "lvl": 1,
+  "type": "mc",
+  "q": "How many guided meditations does the Miracle of Mind app offer?",
+  "a": "Just one",
+  "w": [
+   "Seven",
+   "Twenty-one",
+   "Over a hundred"
+  ],
+  "fact": "Instead of a library to browse, the app offers one meditation that you learn once and that deepens each time you sit.",
+  "src": "https://isha.sadhguru.org/us/en/miracle-of-mind",
+  "ev": "one guided meditation from sadhguru. not a library to browse."
+ },
+ {
+  "id": "pr011",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Isha's Classical Hatha Yoga Program is offered in which two lengths?",
+  "a": "8 days and 21 days",
+  "w": [
+   "3 days and 7 days",
+   "1 month and 3 months",
+   "5 days and 10 days"
+  ],
+  "fact": "The longer program is open to those who have completed Inner Engineering, including Shambhavi Mahamudra Kriya.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/yoga-program-for-beginners/hatha-yoga/classical-hatha-yoga-program",
+  "ev": "these 8-day and 21-day programs offer an opportunity to learn ancient and powerful practices"
+ },
+ {
+  "id": "pr012",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "tf",
+  "q": "White clothing is mandatory during Isha's Classical Hatha Yoga Program.",
+  "a": "true",
+  "fact": "Participants dress in white throughout the program and are also asked to bring their own yoga mats.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/yoga-program-for-beginners/hatha-yoga/classical-hatha-yoga-program",
+  "ev": "white clothing is mandatory during the program."
+ },
+ {
+  "id": "pr013",
+  "cat": "pr",
+  "lvl": 1,
+  "type": "mc",
+  "q": "How long is Sadhanapada, the residential program at Isha Yoga Center?",
+  "a": "7 months",
+  "w": [
+   "7 days",
+   "7 weeks",
+   "7 years"
+  ],
+  "fact": "Sadhanapada is offered by Sadhguru Gurukulam, and participants live at the foothills of the Velliangiri Mountains.",
+  "src": "https://isha.sadhguru.org/in/en/volunteer/sadhanapada",
+  "ev": "7 months just for you no distractions. just transformation."
+ },
+ {
+  "id": "pr014",
+  "cat": "pr",
+  "lvl": 1,
+  "type": "tf",
+  "q": "Sadhanapada is offered without a fee, and food and accommodation are included.",
+  "a": "true",
+  "fact": "Sadhanapada participants also get the chance to attend advanced programs such as Bhava Spandana, Shoonya Intensive and Samyama.",
+  "src": "https://isha.sadhguru.org/in/en/volunteer/sadhanapada",
+  "ev": "offered without a fee includes food & accommodation"
+ },
+ {
+  "id": "pr015",
+  "cat": "pr",
+  "lvl": 3,
+  "type": "mc",
+  "q": "Sadhanapada runs from Dakshinayana into which other half of the year?",
+  "a": "Uttarayana",
+  "w": [
+   "Vasanta",
+   "Shishira",
+   "Varsha"
+  ],
+  "fact": "Isha calls the time from Dakshinayana to Uttarayana a conducive time for spiritual growth.",
+  "src": "https://isha.sadhguru.org/in/en/volunteer/sadhanapada",
+  "ev": "dakshinayana to uttarayana - conducive time for spiritual growth"
+ },
+ {
+  "id": "pr016",
+  "cat": "pr",
+  "lvl": 1,
+  "type": "mc",
+  "q": "During the 8-day Samyama program, participants remain in what?",
+  "a": "Complete silence",
+  "w": [
+   "Daily group singing",
+   "Long mountain treks",
+   "Constant travel"
+  ],
+  "fact": "Samyama is an intensive residential program conducted by Sadhguru at the Isha Yoga Center in Coimbatore.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/yoga-program-advanced/samyama",
+  "ev": "participants spend 8 days in complete silence with long hours of meditation."
+ },
+ {
+  "id": "pr017",
+  "cat": "pr",
+  "lvl": 3,
+  "type": "mc",
+  "q": "In which hall is the first-time Samyama program conducted?",
+  "a": "Adiyogi Alayam",
+  "w": [
+   "Mahima Hall",
+   "Nandi Mandapam",
+   "Sapta Hall"
+  ],
+  "fact": "First-time Samyama is an 8-day residential program designed and conducted by Sadhguru in the Adiyogi Alayam.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/yoga-program-advanced/samyama",
+  "ev": "designed and conducted by sadhguru 8-day residential program deepen your spiritual journey conducted in adiyogi alayam"
+ },
+ {
+  "id": "pr018",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "mc",
+  "q": "In Bhava Spandana, the word 'spandana' can be loosely translated as what?",
+  "a": "Resonance",
+  "w": [
+   "Stillness",
+   "Devotion",
+   "Fire"
+  ],
+  "fact": "Bhava literally means sensation. The program aims at an experience of oneness and resonance with the rest of existence.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/yoga-program-advanced/bhava-spandana",
+  "ev": "spandana can be loosely translated as \"resonance.\""
+ },
+ {
+  "id": "pr019",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "tf",
+  "q": "A person can take Isha's Bhava Spandana program only once.",
+  "a": "true",
+  "fact": "Bhava Spandana is a 4-day, 3-night residential program, and no new practices are taught during it.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/yoga-program-advanced/bhava-spandana",
+  "ev": "participation is limited to once per person."
+ },
+ {
+  "id": "pr020",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Isha describes Shoonya meditation as an effortless process of what?",
+  "a": "Conscious non-doing",
+  "w": [
+   "Loud chanting",
+   "Deep visualization",
+   "Counting thoughts"
+  ],
+  "fact": "In the Shoonya Intensive, Shoonya meditation is paired with Shakti Chalana Kriya, a set of purifying practices.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/yoga-program-advanced/shoonya-meditation",
+  "ev": "shoonya meditation is an effortless process of conscious non-doing."
+ },
+ {
+  "id": "pr021",
+  "cat": "pr",
+  "lvl": 3,
+  "type": "mc",
+  "q": "Shodashopachara, the Guru Pooja taught by Isha, refers to how many ways of welcoming a guru?",
+  "a": "Sixteen",
+  "w": [
+   "Eight",
+   "Twelve",
+   "One hundred and eight"
+  ],
+  "fact": "Isha's Guru Pooja is offered to a lamp, as a symbol of all the great masters of every culture.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/yoga-program-advanced/guru-pooja",
+  "ev": "shodashopachara, which refers to sixteen ways of welcoming a guru"
+ },
+ {
+  "id": "pr022",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "mc",
+  "q": "What is the name of Isha's yoga program for pregnant women?",
+  "a": "Isha Janani",
+  "w": [
+   "Isha Matru",
+   "Isha Prema",
+   "Isha Shakti"
+  ],
+  "fact": "Isha Janani draws on an old Indian system of caring for pregnant women, and also guides care for the baby after birth.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/additional-programs/yoga-for-pregnant-women",
+  "ev": "isha janani is a program specially designed for the wellbeing of pregnant women and unborn children."
+ },
+ {
+  "id": "pr023",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Isha Hatha Yoga for Children is meant for children of what ages?",
+  "a": "7 to 13 years",
+  "w": [
+   "2 to 5 years",
+   "14 to 18 years",
+   "Under 3 years"
+  ],
+  "fact": "The program introduces children to simple asanas, carefully chosen to be suitable for them.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/yoga-program-for-kids/hatha-yoga",
+  "ev": "this program is for children between 7 and 13 years of age."
+ },
+ {
+  "id": "pr024",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "mc",
+  "q": "How long is the Hatha Yoga Teacher Training designed by Sadhguru?",
+  "a": "21 weeks",
+  "w": [
+   "21 days",
+   "7 days",
+   "3 years"
+  ],
+  "fact": "The training at Isha Yoga Center, Coimbatore, offers about 1750 hours of classical hatha yoga.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/yoga-teacher-training/hatha-yoga-teacher-training",
+  "ev": "an unparalleled 21-week program designed by sadhguru"
+ },
+ {
+  "id": "pr025",
+  "cat": "pr",
+  "lvl": 3,
+  "type": "mc",
+  "q": "Samskriti, Sadhguru Gurukulam's offering for children, includes which martial art?",
+  "a": "Kalaripayattu",
+  "w": [
+   "Karate",
+   "Judo",
+   "Kung fu"
+  ],
+  "fact": "Samskriti blends yogic practices, Indian classical arts, Kalaripayattu and Sanskrit for a child's all-round growth.",
+  "src": "https://isha.sadhguru.org/in/en/sadhguru-gurukulam",
+  "ev": "martial arts such as kalaripayattu, and sanskrit"
+ },
+ {
+  "id": "pr026",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "mc",
+  "q": "What does the title 'Yoga Veera' mean?",
+  "a": "Champion of yoga",
+  "w": [
+   "Student of yoga",
+   "Elder of yoga",
+   "Guardian of the temple"
+  ],
+  "fact": "Anyone who has completed Inner Engineering can become a Yoga Veera and offer Upa Yoga sessions to family and friends.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/yoga-teacher-training/yoga-veera",
+  "ev": "the word yoga veera means 'champion of yoga'."
+ },
+ {
+  "id": "pr027",
+  "cat": "pr",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Isha describes Bhairavi Sadhana as bringing forth which dimension from within?",
+  "a": "Devotion",
+  "w": [
+   "Ambition",
+   "Logic",
+   "Physical strength"
+  ],
+  "fact": "Bhairavi Sadhana begins in early Uttarayana, when the sun's run shifts north, a time Isha calls good for receptivity.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/additional-programs/bhairavi-sadhana",
+  "ev": "bring forth the dimension of devotion from within"
+ },
+ {
+  "id": "pr028",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "mc",
+  "q": "In Shivanga Sadhana, which practice are you initiated into?",
+  "a": "Shiva Namaskar",
+  "w": [
+   "Surya Namaskar",
+   "Chandra Namaskar",
+   "Yoga Namaskar"
+  ],
+  "fact": "Shivanga Sadhana can be done for 42, 21, 14 or 7 days, at home, and is open to men and women aged 15 and above.",
+  "src": "https://isha.sadhguru.org/shivanga/in/en/sadhana",
+  "ev": "you will be initiated into the sacred \"shiva namaskar\" process"
+ },
+ {
+  "id": "pr029",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "tf",
+  "q": "You must have completed an Isha program before joining Pancha Bhuta Kriya.",
+  "a": "false",
+  "fact": "Pancha Bhuta Kriya is open to anyone above 8 years of age, and no physical fitness is required.",
+  "src": "https://isha.sadhguru.org/in/en/pancha-bhuta-kriya",
+  "ev": "need not have done any isha programs"
+ },
+ {
+  "id": "pr030",
+  "cat": "pr",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Isha's Pancha Bhuta Kriya is held every month on which occasion?",
+  "a": "Shivratri",
+  "w": [
+   "Pournami (full moon)",
+   "Ekadashi",
+   "Sankranti"
+  ],
+  "fact": "Pancha Bhuta Kriya is conducted in the Dhyanalinga and gives everyone a chance to benefit from Bhuta Shuddhi, cleansing of the five elements.",
+  "src": "https://isha.sadhguru.org/in/en/pancha-bhuta-kriya",
+  "ev": "pancha bhuta kriya is conducted in dhyanalinga, a powerfully consecrated space, every shivratri."
+ },
+ {
+  "id": "pr031",
+  "cat": "pr",
+  "lvl": 1,
+  "type": "mc",
+  "q": "What does the name Bhuta Shuddhi mean?",
+  "a": "Purification of the elements",
+  "w": [
+   "Strength of the limbs",
+   "Salutation to the sun",
+   "Stillness of the mind"
+  ],
+  "fact": "In yoga, the five elements, earth, water, wind, fire and space, are seen as the basis of all creation, including the body.",
+  "src": "https://isha.sadhguru.org/yoga-meditation/in/en/bhuta-shuddhi",
+  "ev": "bhuta shuddhi, which means \"purification of the elements.\""
+ },
+ {
+  "id": "pr032",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Angamardana means gaining complete mastery over what?",
+  "a": "The limbs and organs of the body",
+  "w": [
+   "The breath and the voice",
+   "The five senses",
+   "Sleep and dreams"
+  ],
+  "fact": "Angamardana needs no fitness equipment. It uses only the body and can be practiced anywhere, even while traveling.",
+  "src": "https://isha.sadhguru.org/yoga-meditation/in/en/angamardhana",
+  "ev": "angamardana means gaining complete mastery over the limbs, organs, and other parts of the body."
+ },
+ {
+  "id": "pr033",
+  "cat": "pr",
+  "lvl": 1,
+  "type": "tf",
+  "q": "In Surya Kriya, the word 'Surya' means moon.",
+  "a": "false",
+  "fact": "Surya means sun and kriya means inner energy process. Isha describes Surya Kriya as a potent 21-step yogic practice.",
+  "src": "https://isha.sadhguru.org/yoga-meditation/in/en/surya-kriya",
+  "ev": "\"surya\" means \"sun,\" and \"kriya\" means \"inner energy process.\""
+ },
+ {
+  "id": "pr034",
+  "cat": "pr",
+  "lvl": 3,
+  "type": "mc",
+  "q": "Of the countless postures a body can take, how many are identified as yogasanas?",
+  "a": "84",
+  "w": [
+   "12",
+   "108",
+   "1,008"
+  ],
+  "fact": "The word asana simply means posture. Isha calls a yogasana a posture that allows you to realize your higher nature.",
+  "src": "https://isha.sadhguru.org/yoga-meditation/in/en/yoga-asanas",
+  "ev": "84 have been identified as yogasanas"
+ },
+ {
+  "id": "pr035",
+  "cat": "pr",
+  "lvl": 2,
+  "type": "tf",
+  "q": "Isha describes yogasanas as simply physical exercises.",
+  "a": "false",
+  "fact": "Isha says yogasanas are not exercises but subtle processes that direct one's energy and help sustain higher energies.",
+  "src": "https://isha.sadhguru.org/yoga-meditation/in/en/yoga-asanas",
+  "ev": "yogasanas are not exercises, but rather very subtle processes to manipulate one's energy"
+ },
+ {
+  "id": "pr036",
+  "cat": "pr",
+  "lvl": 3,
+  "type": "mc",
+  "q": "According to Isha, Surya Namaskar evolved out of which practice?",
+  "a": "Surya Kriya",
+  "w": [
+   "Angamardana",
+   "Nadi Shuddhi",
+   "Simha Kriya"
+  ],
+  "fact": "Sadhguru describes Surya Namaskar as a country cousin of Surya Kriya, and Surya Shakti as a far-off relative.",
+  "src": "https://isha.sadhguru.org/en/wisdom/article/classical-yoga-surya-kriya-and-surya-shakti",
+  "ev": "surya namaskar evolved out of surya kriya."
+ },
+ {
+  "id": "pr037",
+  "cat": "pr",
+  "lvl": 3,
+  "type": "mc",
+  "q": "Ananda Alai is a free online offering to deepen one's experience of which program?",
+  "a": "Inner Engineering",
+  "w": [
+   "Samyama",
+   "Sadhanapada",
+   "Bhava Spandana"
+  ],
+  "fact": "Isha's Sadhana Support also holds a Shambhavi deep-dive webinar on the third Sunday of every month.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/sadhana-support",
+  "ev": "ananda alai a free online offering to intensify your sadhana and deepen your experience of inner engineering"
+ },
+ {
+  "id": "pr038",
+  "cat": "pr",
+  "lvl": 3,
+  "type": "mc",
+  "q": "Isha Rejuvenation combines yogic practices with which traditional Indian healing systems?",
+  "a": "Siddha and Ayurveda",
+  "w": [
+   "Unani and Homeopathy",
+   "Tibetan and Chinese",
+   "Reiki and Feng Shui"
+  ],
+  "fact": "Isha Rejuvenation's Ayur programs come as 3-day, 5-day or 7-day residential options, to suit how much time you have.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/yoga-program-for-beginners/isha-rejuvenation",
+  "ev": "with traditional indian siddha and ayurvedic healing systems"
+ },
+ {
+  "id": "pr039",
+  "cat": "pr",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Which app do you download to join Isha's free 21-day yoga challenge?",
+  "a": "The Sadhguru App",
+  "w": [
+   "Isha Pulse",
+   "Yoga Veera App",
+   "Shivanga Connect"
+  ],
+  "fact": "The free challenge is linked to the International Day of Yoga, which the United Nations marks on June 21.",
+  "src": "https://isha.sadhguru.org/in/en/events/annual-events/international-day-of-yoga",
+  "ev": "download or update the sadhguru app , learn your first yoga practice and start the challenge"
+ },
+ {
+  "id": "pr040",
+  "cat": "pr",
+  "lvl": 1,
+  "type": "tf",
+  "q": "Isha's Work Beyond Stress offering is designed for working professionals.",
+  "a": "true",
+  "fact": "Work Beyond Stress includes short video lessons from Sadhguru, of about 5 to 15 minutes each.",
+  "src": "https://isha.sadhguru.org/other-offerings/work-beyond-stress/",
+  "ev": "work beyond stress is an offering from sadhguru that allows every working professional to tap into"
+ }
+]

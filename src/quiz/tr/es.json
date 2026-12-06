@@ -1,0 +1,1410 @@
+{
+"pr001": {
+"q": "En el nombre Isha Kriya, ¿a qué se refiere la palabra 'Isha'?",
+"a": "La fuente de la creación",
+"w": [
+"El sol naciente",
+"La mente silenciosa",
+"El aliento de vida"
+],
+"fact": "Isha se refiere a la fuente de la creación, y kriya significa una acción hacia adentro hacia ella. Isha Kriya se ofrece como una meditación guiada gratuita."
+},
+"pr002": {
+"q": "Isha Kriya solo se puede aprender asistiendo a un programa residencial largo.",
+"fact": "No se necesita ningún programa: Isha dice que Isha Kriya se le puede enseñar a cualquiera, por cualquiera, en cualquier lugar, en poco tiempo."
+},
+"pr003": {
+"q": "Como lo explica Isha, ¿qué significa el 'upa' en Upa-yoga?",
+"a": "Sub- o pre-yoga",
+"w": [
+"Yoga supremo",
+"Yoga antiguo",
+"Yoga silencioso"
+],
+"fact": "El Upa-yoga es un conjunto simple de prácticas para las articulaciones, los músculos y el sistema energético, y un buen punto de partida para las personas nuevas en el yoga."
+},
+"pr004": {
+"q": "Isha ofrece Nada Yoga como una práctica rápida y gratuita principalmente para qué?",
+"a": "Alegría",
+"w": [
+"Fuerza",
+"Sueño",
+"Digestión"
+],
+"fact": "Entre las prácticas rápidas y gratuitas de Isha, Nada Yoga se ofrece como yoga para la alegría, y Nadi Shuddhi como yoga para la paz."
+},
+"pr005": {
+"q": "¿Cuánto dura aproximadamente el Shambhavi Mahamudra Kriya que se enseña en Inner Engineering?",
+"a": "21 minutos",
+"w": [
+"7 minutos",
+"45 minutos",
+"90 minutos"
+],
+"fact": "Junto con el Shambhavi Mahamudra Kriya de 21 minutos, Inner Engineering también enseña una práctica de Upa-yoga de 10 minutos."
+},
+"pr006": {
+"q": "¿En cuántos pasos está estructurado el programa en línea Inner Engineering?",
+"a": "7",
+"w": [
+"3",
+"12",
+"21"
+],
+"fact": "Los pasos 1 al 6 se pueden hacer a tu propio ritmo, mientras que el paso 7, la transmisión de Shambhavi, se ofrece en vivo durante un fin de semana."
+},
+"pr007": {
+"q": "¿Cuántos días dura el retiro presencial de Inner Engineering?",
+"a": "Cuatro días",
+"w": [
+"Un día",
+"Diez días",
+"Veintiún días"
+],
+"fact": "El retiro de Inner Engineering se lleva a cabo en el Centro de Yoga Isha en la India y en el Isha Institute of Inner-sciences en los EE. UU."
+},
+"pr008": {
+"q": "La palabra 'mudra' en Shambhavi Mahamudra significa literalmente qué?",
+"a": "Un sello",
+"w": [
+"Un círculo",
+"Un sonido",
+"Una llama"
+],
+"fact": "Sadhguru explica que Shambhavi se llama mahamudra porque, como un sello, bloquea tus energías en una nueva dirección."
+},
+"pr009": {
+"q": "¿Cuánto dura la meditación guiada diaria en la aplicación gratuita Miracle of Mind de Isha?",
+"a": "7 minutos",
+"w": [
+"21 minutos",
+"1 minuto",
+"40 minutos"
+],
+"fact": "La aplicación es gratuita y la Fundación Isha se describe a sí misma como una organización sin fines de lucro dirigida por voluntarios."
+},
+"pr010": {
+"q": "¿Cuántas meditaciones guiadas ofrece la aplicación Miracle of Mind?",
+"a": "Solo una",
+"w": [
+"Siete",
+"Veintiuna",
+"Más de cien"
+],
+"fact": "En lugar de una biblioteca para explorar, la aplicación ofrece una meditación que aprendes una vez y que se profundiza cada vez que te sientas."
+},
+"pr011": {
+"q": "¿En qué dos duraciones se ofrece el Programa de Hatha Yoga Clásico de Isha?",
+"a": "8 días y 21 días",
+"w": [
+"3 días y 7 días",
+"1 mes y 3 meses",
+"5 días y 10 días"
+],
+"fact": "El programa más largo está abierto a quienes hayan completado Inner Engineering, incluyendo el Shambhavi Mahamudra Kriya."
+},
+"pr012": {
+"q": "La ropa blanca es obligatoria durante el Programa de Hatha Yoga Clásico de Isha.",
+"fact": "Los participantes se visten de blanco durante todo el programa y también se les pide que traigan sus propias esterillas de yoga."
+},
+"pr013": {
+"q": "¿Cuánto dura Sadhanapada, el programa residencial en el Centro de Yoga Isha?",
+"a": "7 meses",
+"w": [
+"7 días",
+"7 semanas",
+"7 años"
+],
+"fact": "Sadhanapada es ofrecido por Sadhguru Gurukulam, y los participantes viven en las estribaciones de las montañas Velliangiri."
+},
+"pr014": {
+"q": "Sadhanapada se ofrece sin costo, y la comida y el alojamiento están incluidos.",
+"fact": "Los participantes de Sadhanapada también tienen la oportunidad de asistir a programas avanzados como Bhava Spandana, Shoonya Intensive y Samyama."
+},
+"pr015": {
+"q": "Sadhanapada va desde Dakshinayana hasta qué otra mitad del año?",
+"a": "Uttarayana",
+"w": [
+"Vasanta",
+"Shishira",
+"Varsha"
+],
+"fact": "Isha llama al tiempo desde Dakshinayana hasta Uttarayana un momento propicio para el crecimiento espiritual."
+},
+"pr016": {
+"q": "Durante el programa Samyama de 8 días, los participantes permanecen en qué?",
+"a": "Silencio completo",
+"w": [
+"Canto grupal diario",
+"Largos treks de montaña",
+"Viajes constantes"
+],
+"fact": "Samyama es un programa residencial intensivo dirigido por Sadhguru en el Centro de Yoga Isha en Coimbatore."
+},
+"pr017": {
+"q": "¿En qué sala se lleva a cabo el programa Samyama por primera vez?",
+"a": "Adiyogi Alayam",
+"w": [
+"Sala Mahima",
+"Nandi Mandapam",
+"Sala Sapta"
+],
+"fact": "Samyama por primera vez es un programa residencial de 8 días diseñado y dirigido por Sadhguru en el Adiyogi Alayam."
+},
+"pr018": {
+"q": "En Bhava Spandana, la palabra 'spandana' se puede traducir libremente como qué?",
+"a": "Resonancia",
+"w": [
+"Quietud",
+"Devoción",
+"Fuego"
+],
+"fact": "Bhava significa literalmente sensación. El programa tiene como objetivo una experiencia de unidad y resonancia con el resto de la existencia."
+},
+"pr019": {
+"q": "Una persona puede tomar el programa Bhava Spandana de Isha solo una vez.",
+"fact": "Bhava Spandana es un programa residencial de 4 días y 3 noches, y durante él no se enseñan prácticas nuevas."
+},
+"pr020": {
+"q": "Isha describe la meditación Shoonya como un proceso sin esfuerzo de qué?",
+"a": "No-hacer consciente",
+"w": [
+"Canto ruidoso",
+"Visualización profunda",
+"Contar pensamientos"
+],
+"fact": "En el Shoonya Intensive, la meditación Shoonya se combina con Shakti Chalana Kriya, un conjunto de prácticas purificadoras."
+},
+"pr021": {
+"q": "Shodashopachara, el Guru Pooja enseñado por Isha, se refiere a ¿cuántas maneras de dar la bienvenida a un gurú?",
+"a": "Dieciséis",
+"w": [
+"Ocho",
+"Doce",
+"Ciento ocho"
+],
+"fact": "El Guru Pooja de Isha se ofrece a una lámpara, como símbolo de todos los grandes maestros de cada cultura."
+},
+"pr022": {
+"q": "¿Cuál es el nombre del programa de yoga de Isha para mujeres embarazadas?",
+"a": "Isha Janani",
+"w": [
+"Isha Matru",
+"Isha Prema",
+"Isha Shakti"
+],
+"fact": "Isha Janani se basa en un antiguo sistema indio de cuidado para mujeres embarazadas y también guía el cuidado del bebé después del nacimiento."
+},
+"pr023": {
+"q": "El Hatha Yoga de Isha para niños está destinado a niños de qué edades?",
+"a": "De 7 a 13 años",
+"w": [
+"De 2 a 5 años",
+"De 14 a 18 años",
+"Menores de 3 años"
+],
+"fact": "El programa introduce a los niños en asanas sencillas, elegidas cuidadosamente para ser adecuadas para ellos."
+},
+"pr024": {
+"q": "¿Qué duración tiene la Formación de Profesores de Hatha Yoga diseñada por Sadhguru?",
+"a": "21 semanas",
+"w": [
+"21 días",
+"7 días",
+"3 años"
+],
+"fact": "La formación en el Centro de Yoga Isha, en Coimbatore, ofrece unas 1750 horas de hatha yoga clásico."
+},
+"pr025": {
+"q": "Samskriti, la propuesta de Sadhguru Gurukulam para niños, incluye ¿qué arte marcial?",
+"a": "Kalaripayattu",
+"w": [
+"Karate",
+"Judo",
+"Kung fu"
+],
+"fact": "Samskriti combina prácticas yóguicas, artes clásicas indias, Kalaripayattu y sánscrito para el crecimiento integral de un niño."
+},
+"pr026": {
+"q": "¿Qué significa el título 'Yoga Veera'?",
+"a": "Campeón de yoga",
+"w": [
+"Estudiante de yoga",
+"Anciano de yoga",
+"Guardián del templo"
+],
+"fact": "Cualquier persona que haya completado Ingeniería Interior puede convertirse en un Yoga Veera y ofrecer sesiones de Upa Yoga a familiares y amigos."
+},
+"pr027": {
+"q": "Isha describe la Bhairavi Sadhana como la manifestación de qué dimensión desde el interior?",
+"a": "Devoción",
+"w": [
+"Ambición",
+"Lógica",
+"Fuerza física"
+],
+"fact": "La Bhairavi Sadhana comienza al inicio de Uttarayana, cuando el curso del sol se desplaza hacia el norte, un tiempo que Isha considera propicio para la receptividad."
+},
+"pr028": {
+"q": "En la Shivanga Sadhana, ¿en qué práctica eres iniciado?",
+"a": "Shiva Namaskar",
+"w": [
+"Surya Namaskar",
+"Chandra Namaskar",
+"Yoga Namaskar"
+],
+"fact": "La Shivanga Sadhana se puede hacer durante 42, 21, 14 o 7 días, en casa, y está abierta a hombres y mujeres de 15 años en adelante."
+},
+"pr029": {
+"q": "Debes haber completado un programa de Isha antes de unirte a Pancha Bhuta Kriya.",
+"fact": "Pancha Bhuta Kriya está abierto a cualquier persona mayor de 8 años, y no se requiere condición física."
+},
+"pr030": {
+"q": "El Pancha Bhuta Kriya de Isha se celebra cada mes en qué ocasión?",
+"a": "Shivratri",
+"w": [
+"Pournami (luna llena)",
+"Ekadashi",
+"Sankranti"
+],
+"fact": "El Pancha Bhuta Kriya se lleva a cabo en el Dhyanalinga y brinda a todos la oportunidad de beneficiarse de Bhuta Shuddhi, la limpieza de los cinco elementos."
+},
+"pr031": {
+"q": "¿Qué significa el nombre Bhuta Shuddhi?",
+"a": "Purificación de los elementos",
+"w": [
+"Fuerza de las extremidades",
+"Saludo al sol",
+"Quietud de la mente"
+],
+"fact": "En el yoga, los cinco elementos, tierra, agua, viento, fuego y espacio, se consideran la base de toda la creación, incluido el cuerpo."
+},
+"pr032": {
+"q": "Angamardana significa obtener un dominio completo sobre qué?",
+"a": "Las extremidades y órganos del cuerpo",
+"w": [
+"La respiración y la voz",
+"Los cinco sentidos",
+"El sueño y los sueños"
+],
+"fact": "Angamardana no necesita equipo de fitness. Utiliza únicamente el cuerpo y se puede practicar en cualquier lugar, incluso mientras se viaja."
+},
+"pr033": {
+"q": "En el Surya Kriya, la palabra 'Surya' significa luna.",
+"fact": "Surya significa sol y kriya significa proceso de energía interior. Isha describe el Surya Kriya como una potente práctica yóguica de 21 pasos."
+},
+"pr034": {
+"q": "De las innumerables posturas que puede adoptar un cuerpo, ¿cuántas se identifican como yogasanas?",
+"a": "84",
+"w": [
+"12",
+"108",
+"1.008"
+],
+"fact": "La palabra asana simplemente significa postura. Isha llama yogasana a una postura que te permite realizar tu naturaleza superior."
+},
+"pr035": {
+"q": "Isha describe los yogasanas simplemente como ejercicios físicos.",
+"fact": "Isha dice que los yogasanas no son ejercicios sino procesos sutiles que dirigen la energía de uno y ayudan a sostener energías superiores."
+},
+"pr036": {
+"q": "Según Isha, el Surya Namaskar evolucionó a partir de qué práctica?",
+"a": "Surya Kriya",
+"w": [
+"Angamardana",
+"Nadi Shuddhi",
+"Simha Kriya"
+],
+"fact": "Sadhguru describe el Surya Namaskar como un primo campestre del Surya Kriya, y el Surya Shakti como un pariente lejano."
+},
+"pr037": {
+"q": "Ananda Alai es una propuesta en línea gratuita para profundizar en la experiencia de qué programa?",
+"a": "Ingeniería Interior",
+"w": [
+"Samyama",
+"Sadhanapada",
+"Bhava Spandana"
+],
+"fact": "El soporte de Sadhana de Isha también organiza un seminario web de profundización en Shambhavi el tercer domingo de cada mes."
+},
+"pr038": {
+"q": "Isha Rejuvenation combina prácticas yóguicas con qué sistemas de sanación tradicional de la India?",
+"a": "Siddha y Ayurveda",
+"w": [
+"Unani y Homeopatía",
+"Tibetano y Chino",
+"Reiki y Feng Shui"
+],
+"fact": "Los programas Ayur de Isha Rejuvenation se ofrecen como opciones residenciales de 3 días, 5 días o 7 días, para adaptarse al tiempo del que dispongas."
+},
+"pr039": {
+"q": "¿Qué aplicación descargas para unirte al reto de yoga gratuito de 21 días de Isha?",
+"a": "The Sadhguru App",
+"w": [
+"Isha Pulse",
+"Yoga Veera App",
+"Shivanga Connect"
+],
+"fact": "El reto gratuito está vinculado al Día Internacional del Yoga, que las Naciones Unidas conmemoran el 21 de junio."
+},
+"pr040": {
+"q": "La propuesta Work Beyond Stress de Isha está diseñada para profesionales que trabajan.",
+"fact": "Work Beyond Stress incluye breves lecciones en video de Sadhguru, de unos 5 a 15 minutos cada una."
+},
+"mn001": {
+"q": "¿Qué mantra se considera el Mahamantra en la cultura yóguica?",
+"a": "Aum Namah Shivaya",
+"w": [
+"Shiva Shambho",
+"Aum Shanti",
+"So Hum"
+],
+"fact": "Sadhguru explica que este mantra está diseñado para limpiar las telarañas del karma para que tu percepción se potencie."
+},
+"mn002": {
+"q": "¿Con qué nombre se conocen las cinco sílabas Na-Ma-Shi-Va-Ya?",
+"a": "Panchaksharas",
+"w": [
+"Panchabhutas",
+"Panchakoshas",
+"Panchavayus"
+],
+"fact": "Sadhguru explica que estas cinco sílabas corresponden a los cinco centros principales del sistema humano."
+},
+"mn003": {
+"q": "En Aum Namah Shivaya, ¿qué elemento representa la sílaba 'Shi'?",
+"a": "Fuego",
+"w": [
+"Agua",
+"Tierra",
+"Espacio"
+],
+"fact": "Isha dice que las cinco sílabas representan los cinco elementos: Na es tierra, Ma es agua, Shi es fuego, Va es aire y Ya es espacio."
+},
+"mn004": {
+"q": "Isha describe el canto Yoga Yoga Yogeshwaraya como generador de frescor en el sistema.",
+"fact": "Isha dice que la práctica de este canto genera ushna, o calor, en el sistema."
+},
+"mn005": {
+"q": "En el canto Yoga Yoga Yogeshwaraya, ¿de qué es maestro Bhuteshwara?",
+"a": "Los cinco elementos",
+"w": [
+"Los siete chakras",
+"Los doce meses",
+"Los cuatro Vedas"
+],
+"fact": "Este canto de Sadhguru reconoce la contribución a la humanidad de Shiva, el primer yogui."
+},
+"mn006": {
+"q": "¿Qué consagró Sadhguru con el canto Brahmananda Swarupa para invocar en las personas?",
+"a": "Quietud",
+"w": [
+"Valor",
+"Riqueza",
+"Fama"
+],
+"fact": "Brahmananda Swarupa forma parte del álbum Vairagya de Isha, el cual se puede descargar gratis."
+},
+"mn007": {
+"q": "En el canto Brahmananda Swarupa, ¿qué significa 'Jagadisha'?",
+"a": "El gobernante de la existencia",
+"w": [
+"La luz de la luna",
+"El bailarín del tiempo",
+"El guardián de los ríos"
+],
+"fact": "Sadhguru explica que el canto dice que toda esta existencia es una imagen del éxtasis del creador."
+},
+"mn008": {
+"q": "¿Quién compuso el Nirvana Shatakam?",
+"a": "Adi Shankara",
+"w": [
+"Valmiki",
+"Tulsidas",
+"Jayadeva"
+],
+"fact": "Cada verso del Nirvana Shatakam termina con la misma línea: Chidananda Rupah Shivoham Shivoham."
+},
+"mn009": {
+"q": "Como se explica en la página del Nirvana Shatakam de Isha, ¿qué significa 'Nirvana'?",
+"a": "Sin forma",
+"w": [
+"Sin miedo",
+"Sonido atemporal",
+"Luz dorada"
+],
+"fact": "Sadhguru explica que el Nirvana Shatakam apunta hacia no ser ni esto ni aquello."
+},
+"mn010": {
+"q": "¿Qué glorifica el Guru Paduka Stotram?",
+"a": "Las sandalias del Guru",
+"w": [
+"El bastón de andar del Guru",
+"La lámpara de aceite del Guru",
+"La túnica del Guru"
+],
+"fact": "Isha dice que este canto permite volverse receptivo a la gracia del Guru."
+},
+"mn011": {
+"q": "En el Guru Paduka Stotram, ¿las sandalias del Guru se ven como un barco para cruzar qué?",
+"a": "El océano sin fin de la vida",
+"w": [
+"Un río sagrado desbordado",
+"Un desierto de deseos",
+"Una montaña de karma"
+],
+"fact": "Una versión del canto entonada por Brahmacharis de Isha forma parte del álbum Vairagya y de la aplicación Isha Chants."
+},
+"mn012": {
+"q": "¿Qué significa literalmente el nombre del álbum de cantos de Isha, Vairagya?",
+"a": "Transparente",
+"w": [
+"Victorious",
+"Antiguo",
+"Devoto"
+],
+"fact": "Del mismo modo que el agua clara toma el color de la tierra bajo ella, alguien transparente no tiene color propio."
+},
+"mn013": {
+"q": "En la página de Vairagya de Isha, ¿cómo se explica la palabra 'Shiva'?",
+"a": "Eso que no es",
+"w": [
+"Eso que brilla",
+"El gran rey",
+"El que duerme"
+],
+"fact": "Shiva también se describe allí como lo sin límites. El canto Shiva Shambho invoca estas dimensiones de Shiva."
+},
+"mn014": {
+"q": "Vairagya es el segundo álbum en la serie de mantras de Isha.",
+"fact": "Vairagya es una recopilación de cantos interpretados por Brahmacharis de Isha."
+},
+"mn015": {
+"q": "¿Con motivo de qué consagración en el Centro de Yoga Isha se lanzó Vairagya?",
+"a": "Suryakund",
+"w": [
+"Adiyogi",
+"Linga Bhairavi",
+"Dhyanalinga"
+],
+"fact": "Mystic Chants fue una serie de blogs que presentaba sonidos que, según Isha, poseen el poder de tocar el núcleo del ser."
+},
+"mn016": {
+"q": "¿Qué significa la palabra 'Shambho'?",
+"a": "El auspicioso",
+"w": [
+"El feroz",
+"El silencioso",
+"El antiguo"
+],
+"fact": "Sadhguru explica que lo más auspicioso que te puede suceder es darte cuenta de lo supremo dentro de ti."
+},
+"mn017": {
+"q": "Isha describe a Shambho como una forma salvaje y feroz de Shiva.",
+"fact": "Se describe a Shambho como una forma muy gentil y hermosa de Shiva, lo cual es raro, ya que Shiva suele ser salvaje."
+},
+"mn018": {
+"q": "¿En qué ciudad sagrada alaba el Kalabhairava Ashtakam que reside Kalabhairava?",
+"a": "Kashi",
+"w": [
+"Madurai",
+"Ujjain",
+"Puri"
+],
+"fact": "Sounds of Isha ha grabado su propia versión del Kalabhairava Ashtakam."
+},
+"mn020": {
+"q": "El Kalabhairava Ashtakam fue compuesto por el poeta Kalidasa.",
+"fact": "El artículo de Isha atribuye el Kalabhairava Ashtakam a Adi Shankaracharya."
+},
+"sb001": {
+"q": "En las enseñanzas de Isha, ¿qué es un sandhya kala?",
+"a": "Un momento de transición en el día",
+"w": [
+"Un tipo de ofrenda en el templo",
+"Un tipo de mantra",
+"Una orilla de río sagrada"
+],
+"fact": "Isha describe los sandhya kalas, alrededor del amanecer y el atardecer, como momentos crepusculares en los que todo está en un estado de cambio constante."
+},
+"sb002": {
+"q": "Según Isha, ¿cuándo es mejor practicar si solo buscas la salud física?",
+"a": "El sandhya alrededor del amanecer",
+"w": [
+"Justo después de una comida abundante",
+"En el calor de la tarde",
+"Cuando te sientas con sueño"
+],
+"fact": "El artículo de Isha añade que para el progreso espiritual, lo mejor es comenzar las prácticas aún antes, en el Brahma Muhurta, antes del amanecer."
+},
+"sb003": {
+"q": "Qué significa el nombre Brahma Muhurta?",
+"a": "El tiempo del creador",
+"w": [
+"La hora del sueño profundo",
+"El tiempo de la cosecha",
+"El momento de la salida de la luna"
+],
+"fact": "Isha explica que el Brahma Muhurta es un momento en el que puedes, en cierto sentido, crearte a ti mismo tal como quieres ser."
+},
+"sb004": {
+"q": "¿Cuántos chakras fundamentales se mencionan generalmente?",
+"a": "Siete",
+"w": [
+"Tres",
+"Cinco",
+"Doce"
+],
+"fact": "Isha dice que en realidad hay 114 chakras; los siete familiares son siete categorías que forman la base de siete escuelas de yoga."
+},
+"sb005": {
+"q": "¿Dónde está ubicado el chakra Muladhara?",
+"a": "En el perineo",
+"w": [
+"En la coronilla",
+"Entre las cejas",
+"En la pituitaria"
+],
+"fact": "Isha llama a Muladhara el chakra más básico, la fundación tanto del cuerpo físico como del cuerpo energético."
+},
+"sb006": {
+"q": "¿Qué significa la palabra Muladhara?",
+"a": "Cimiento",
+"w": [
+"Corona",
+"Rueda de fuego",
+"Loto de luz"
+],
+"fact": "Isha compara a Muladhara con los cimientos de un edificio: cuando son estables, todo lo que se construye encima se vuelve más fácil."
+},
+"sb007": {
+"q": "¿Qué chakra está ubicado entre las cejas?",
+"a": "Ajna",
+"w": [
+"Anahata",
+"Manipuraka",
+"Swadhisthana"
+],
+"fact": "Isha dice que cuando las energías predominan en Ajna, uno se realiza intelectualmente, lo que aporta cierta paz y estabilidad."
+},
+"sb008": {
+"q": "¿Qué chakra se encuentra en la parte superior de la cabeza?",
+"a": "Sahasrara",
+"w": [
+"Muladhara",
+"Vishuddhi",
+"Manipuraka"
+],
+"fact": "Isha señala que Sahasrara también se llama Brahmarandra, en el punto de la cabeza que es blando cuando nace un niño."
+},
+"sb009": {
+"q": "¿Qué significa esencialmente el nombre Vishuddhi?",
+"a": "Filtro",
+"w": [
+"Llama",
+"Espejo",
+"Semilla"
+],
+"fact": "Isha dice que un Vishuddhi activo filtra lo que entra en ti, para que pensamientos, emociones o impulsos erróneos no envenenen tu vida."
+},
+"sb010": {
+"q": "Isha enseña que la palabra nadi significa nervio.",
+"fact": "Los nadis son vías de prana en el cuerpo energético; Isha señala que no los encontrarías abriendo el cuerpo."
+},
+"sb011": {
+"q": "¿Qué día después de la luna llena y después de la luna nueva es Ekadashi?",
+"a": "El día 11",
+"w": [
+"El día 3",
+"El día 5",
+"El día 7"
+],
+"fact": "Isha explica que en Ekadashi, mantener el cuerpo ligero ayuda a que la conciencia se vuelva hacia adentro con mayor facilidad."
+},
+"sb012": {
+"q": "¿Qué significa Amavasya?",
+"a": "Día de luna nueva",
+"w": [
+"Día de luna llena",
+"Día de media luna",
+"Día de cosecha"
+],
+"fact": "Isha dice que para quienes buscan el bienestar Pournami es sagrado, mientras que para quienes buscan la liberación Amavasya es sagrado."
+},
+"sb013": {
+"q": "Durante Uttarayana, ¿hacia qué dirección se desplaza el recorrido del sol?",
+"a": "Norte",
+"w": [
+"Sur",
+"Este",
+"Oeste"
+],
+"fact": "Isha llama a Uttarayana un período de cosecha, razón por la cual los festivales de la cosecha como Pongal caen en este tiempo."
+},
+"sb014": {
+"q": "¿Cuál de estos NO es uno de los cinco elementos (pancha bhutas)?",
+"a": "Metal",
+"w": [
+"Tierra",
+"Agua",
+"Akasha"
+],
+"fact": "Isha enseña que tanto el cuerpo humano como el cuerpo cósmico más vasto están hechos de los mismos cinco elementos."
+},
+"sb015": {
+"q": "En la tradición yóguica, ¿qué elemento se llama vayu?",
+"a": "Aire",
+"w": [
+"Fuego",
+"Agua",
+"Tierra"
+],
+"fact": "Isha dice que el aire es el más accesible de los cinco elementos, razón por la cual tantas prácticas yóguicas se construyen en torno a él."
+},
+"sb016": {
+"q": "Según Isha, ¿cuántos nadis hay en el cuerpo energético?",
+"a": "72.000",
+"w": [
+"108",
+"1.008",
+"7.200"
+],
+"fact": "Isha explica que todos estos nadis surgen de tres básicos: ida, pingala y sushumna."
+},
+"sb017": {
+"q": "¿Cuál de los tres nadis fundamentales es el central?",
+"a": "Sushumna",
+"w": [
+"Ida",
+"Pingala",
+"Kundalini"
+],
+"fact": "Isha dice que la mayoría de las personas viven en ida y pingala, mientras que sushumna, el más significativo, permanece latente."
+},
+"sb018": {
+"q": "¿Qué significa Swadhisthana?",
+"a": "Morada del ser",
+"w": [
+"Rueda del tiempo",
+"Asiento del fuego",
+"Puerta del aliento"
+],
+"fact": "Isha llama trabajar con Swadhisthana una de las cosas más complejas y hermosas que uno puede hacer en el sistema yóguico."
+},
+"sb019": {
+"q": "¿Cómo describe Isha el chakra Manipura?",
+"a": "Centro de mantenimiento del cuerpo",
+"w": [
+"Depósito de memoria",
+"Sistema de enfriamiento",
+"Cámara de sonido"
+],
+"fact": "Isha explica que todo lo creado necesita mantenimiento, como un jardín, y Manipura es lo que mantiene el cuerpo."
+},
+"sb020": {
+"q": "¿Cómo se simboliza generalmente el chakra Anahata?",
+"a": "Dos triángulos entrelazados",
+"w": [
+"Un solo círculo",
+"Un cuadrado dentro de un cuadrado",
+"Tres anillos en espiral"
+],
+"fact": "Isha dice que esta estrella de seis puntas muestra cómo los tres chakras inferiores y los tres superiores se encuentran en Anahata."
+},
+"sb021": {
+"q": "El símbolo del Centro de Yoga Isha es el símbolo del chakra Agna.",
+"fact": "El símbolo de Isha es un triángulo con un círculo alrededor; Isha vincula el Agna con la claridad y el más alto discernimiento."
+},
+"sb022": {
+"q": "Según el artículo de Isha sobre Vishuddhi, ¿a quién se le volvió azul la garganta?",
+"a": "Adiyogi",
+"w": [
+"Agastya Muni",
+"Bhishma",
+"Markandeya"
+],
+"fact": "Isha señala que nombres como Neelakantha y Vishakantha describen a Adiyogi como una encarnación de Vishuddhi."
+},
+"sb023": {
+"q": "En la analogía de Isha, ¿a qué objeto doméstico se parece la kundalini?",
+"a": "Un enchufe",
+"w": [
+"Una llave de agua",
+"Un reloj de pared",
+"Un espejo"
+],
+"fact": "En la misma analogía, Isha compara el séptimo chakra con una bombilla que brilla una vez que uno se conecta adecuadamente."
+},
+"sb024": {
+"q": "Según Isha, ¿con qué evento comienza Uttarayana?",
+"a": "El solsticio de invierno",
+"w": [
+"El solsticio de verano",
+"El equinoccio de primavera",
+"El equinoccio de otoño"
+],
+"fact": "Isha llama al inicio de Uttarayana un tiempo de cosecha; Pongal, el festival de la cosecha, se celebra entonces."
+},
+"sb025": {
+"q": "¿Cómo llama Isha a los seis meses de Dakshinayana?",
+"a": "Sadhana pada",
+"w": [
+"Ananda pada",
+"Bhakti pada",
+"Moksha pada"
+],
+"fact": "Isha dice que este es el momento de hacer las cosas correctas, para que la cosecha correcta llegue cuando llegue su estación."
+},
+"sb026": {
+"q": "Adiyogi se sentó mirando hacia el sur para comenzar a enseñar. ¿Qué nombre le da esto?",
+"a": "Dakshinamurthy",
+"w": [
+"Uttaramurthy",
+"Suryamurthy",
+"Purvamurthy"
+],
+"fact": "Isha dice que comenzó a enseñar en Dakshinayana, el recorrido sur del sol, un tiempo en que los seres son receptivos."
+},
+"sb027": {
+"q": "Isha dice que para una persona meditativa, Pournami es mejor que Amavasya.",
+"fact": "Isha añade que Amavasya, con su energía más cruda y poderosa, es un buen día para ciertos rituales y procesos."
+},
+"sb028": {
+"q": "Isha dice que el día anterior a Pournami, la luna llena, se conoce como Shivaratri.",
+"fact": "Es el día anterior a Amavasya, la luna nueva, el que se llama Shivaratri, que Isha explica como la noche de Shiva."
+},
+"sb029": {
+"q": "Isha dice que las prácticas realizadas en la transición entre el día y la noche generan menos ushna, o calor.",
+"fact": "Isha explica que esta transición reduce la fricción dentro del sistema, una razón por la cual el yoga se practica por la mañana y por la tarde."
+},
+"sb030": {
+"q": "Isha describe el sueño como un tiempo de mantenimiento para el cuerpo.",
+"fact": "El artículo de Isha explica que cuánto descanso necesita uno depende de cuánta reparación tenga que hacer el cuerpo."
+},
+"sb031": {
+"q": "Según Isha, ¿cuántos chakras hay en el cuerpo en total?",
+"a": "114",
+"w": [
+"36",
+"64",
+"100"
+],
+"fact": "De estos 114, Isha dice que dos están fuera del cuerpo físico y en 108 se puede trabajar realmente."
+},
+"sb032": {
+"q": "Según Isha, ¿en cuántos pranas se divide el prana más grande?",
+"a": "84",
+"w": [
+"12",
+"36",
+"1,008"
+],
+"fact": "De estos, Isha dice que cinco, los pancha pranas, son suficientes para las necesidades cotidianas de la mayoría de las personas."
+},
+"sb033": {
+"q": "En Jatharagni, uno de los fuegos internos, ¿qué significa jathara?",
+"a": "Estómago o digestión",
+"w": [
+"Mente y memoria",
+"La columna",
+"El corazón"
+],
+"fact": "El artículo de Isha sobre el fuego también describe el chitagni, el fuego de la mente y más allá, junto con el bhutagni y el sarvagni."
+},
+"sb034": {
+"q": "Durante el mes tamil de Margazhi, ¿qué chakra dice Isha que se vuelve dominante?",
+"a": "Muladhara",
+"w": [
+"Sahasrara",
+"Vishuddhi",
+"Anahata"
+],
+"fact": "Isha señala que en Margazhi, las mujeres tradicionalmente dibujan patrones geométricos de kolam frente a sus hogares."
+},
+"sb035": {
+"q": "Isha dice que Kayakalpa es una dimensión de yoga relacionada con el chakra Sahasrara.",
+"fact": "Kayakalpa se relaciona con el Muladhara; Isha explica que kaya significa cuerpo y kalpa significa un período de tiempo muy largo, un eón."
+},
+"sb036": {
+"q": "En el yoga, Isha dice que el sistema solar es visto como ¿qué?",
+"a": "La rueda de un alfarero",
+"w": [
+"Un trompo",
+"Una flor de loto",
+"Una rueda hidráulica"
+],
+"fact": "Isha también señala el número 108, citando un texto antiguo: la distancia Sol-Tierra es 108 veces el diámetro del Sol."
+},
+"sb037": {
+"q": "En la palabra vairagya, ¿qué significa raga, según Isha?",
+"a": "Color",
+"w": [
+"Respiración",
+"Tiempo",
+"Tierra"
+],
+"fact": "Así que vairagya significa más allá del color: Isha lo describe como ser transparente, capaz de adoptar cualquier color sin mancharse."
+},
+"sb038": {
+"q": "Isha dice que los 72,000 nadis se encuentran y se redistribuyen en el chakra Anahata.",
+"fact": "Ese punto de encuentro es el Manipura, el cual Isha dice que es la razón por la cual el Manipura puede moverse más que otros chakras."
+},
+"sb039": {
+"q": "Mauni Amavasya es la última Amavasya antes de qué festival?",
+"a": "Mahashivratri",
+"w": [
+"Guru Purnima",
+"Navratri",
+"Pongal"
+],
+"fact": "Isha explica que maun significa silencio tal como lo conocemos, un intento de alcanzar nishabd, aquello que no es sonido."
+},
+"sb040": {
+"q": "De los cinco templos Pancha Bhuta de la India, ¿cuántos dice Isha que están en Tamil Nadu?",
+"a": "Cuatro",
+"w": [
+"Uno",
+"Dos",
+"Cinco"
+],
+"fact": "Isha dice que estos templos, uno para cada elemento, no fueron creados para el culto sino para hacer sadhana sobre cada elemento."
+},
+"pl001": {
+"q": "¿A los pies de qué montañas se encuentra el Centro de Yoga Isha?",
+"a": "Montañas Velliangiri",
+"w": [
+"Colinas Palani",
+"Colinas Kolli",
+"Colinas Javadi"
+],
+"fact": "El centro, en las afueras de Coimbatore, es la sede de la Fundación Isha y un espacio para el crecimiento interior."
+},
+"pl002": {
+"q": "¿En qué estado de la India se encuentra Adiyogi de 112 pies en el Centro de Yoga Isha?",
+"a": "Tamil Nadu",
+"w": [
+"Kerala",
+"Andhra Pradesh",
+"Maharashtra"
+],
+"fact": "Adiyogi fue inaugurado allí en la noche de Mahashivratri en febrero de 2017."
+},
+"pl003": {
+"q": "¿Qué altura tiene el rostro de Adiyogi en el Centro de Yoga Isha?",
+"a": "112 pies",
+"w": [
+"64 pies",
+"84 pies",
+"108 pies"
+],
+"fact": "Su altura representa las 112 formas que Adiyogi ofreció para que las personas alcancen su naturaleza última."
+},
+"pl004": {
+"q": "En el nombre Dhyanalinga, ¿qué significa dhyana?",
+"a": "Meditación",
+"w": [
+"Luz",
+"Templo",
+"Devoción"
+],
+"fact": "Isha dice que Dhyanalinga no necesita rituales, oraciones ni adoración; basta con sentarse en silencio durante unos minutos."
+},
+"pl005": {
+"q": "¿Cuál de los dos Theerthakunds en Isha es para mujeres?",
+"a": "Chandrakund",
+"w": [
+"Suryakund",
+"Agnikund",
+"Vayukund"
+],
+"fact": "Isha dice que un baño en un Theerthakund ayuda a volverse más receptivo antes de visitar el Dhyanalinga."
+},
+"pl006": {
+"q": "Isha describe al Nandi en la entrada del Dhyanalinga como un símbolo de espera eterna.",
+"fact": "Se dice que este Nandi de 15 pies es el mayor de su tipo, lleno de ceniza sagrada, hierbas y otros ingredientes."
+},
+"pl007": {
+"q": "¿A cuántas noches se refiere el nombre Navratri?",
+"a": "Nueve",
+"w": [
+"Tres",
+"Siete",
+"Doce"
+],
+"fact": "Isha explica que Navratri es un momento especial para Devi, la naturaleza femenina de lo divino."
+},
+"pl008": {
+"q": "Mahashivratri celebra la gracia de quién, visto como el Adi Guru o primer gurú?",
+"a": "Shiva",
+"w": [
+"Agastya Muni",
+"Patanjali",
+"Markandeya"
+],
+"fact": "Isha llama a Mahashivratri la noche más oscura del año, cuando hay un surgimiento natural de energía en el sistema humano."
+},
+"pl009": {
+"q": "¿En qué estado de EE. UU. se encuentra el Isha Institute of Inner-sciences?",
+"a": "Tennessee",
+"w": [
+"California",
+"Texas",
+"Colorado"
+],
+"fact": "El instituto es un retiro de montaña de 1,400 acres para el yoga clásico y la meditación, hogar de Adi Yogi: The Abode of Yoga."
+},
+"pl010": {
+"q": "En Tamil Nadu, ¿cómo se llama el festival de Makar Sankranti?",
+"a": "Pongal",
+"w": [
+"Onam",
+"Ugadi",
+"Vishu"
+],
+"fact": "Isha señala que el Pongal cae en el mes tamil de Thai e incluye Bhogi, Mattu Pongal y Kaanum Pongal."
+},
+"pl011": {
+"q": "Isha llama a las montañas Velliangiri el Kailash del...?",
+"a": "Sur",
+"w": [
+"Norte",
+"Este",
+"Oeste"
+],
+"fact": "Isha dice que la montaña se conoce como las Siete Colinas porque los escaladores sienten siete ondulaciones en el camino hacia arriba."
+},
+"pl012": {
+"q": "¿Qué arte marcial llama Isha probablemente la más antigua del planeta?",
+"a": "Kalaripayattu",
+"w": [
+"Karate",
+"Judo",
+"Taekwondo"
+],
+"fact": "Isha remonta el Kalaripayattu al sabio Agastya Muni."
+},
+"pl013": {
+"q": "La Gaushala del Centro de Yoga Isha cría principalmente razas de ganado extranjero importado.",
+"fact": "La Gaushala de Isha es un santuario para la crianza de ganado autóctono, ayudando a preservar razas nativas en peligro de extinción."
+},
+"pl014": {
+"q": "¿Cuántos caminos principales de yoga ofrece el Centro de Yoga Isha?",
+"a": "Cuatro",
+"w": [
+"Dos",
+"Siete",
+"Ocho"
+],
+"fact": "Isha los nombra como kriya (energía), gnana (conocimiento), karma (acción) y bhakti (devoción)."
+},
+"pl015": {
+"q": "En el Centro de Yoga Isha, Mahashivratri se celebra como un festival de toda la noche.",
+"fact": "La noche incluye música y danza de artistas eminentes y el espectáculo de video Adiyogi Divya Darshanam."
+},
+"pl016": {
+"q": "¿Guru Purnima es la luna llena de qué mes?",
+"a": "Ashadha",
+"w": [
+"Kartika",
+"Magha",
+"Chaitra"
+],
+"fact": "Isha dice que es el día en que Adiyogi se convirtió en el Adi Guru y comenzó a transmitir yoga a los siete Saptarishis."
+},
+"pl017": {
+"q": "En Mattu Pongal, ¿a quién se honra?",
+"a": "Animales que ayudan en la agricultura",
+"w": [
+"Ancestros",
+"Maestros",
+"Ríos"
+],
+"fact": "Isha dice que los toros y las vacas son decorados y consentidos en este día como expresión de gratitud."
+},
+"pl018": {
+"q": "¿Qué simbolizan los tres escalones altos de la entrada del Dhyanalinga?",
+"a": "Los tres gunas",
+"w": [
+"Los tres mundos",
+"Tres grandes reyes",
+"Las tres estaciones"
+],
+"fact": "Isha nombra los tres gunas, o cualidades de la mente, como tamas, rajas y sattva."
+},
+"pl019": {
+"q": "¿Qué forma tiene la cúpula del Dhyanalinga, según Isha?",
+"a": "Una sección de una elipse",
+"w": [
+"Una semisfera perfecta",
+"Un cono",
+"Una pirámide cuadrada"
+],
+"fact": "Isha dice que la cúpula no utiliza acero, hormigón ni cemento; se mantiene unida por ladrillo, barro, cal y aditivos herbales."
+},
+"pl020": {
+"q": "Dentro del Dhyanalinga, una campana suena cada 15 minutos para marcar cuándo se puede entrar y salir.",
+"fact": "Isha pide a los visitantes que permanezcan al menos 15 minutos para experimentar las energías de Dhyanalinga."
+},
+"pl021": {
+"q": "¿De cuántas ofrendas consta el Devi Abhishekam en Linga Bhairavi?",
+"a": "11",
+"w": [
+"5",
+"9",
+"24"
+],
+"fact": "Isha dice que estas ofrendas se hacen a Linga Bhairavi tres veces al día en una atmósfera de gratitud."
+},
+"pl022": {
+"q": "Para ofrecer un vastram a Adiyogi, ¿qué atan los devotos en un trishul a su alrededor?",
+"a": "Un paño negro",
+"w": [
+"Un hilo rojo",
+"Una bufanda amarilla",
+"Una hilera de cascabeles"
+],
+"fact": "Isha dice que los devotos también pueden escribir deseos específicos y apelar a la gracia de Adiyogi con esta ofrenda."
+},
+"pl023": {
+"q": "¿En qué noche estableció Sadhguru a Kalabhairava en el Centro de Yoga Isha?",
+"a": "Phalguna Purnima",
+"w": [
+"Guru Purnima",
+"La noche de Diwali",
+"Vijayadashami"
+],
+"fact": "Como el kshetrapala, Isha dice que Kalabhairava sirve como el guardián y protector del espacio consagrado."
+},
+"pl024": {
+"q": "En Kalabhairava Sthanam, el arati se ofrece solo una vez al día.",
+"fact": "El arati se ofrece tres veces al día y se realiza un elaborado bhasma abhishekam en cada Ashtami, el octavo día lunar."
+},
+"pl025": {
+"q": "¿Qué significa tradicionalmente biksha, como en la Sala Bhiksha de Isha?",
+"a": "Limosna o comida que se ofrece",
+"w": [
+"Una sala de silencio",
+"Una lámpara sagrada",
+"Una olla de cocina"
+],
+"fact": "El annadanam se sirve allí dos veces al día y la comida se toma en silencio después de una invocación."
+},
+"pl026": {
+"q": "¿En qué festival culmina el festival de música y danza Yaksha en Isha?",
+"a": "Mahashivratri",
+"w": [
+"Guru Purnima",
+"Navratri",
+"Pongal"
+],
+"fact": "Yaksha es un festival de 3 días de música clásica y danza de la India, llamado así por unos seres celestiales llamados yakshas."
+},
+"pl027": {
+"q": "¿A quiénes ofrecen principalmente educación en inglés de calidad las escuelas de Isha Vidhya?",
+"a": "Niños rurales",
+"w": [
+"Monjes en formación",
+"Visitantes extranjeros",
+"Estudiantes universitarios"
+],
+"fact": "Isha dice que la mayoría de los estudiantes de Isha Vidhya cuentan con el apoyo de becas basadas en la necesidad."
+},
+"pl028": {
+"q": "¿Qué tipo de campaña fue Rally for Rivers, según lo describe Isha?",
+"a": "Una campaña de concienciación",
+"w": [
+"Una campaña de limpieza de ríos",
+"Un proyecto de construcción de presas",
+"Una carrera de botes"
+],
+"fact": "Isha dice que su objetivo era cambiar la política sobre los ríos, y fue seguida por Cauvery Calling para tomar medidas sobre el terreno."
+},
+"pl029": {
+"q": "¿Qué celebra Isha Gramotsavam?",
+"a": "La vida en las aldeas y los deportes rurales",
+"w": [
+"Danza clásica",
+"Cine y teatro",
+"Arquitectura de templos"
+],
+"fact": "Sus torneos principales son voleibol para hombres y balón tiro para mujeres, junto con artes populares, teatro y comida."
+},
+"pl030": {
+"q": "¿Qué práctica apoya Cauvery Calling para que los agricultores cambien a ella?",
+"a": "Agroforestería",
+"w": [
+"Hidroponía",
+"Desalinización",
+"Siembra de nubes"
+],
+"fact": "Isha explica que la agroforestería consiste en plantar árboles junto a los cultivos convencionales, lo que también mejora el suelo y el agua."
+},
+"pl031": {
+"q": "¿Qué mural hay en la bóveda sobre el Chandrakund?",
+"a": "El Mahakumbha Mela",
+"w": [
+"El batido del océano",
+"Un estanque de loto",
+"El río Cauvery"
+],
+"fact": "Isha dice que el Chandrakund se encuentra a 30 pies bajo tierra, al que se llega por 32 enormes escalones y está enmarcado por enormes piedras de granito."
+},
+"pl032": {
+"q": "¿Qué neumáticos ayudan a los carros de bueyes de Isha a reducir el esfuerzo de los toros?",
+"a": "Neumáticos de Royal Enfield Bullet",
+"w": [
+"Neumáticos de tractor",
+"Neumáticos de bicicleta",
+"Ruedas macizas de madera"
+],
+"fact": "Isha dice que las tarifas de los paseos en carro de bueyes se destinan al cuidado y mantenimiento del ganado."
+},
+"pl033": {
+"q": "¿Alrededor de cuántas cuentas de rudraksh hay en el mala alrededor del cuello de Adiyogi?",
+"a": "100,008",
+"w": [
+"108",
+"1,008",
+"10,008"
+],
+"fact": "Isha dice que las cuentas absorben energía durante un año y luego se entregan como prasadam en Mahashivratri."
+},
+"pl034": {
+"q": "¿El mural de Spanda Hall utiliza un estilo de pintura de qué ciudad con templos?",
+"a": "Guruvayur",
+"w": [
+"Madurai",
+"Thanjavur",
+"Hampi"
+],
+"fact": "El mural de 140 por 12 pies, que representa la vida del primer yogui, utiliza solo tintes vegetales y extractos de la tierra."
+},
+"pl035": {
+"q": "El Nandi en Dhyanalinga está tallado en un solo bloque de piedra.",
+"fact": "Isha dice que está hecho de pequeñas piezas de metal y relleno de semillas de sésamo, cúrcuma, vibhuti, aceites, arena y tierra."
+},
+"pl036": {
+"q": "Sadhguru Sannidhi, Bengaluru, con su Adiyogi, se encuentra cerca de Nandi Hills en el distrito de Chikkaballapura.",
+"fact": "Su Adiyogi de 112 pies fue inaugurado en enero de 2023, con un rostro diseñado para exudar exuberancia, quietud y embriaguez."
+},
+"pl037": {
+"q": "Isha dice que las nueve noches de Navratri se cuentan a partir del día después de la luna llena.",
+"fact": "Comienzan el día después de Amavasya, la luna nueva; Isha dice que el Navratri de octubre honra a Sharada, la diosa del aprendizaje."
+},
+"pl038": {
+"q": "¿Cuántos plantones plantaron los escolares en un día para Project GreenHands en Erode?",
+"a": "600,000",
+"w": [
+"6,000",
+"60,000",
+"6 millones"
+],
+"fact": "Isha dice que este Movimiento Escolar Verde tenía como objetivo fomentar la conciencia ecológica haciendo que los niños cultivaran los plantones ellos mismos."
+},
+"pl039": {
+"q": "¿A qué edad suelen entrar los niños a Isha Samskriti?",
+"a": "Entre los seis y los ocho años",
+"w": [
+"Entre los 12 y los 14 años",
+"Entre los 15 y los 17 años",
+"A los 18 años"
+],
+"fact": "Isha Samskriti entrena a los niños en artes clásicas como música, danza, prácticas marciales, yoga y sánscrito."
+},
+"pl040": {
+"q": "¿Cuántas serpientes están talladas en el santuario de Naga en Sadhguru Sannidhi, Bengaluru?",
+"a": "112",
+"w": [
+"12",
+"64",
+"1,008"
+],
+"fact": "Isha señala que Adiyogi está representado llevando un naga, una serpiente, alrededor de su cuello."
+},
+"mn021": {
+"q": "¿Cuántas cualidades de la Devi describe la Linga Bhairavi Stuti?",
+"a": "33",
+"w": [
+"8",
+"108",
+"1.008"
+],
+"fact": "Isha llama a la Stuti un mantra consagrado y una clave para asimilar la forma de la Devi. Su letra se ofrece en varios idiomas."
+},
+"mn022": {
+"q": "A los niños no se les permite aprender la Linga Bhairavi Stuti.",
+"fact": "Isha dice que no hay una edad mínima, por lo que cualquier persona, incluidos los niños, puede aprender la Stuti."
+},
+"mn023": {
+"q": "¿Qué álbum lanzó Sounds of Isha como su debut durante Mahashivratri de 2004?",
+"a": "Exuberance of the Unmanifest",
+"w": [
+"Songs of the Silent Night",
+"Voice of the Ganga",
+"Dance of the Formless"
+],
+"fact": "Sounds of Isha fue reunido por Sadhguru y se describe como un grupo de músicos sin formación profesional."
+},
+"mn024": {
+"q": "El segundo álbum de Sounds of Isha, White Mountain, se inspiró en qué montañas?",
+"a": "Velliangiri Mountains",
+"w": [
+"Nilgiri Hills",
+"Aravalli Range",
+"Vindhya Range"
+],
+"fact": "Sounds of Isha también se ha presentado con artistas célebres como el maestro de percusión Shivamani."
+},
+"mn025": {
+"q": "Los miembros de Sounds of Isha son voluntarios de tiempo completo en la Fundación Isha.",
+"fact": "Isha dice que Sounds of Isha es una parte integral de la mayoría de los programas de Sadhguru."
+},
+"mn026": {
+"q": "La página de meditación Aumkar de Isha dice que el Aum está formado por qué sonidos raíz?",
+"a": "Aa, Oo y Mm",
+"w": [
+"Ra, Ma y Ya",
+"Ha, Sa y Ka",
+"Na, Ma y Shi"
+],
+"fact": "En la cultura yóguica, dice Isha, toda la existencia se ve como una red de sonidos."
+},
+"mn027": {
+"q": "La iniciación diaria en el Aumkar en el Centro de Yoga Isha es gratuita y está abierta a todos.",
+"fact": "Los visitantes del Centro de Yoga Isha pueden ser iniciados en el mantra Aum en la Sala de Sadhana 1."
+},
+"mn028": {
+"q": "Trigun, el primer volumen de la serie de mantras de Isha, tiene cantos en alabanza a quién?",
+"a": "Adiyogi Shiva",
+"w": [
+"Devi Durga",
+"Señor Ganesha",
+"Diosa Saraswati"
+],
+"fact": "Trigun reúne cantos sánscritos tradicionales interpretados al estilo propio de Sounds of Isha, incluido el Kalabhairavashtakam."
+},
+"mn029": {
+"q": "Los cantos Vairagya de Isha vienen en versiones de 10 minutos y en qué versión más larga?",
+"a": "Versiones de 1 hora",
+"w": [
+"Versiones de 24 horas",
+"Versiones de 3 horas",
+"Versiones de 40 días"
+],
+"fact": "Isha llama a los cantos Vairagya apoyos valiosos para un buscador espiritual, ofrecidos como MP3 y en una aplicación gratuita."
+},
+"mn030": {
+"q": "¿Un ashtakam es una composición poética sánscrita de cuántas estrofas?",
+"a": "Ocho",
+"w": [
+"Cinco",
+"Doce",
+"Dieciséis"
+],
+"fact": "La página del Shiva Ashtakam de Isha reúne varios octetos de este tipo, incluidos el Chandrashekara y el Kalabhairava Ashtakam."
+},
+"mn031": {
+"q": "El nombre Chandrashekara de Shiva significa el que lleva qué en su cabeza?",
+"a": "La luna creciente",
+"w": [
+"Una corona dorada",
+"Una pluma de pavo real",
+"Una guirnalda de loto"
+],
+"fact": "Se dice que el Chandrashekara Ashtakam fue escrito por el sabio Markandeya, quien fue salvado por Shiva a la edad de dieciséis años."
+},
+"mn032": {
+"q": "En el Shivashtakam, el nombre Ardhanarishwara significa que Shiva ha incluido qué dentro de sí mismo?",
+"a": "Lo femenino",
+"w": [
+"Todos los océanos",
+"Los nueve planetas",
+"Los cuatro Vedas"
+],
+"fact": "Isha describe el Shivashtakam como un saludo a los muchos atributos de Shiva, incluido aquel que toca el damaru."
+},
+"mn033": {
+"q": "¿Qué cantante, junto con Sounds of Isha y Rakesh Chaurasia, ofreció el álbum Yogeshwaraya?",
+"a": "Pandit Jasraj",
+"w": [
+"Pandit Bhimsen Joshi",
+"M. S. Subbulakshmi",
+"Kishori Amonkar"
+],
+"fact": "Yogeshwaraya significa el señor del yoga. El álbum es una ofrenda musical de varias interpretaciones del canto a Adiyogi."
+},
+"mn034": {
+"q": "¿Isha lanzó el álbum Yogeshwaraya como una guirnalda musical para qué ocasión?",
+"a": "Guru Purnima",
+"w": [
+"Diwali",
+"Pongal",
+"Holi"
+],
+"fact": "Guru Purnima marca el día en que Adiyogi comenzó a transmitir las ciencias yóguicas a los Saptarishis, sus primeros siete discípulos."
+},
+"mn035": {
+"q": "¿En qué instrumento toca Rakesh Chaurasia la versión instrumental de Yogeshwaraya?",
+"a": "Bansuri (flauta)",
+"w": [
+"Sitar",
+"Veena",
+"Tabla"
+],
+"fact": "Pandit Jasraj cantó el canto en dos raags: Shuddh Nat, un raag matutino, y Shankara, un raag ideal para cantar por la noche."
+},
+"mn036": {
+"q": "¿El álbum Triveni sobre Navratri de Isha toma su nombre de una palabra que significa qué?",
+"a": "Tres ríos",
+"w": [
+"Tres montañas",
+"Tres lunas",
+"Tres templos"
+],
+"fact": "Triveni celebra a Durga, Lakshmi y Saraswati, los tres aspectos principales de la Devi honrados durante Navratri."
+},
+"mn037": {
+"q": "En el álbum Triveni, ¿quién canta el verso Bhairavi Prarthana?",
+"a": "Sadhguru",
+"w": [
+"Un coro de niños",
+"Un sacerdote del templo",
+"Un cantante de cine invitado"
+],
+"fact": "Isha dice que Bhairavi Prarthana alaba a Linga Bhairavi como aquella que es dichosa, feroz y compasiva."
+},
+"mn038": {
+"q": "El mantra Maha Mrityunjaya comienza adorando a quién?",
+"a": "Al de tres ojos",
+"w": [
+"Al de mil brazos",
+"Al de rostro lunar",
+"Al de cuatro cabezas"
+],
+"fact": "El significado dado por Isha describe al de tres ojos como fragante y como aquel que nutre a todos."
+},
+"mn039": {
+"q": "El mantra Maha Mrityunjaya pide la libertad de la muerte, como un fruto que cae de qué?",
+"a": "Su tallo",
+"w": [
+"Un muro alto",
+"Una nube",
+"La orilla de un río"
+],
+"fact": "El significado del mantra termina con el deseo de ser liberado de la muerte y de la mortalidad."
+},
+"mn040": {
+"q": "Isha ofrece una descarga gratuita del mantra Maha Mrityunjaya cantado por Sounds of Isha.",
+"fact": "La página de Isha también ofrece la letra del mantra Maha Mrityunjaya en sánscrito e inglés."
+},
+"mn019": {
+"q": "Kalabhairava significa literalmente alguien tan aterrador que incluso ___ le teme. ¿Qué llena el espacio en blanco?",
+"a": "El tiempo",
+"w": [
+"El fuego",
+"El viento",
+"El océano"
+],
+"fact": "En esta forma Shiva es el destructor del tiempo, un símbolo que Isha considera muy relevante para quien está en el camino espiritual."
+}
+}

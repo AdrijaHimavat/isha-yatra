@@ -63,6 +63,10 @@ th{color:var(--muted);font-weight:500;font-size:12px}
       <p class="sub" style="margin:0 0 8px">Reels show in the hub as soon as players share them. Watch them here (Preview) and Hide or Delete anything that is not right. A reel hides by itself after 3 reports.</p>
       <div class="row" style="margin-bottom:8px"><select id="hbF"><option value="">All</option><option value="approved">In the hub</option><option value="hidden">Hidden</option><option value="rejected">Removed</option><option value="msr112">MSR112 only</option></select><span class="sub" id="hbN" style="margin:0"></span></div>
       <div style="overflow-x:auto"><table id="hubT"></table></div></div>
+    <div class="card"><h2>⚡ Rapid Fire · weekly board</h2>
+      <p class="sub" style="margin:0 0 8px">Scores from this week and last week. Hide a bad name and it leaves the board; hiding applies to every score from that player (this week and last).</p>
+      <div class="row" style="margin-bottom:8px"><select id="qzF"><option value="">All</option><option value="this">This week</option><option value="last">Last week</option><option value="hidden">Hidden</option></select><span class="sub" id="qzN" style="margin:0"></span></div>
+      <div style="overflow-x:auto"><table id="qzT"></table></div></div>
     <p class="sub" id="when"></p>
   </div>
 </main>
@@ -114,7 +118,7 @@ async function load(){
   list('#zones', r.zones || [], 'tz', 'people'); list('#langs', r.langs || [], 'lang', 'people'); list('#refs', r.refs || [], 'ref', 'visits');
   $('#when').textContent = 'Days are counted in ' + r.tz + ' · updated ' + new Date().toLocaleTimeString();
   $('#out').hidden = false;
-  loadLeaves(); loadHub();
+  loadLeaves(); loadHub(); loadQuiz();
 }
 let HUB = [], hubOpen = null;
 async function hubRpc(body){ try { const res = await fetch(SB.url + '/rest/v1/rpc/hub_admin', {method: 'POST', headers: {apikey: SB.key, 'Content-Type': 'application/json'}, body: JSON.stringify({p_pass: $('#pass').value, ...body})}); return res.ok ? await res.json() : null; } catch (_) { return null; } }
@@ -146,6 +150,21 @@ $('#lfF').addEventListener('change', drawLeaves);
 $('#leaves').addEventListener('click', async e => { const b = e.target.closest('button[data-a]'); if (!b) return;
   if (b.dataset.a === 'delete' && !confirm('Delete this leaf for good?')) return;
   b.disabled = true; await leafRpc({p_action: b.dataset.a, p_id: b.dataset.id}); loadLeaves(); });
+let QZ = [];
+async function qzRpc(body){ try { const res = await fetch(SB.url + '/rest/v1/rpc/quiz_admin', {method: 'POST', headers: {apikey: SB.key, 'Content-Type': 'application/json'}, body: JSON.stringify({p_pass: $('#pass').value, ...body})}); return res.ok ? await res.json() : null; } catch (_) { return null; } }
+// the board's week starts Monday 00:00 India time
+const qzWeek = () => { const d = new Date(Date.now() + 5.5 * 3600e3); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };
+function drawQuiz(){
+  const f = $('#qzF').value, wk = qzWeek(), L = QZ.filter(r => !f || (f === 'hidden' ? r.hidden : f === 'this' ? r.week === wk : r.week !== wk));
+  $('#qzN').textContent = L.length + ' of ' + QZ.length;
+  $('#qzT').innerHTML = L.length ? '<tr><th>When</th><th>Name</th><th>Score</th><th>Correct</th><th>Mode</th><th>Week</th><th>Status</th><th></th></tr>' + L.map(r => `<tr><td>${new Date(r.t).toLocaleString(undefined, {month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'})}</td>
+    <td class="tx"><span dir="auto"><b>${esc(r.name)}</b></span></td><td>${r.score}</td><td>${r.correct}/10</td><td>${esc(r.mode)}</td><td>${r.week === wk ? 'This week' : 'Last week'}</td>
+    <td>${r.hidden ? 'Hidden' : 'On the board'}</td><td><button class="${r.hidden ? '' : 'ghost'}" data-q="${r.hidden ? 'unhide' : 'hide'}" data-id="${r.id}">${r.hidden ? 'Unhide' : 'Hide'}</button></td></tr>`).join('') : '<tr><td class="sub">No scores here yet.</td></tr>';
+}
+async function loadQuiz(){ const r = await qzRpc({p_action: 'list'}); if (Array.isArray(r)) { QZ = r; drawQuiz(); } }
+$('#qzF').addEventListener('change', drawQuiz);
+$('#qzT').addEventListener('click', async e => { const b = e.target.closest('button[data-q]'); if (!b) return;
+  b.disabled = true; await qzRpc({p_action: b.dataset.q, p_id: +b.dataset.id}); loadQuiz(); });
 $('#go').addEventListener('click', load);
 $('#pass').addEventListener('keydown', e => { if (e.key === 'Enter') load(); });
 if ($('#pass').value) load();

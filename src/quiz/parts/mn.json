@@ -1,0 +1,602 @@
+[
+ {
+  "id": "mn001",
+  "cat": "mn",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Which mantra is held as the Mahamantra in the yogic culture?",
+  "a": "Aum Namah Shivaya",
+  "w": [
+   "Shiva Shambho",
+   "Aum Shanti",
+   "So Hum"
+  ],
+  "fact": "Sadhguru explains that this mantra is designed to clear the cobwebs of karma so that your perception is enhanced.",
+  "src": "https://isha.sadhguru.org/in/en/blog/article/mystic-chants-aum-namah-shivaya",
+  "ev": "the basic mantra which is held as the mahamantra in the yogic culture is \"aum namah shivaya.\""
+ },
+ {
+  "id": "mn002",
+  "cat": "mn",
+  "lvl": 2,
+  "type": "mc",
+  "q": "The five syllables Na-Ma-Shi-Va-Ya are known by what name?",
+  "a": "Panchaksharas",
+  "w": [
+   "Panchabhutas",
+   "Panchakoshas",
+   "Panchavayus"
+  ],
+  "fact": "Sadhguru explains that these five syllables correspond to the five main centers in the human system.",
+  "src": "https://isha.sadhguru.org/in/en/blog/article/mystic-chants-aum-namah-shivaya",
+  "ev": "are called panchaksharas or five syllables"
+ },
+ {
+  "id": "mn003",
+  "cat": "mn",
+  "lvl": 3,
+  "type": "mc",
+  "q": "In Aum Namah Shivaya, which element does the syllable 'Shi' represent?",
+  "a": "Fire",
+  "w": [
+   "Water",
+   "Earth",
+   "Space"
+  ],
+  "fact": "Isha says the five syllables stand for the five elements: Na is earth, Ma is water, Shi is fire, Va is air and Ya is space.",
+  "src": "https://isha.sadhguru.org/in/en/blog/article/mystic-chants-aum-namah-shivaya",
+  "ev": "na is earth, ma is water, shi is fire, va is air, and ya is space."
+ },
+ {
+  "id": "mn004",
+  "cat": "mn",
+  "lvl": 2,
+  "type": "tf",
+  "q": "Isha describes the Yoga Yoga Yogeshwaraya chant as generating coolness in the system.",
+  "a": "false",
+  "fact": "Isha says the practice of this chant generates ushna, or heat, in the system.",
+  "src": "https://isha.sadhguru.org/mahashivratri/shiva/yoga-yoga-yogeshwaraya",
+  "ev": "the practice of this chant generates ushna or heat in the system"
+ },
+ {
+  "id": "mn005",
+  "cat": "mn",
+  "lvl": 2,
+  "type": "mc",
+  "q": "In the Yoga Yoga Yogeshwaraya chant, Bhuteshwara is the one who has mastered what?",
+  "a": "The five elements",
+  "w": [
+   "The seven chakras",
+   "The twelve months",
+   "The four Vedas"
+  ],
+  "fact": "This chant by Sadhguru acknowledges the contribution of Shiva, the first yogi, to humanity.",
+  "src": "https://isha.sadhguru.org/mahashivratri/shiva/yoga-yoga-yogeshwaraya",
+  "ev": "bhuteshwara, one who has mastered the five elements"
+ },
+ {
+  "id": "mn006",
+  "cat": "mn",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Sadhguru consecrated the chant Brahmananda Swarupa to invoke what in people?",
+  "a": "Stillness",
+  "w": [
+   "Courage",
+   "Wealth",
+   "Fame"
+  ],
+  "fact": "Brahmananda Swarupa is part of Isha's Vairagya album, which can be downloaded for free.",
+  "src": "https://isha.sadhguru.org/en/blog/article/mystic-chants-brahmananda-swarupa",
+  "ev": "is a chant consecrated by sadhguru to invoke stillness in all those who make it a part of their lives"
+ },
+ {
+  "id": "mn007",
+  "cat": "mn",
+  "lvl": 3,
+  "type": "mc",
+  "q": "In the Brahmananda Swarupa chant, what does 'Jagadisha' mean?",
+  "a": "The ruler of existence",
+  "w": [
+   "The light of the moon",
+   "The dancer of time",
+   "The keeper of rivers"
+  ],
+  "fact": "Sadhguru explains that the chant says this whole existence is an image of the ecstasy of the creator.",
+  "src": "https://isha.sadhguru.org/en/blog/article/mystic-chants-brahmananda-swarupa",
+  "ev": "jaga means existence. jagadisha is the ruler of the existence."
+ },
+ {
+  "id": "mn008",
+  "cat": "mn",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Who composed the Nirvana Shatakam?",
+  "a": "Adi Shankara",
+  "w": [
+   "Valmiki",
+   "Tulsidas",
+   "Jayadeva"
+  ],
+  "fact": "Every verse of the Nirvana Shatakam ends with the same line: Chidananda Rupah Shivoham Shivoham.",
+  "src": "https://isha.sadhguru.org/en/blog/article/nirvana-shatakam-lyrics-meaning",
+  "ev": "nirvana shatakam, composed by adi shankara himself, embodies the spiritual pursuit"
+ },
+ {
+  "id": "mn009",
+  "cat": "mn",
+  "lvl": 2,
+  "type": "mc",
+  "q": "As explained on Isha's Nirvana Shatakam page, what does 'Nirvana' mean?",
+  "a": "Formless",
+  "w": [
+   "Fearless",
+   "Timeless sound",
+   "Golden light"
+  ],
+  "fact": "Sadhguru explains that the Nirvana Shatakam points towards being neither this nor that.",
+  "src": "https://isha.sadhguru.org/en/blog/article/nirvana-shatakam-lyrics-meaning",
+  "ev": "nirvana means \"formless.\""
+ },
+ {
+  "id": "mn010",
+  "cat": "mn",
+  "lvl": 1,
+  "type": "mc",
+  "q": "The Guru Paduka Stotram glorifies what?",
+  "a": "The sandals of the Guru",
+  "w": [
+   "The Guru's walking staff",
+   "The Guru's oil lamp",
+   "The Guru's robe"
+  ],
+  "fact": "Isha says this chant enables one to become receptive to the Guru's grace.",
+  "src": "https://isha.sadhguru.org/en/blog/article/guru-paduka-stotram-lyrics",
+  "ev": "chant that glorifies the \"sandals of the guru,\" which are symbolically represented"
+ },
+ {
+  "id": "mn011",
+  "cat": "mn",
+  "lvl": 2,
+  "type": "mc",
+  "q": "In Guru Paduka Stotram, the Guru's sandals are seen as a boat to cross what?",
+  "a": "The endless ocean of life",
+  "w": [
+   "A flooded holy river",
+   "A desert of desires",
+   "A mountain of karma"
+  ],
+  "fact": "A version of the chant sung by Isha Brahmacharis is part of the Vairagya album and the Isha Chants app.",
+  "src": "https://isha.sadhguru.org/en/blog/article/guru-paduka-stotram-lyrics",
+  "ev": "\"the boat to help cross the endless ocean of life.\""
+ },
+ {
+  "id": "mn012",
+  "cat": "mn",
+  "lvl": 3,
+  "type": "mc",
+  "q": "The name of Isha's chant album Vairagya literally means what?",
+  "a": "Transparent",
+  "w": [
+   "Victorious",
+   "Ancient",
+   "Devoted"
+  ],
+  "fact": "Just as clear water takes the colour of the soil beneath it, one who is transparent has no colour of their own.",
+  "src": "https://isha.sadhguru.org/mahashivratri/vairagya/",
+  "ev": "literally meaning transparent, vairagya denotes a state of being that is unbroken or free of all distortions"
+ },
+ {
+  "id": "mn013",
+  "cat": "mn",
+  "lvl": 1,
+  "type": "mc",
+  "q": "On Isha's Vairagya page, the word 'Shiva' is explained as what?",
+  "a": "That which is not",
+  "w": [
+   "That which shines",
+   "The great king",
+   "The one who sleeps"
+  ],
+  "fact": "Shiva is also described there as the boundless. The chant Shiva Shambho invokes these dimensions of Shiva.",
+  "src": "https://isha.sadhguru.org/mahashivratri/vairagya/",
+  "ev": "shiva means \"that which is not\" or \"the boundless\""
+ },
+ {
+  "id": "mn014",
+  "cat": "mn",
+  "lvl": 2,
+  "type": "tf",
+  "q": "Vairagya is the second album in Isha's Mantra Series.",
+  "a": "true",
+  "fact": "Vairagya is a collection of chants sung by Isha Brahmacharis.",
+  "src": "https://isha.sadhguru.org/en/blog/article/mystic-chants-vairagya",
+  "ev": "the second album in isha's mantra series, consisting of chants sung by isha brahmacharis"
+ },
+ {
+  "id": "mn015",
+  "cat": "mn",
+  "lvl": 3,
+  "type": "mc",
+  "q": "Vairagya was released on the occasion of which consecration at Isha Yoga Center?",
+  "a": "Suryakund",
+  "w": [
+   "Adiyogi",
+   "Linga Bhairavi",
+   "Dhyanalinga"
+  ],
+  "fact": "Mystic Chants was a blog series introducing sounds that, Isha says, hold the power to touch the core of one's being.",
+  "src": "https://isha.sadhguru.org/en/blog/article/mystic-chants-vairagya",
+  "ev": "on the occasion of the suryakund consecration at the isha yoga center"
+ },
+ {
+  "id": "mn016",
+  "cat": "mn",
+  "lvl": 1,
+  "type": "mc",
+  "q": "What does the word 'Shambho' mean?",
+  "a": "The auspicious one",
+  "w": [
+   "The fierce one",
+   "The silent one",
+   "The ancient one"
+  ],
+  "fact": "Sadhguru explains that the most auspicious thing that can happen to you is to realize the highest within yourself.",
+  "src": "https://isha.sadhguru.org/en/blog/article/mystic-chants-shambho",
+  "ev": "the word shambho means \"the auspicious one\""
+ },
+ {
+  "id": "mn017",
+  "cat": "mn",
+  "lvl": 1,
+  "type": "tf",
+  "q": "Isha describes Shambho as a wild and fierce form of Shiva.",
+  "a": "false",
+  "fact": "Shambho is described as a very gentle, beautiful form of Shiva, which is rare, since Shiva is usually wild.",
+  "src": "https://isha.sadhguru.org/mahashivratri/shiva/shambho-a-gentle-form-of-shiva/",
+  "ev": "he is a very gentle form of shiva, which is rare."
+ },
+ {
+  "id": "mn018",
+  "cat": "mn",
+  "lvl": 1,
+  "type": "mc",
+  "q": "The Kalabhairava Ashtakam praises Kalabhairava as residing in which holy city?",
+  "a": "Kashi",
+  "w": [
+   "Madurai",
+   "Ujjain",
+   "Puri"
+  ],
+  "fact": "Sounds of Isha has recorded its own rendition of the Kalabhairava Ashtakam.",
+  "src": "https://isha.sadhguru.org/en/blog/article/kalabhairava-ashtakam",
+  "ev": "referring to him in each stanza as the glorious one who resides in kashi"
+ },
+ {
+  "id": "mn019",
+  "cat": "mn",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Kalabhairava literally means one so terrifying that even ___ is afraid of him. What fills the blank?",
+  "a": "Time",
+  "w": [
+   "Fire",
+   "The wind",
+   "The ocean"
+  ],
+  "fact": "In this form Shiva is the destroyer of time, a symbol Isha calls very relevant for one on the spiritual path.",
+  "src": "https://isha.sadhguru.org/en/blog/article/kalabhairava-ashtakam",
+  "ev": "kalabhairava literally means one who is so terrifying that even time is fearful of him"
+ },
+ {
+  "id": "mn020",
+  "cat": "mn",
+  "lvl": 2,
+  "type": "tf",
+  "q": "The Kalabhairava Ashtakam was composed by the poet Kalidasa.",
+  "a": "false",
+  "fact": "Isha's article credits the Kalabhairava Ashtakam to Adi Shankaracharya.",
+  "src": "https://isha.sadhguru.org/en/blog/article/kalabhairava-ashtakam",
+  "ev": "this iconic ashtakam was written by adi shankaracharya"
+ },
+ {
+  "id": "mn021",
+  "cat": "mn",
+  "lvl": 2,
+  "type": "mc",
+  "q": "The Linga Bhairavi Stuti describes how many qualities of Devi?",
+  "a": "33",
+  "w": [
+   "8",
+   "108",
+   "1,008"
+  ],
+  "fact": "Isha calls the Stuti a consecrated mantra and a key to imbibing Devi's form. Its lyrics are offered in several languages.",
+  "src": "https://isha.sadhguru.org/linga-bhairavi/us/en/sadhana/linga-bhairavi-stuti",
+  "ev": "a consecrated mantra that describes the 33 qualities of devi"
+ },
+ {
+  "id": "mn022",
+  "cat": "mn",
+  "lvl": 1,
+  "type": "tf",
+  "q": "Children are not allowed to learn the Linga Bhairavi Stuti.",
+  "a": "false",
+  "fact": "Isha says there is no minimum age, so anyone, including children, can learn the Stuti.",
+  "src": "https://isha.sadhguru.org/linga-bhairavi/us/en/sadhana/linga-bhairavi-stuti",
+  "ev": "anyone including children can learn the stuti"
+ },
+ {
+  "id": "mn023",
+  "cat": "mn",
+  "lvl": 3,
+  "type": "mc",
+  "q": "Which album did Sounds of Isha release as its debut during Mahashivarathri 2004?",
+  "a": "Exuberance of the Unmanifest",
+  "w": [
+   "Songs of the Silent Night",
+   "Voice of the Ganga",
+   "Dance of the Formless"
+  ],
+  "fact": "Sounds of Isha was brought together by Sadhguru and is described as a group of untrained musicians.",
+  "src": "https://isha.sadhguru.org/en/sadhguru/mission/sounds-of-isha",
+  "ev": "released their debut album - exuberance of the unmanifest -during mahashivarathri in 2004"
+ },
+ {
+  "id": "mn024",
+  "cat": "mn",
+  "lvl": 3,
+  "type": "mc",
+  "q": "Sounds of Isha's second album, White Mountain, was inspired by which mountains?",
+  "a": "Velliangiri Mountains",
+  "w": [
+   "Nilgiri Hills",
+   "Aravalli Range",
+   "Vindhya Range"
+  ],
+  "fact": "Sounds of Isha has also performed with celebrated artists such as percussion maestro Shivamani.",
+  "src": "https://isha.sadhguru.org/en/sadhguru/mission/sounds-of-isha",
+  "ev": "their second album white mountain is inspired by the sacred and mystical velliangiri mountains"
+ },
+ {
+  "id": "mn025",
+  "cat": "mn",
+  "lvl": 1,
+  "type": "tf",
+  "q": "The members of Sounds of Isha are full-time volunteers with Isha Foundation.",
+  "a": "true",
+  "fact": "Isha says Sounds of Isha is an integral part of most of Sadhguru's programs.",
+  "src": "https://isha.sadhguru.org/en/sadhguru/mission/sounds-of-isha",
+  "ev": "the group members are full-time volunteers with isha foundation"
+ },
+ {
+  "id": "mn026",
+  "cat": "mn",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Isha's Aumkar meditation page says Aum is made of which root sounds?",
+  "a": "Aa, Oo and Mm",
+  "w": [
+   "Ra, Ma and Ya",
+   "Ha, Sa and Ka",
+   "Na, Ma and Shi"
+  ],
+  "fact": "In the yogic culture, Isha says, the whole of existence is seen as a web of sounds.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/yoga-program-for-beginners/om-chanting",
+  "ev": "for which the root sounds are \"aa\", \"oo\" and \"mm\""
+ },
+ {
+  "id": "mn027",
+  "cat": "mn",
+  "lvl": 1,
+  "type": "tf",
+  "q": "The daily Aumkar initiation at Isha Yoga Center is free and open to all.",
+  "a": "true",
+  "fact": "Visitors to the Isha Yoga Center can be initiated into the mantra Aum at Sadhana Hall 1.",
+  "src": "https://isha.sadhguru.org/in/en/yoga-meditation/yoga-program-for-beginners/om-chanting",
+  "ev": "the session is free and open to all."
+ },
+ {
+  "id": "mn028",
+  "cat": "mn",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Trigun, the first volume in Isha's Mantra series, has chants in praise of whom?",
+  "a": "Adiyogi Shiva",
+  "w": [
+   "Devi Durga",
+   "Lord Ganesha",
+   "Goddess Saraswati"
+  ],
+  "fact": "Trigun gathers traditional Sanskrit chants rendered in Sounds of Isha's own style, including the Kalabhairavashtakam.",
+  "src": "https://isha.sadhguru.org/en/blog/article/trigun-new-album-from-sounds-of-isha",
+  "ev": "trigun is a collection of traditional sanskrit chants in praise of the adiyogi shiva"
+ },
+ {
+  "id": "mn029",
+  "cat": "mn",
+  "lvl": 3,
+  "type": "mc",
+  "q": "Isha's Vairagya chants come in 10-minute versions and in which longer version?",
+  "a": "1-hour versions",
+  "w": [
+   "24-hour versions",
+   "3-hour versions",
+   "40-day versions"
+  ],
+  "fact": "Isha calls the Vairagya chants valuable supports to a spiritual seeker, offered as MP3s and in a free app.",
+  "src": "https://isha.sadhguru.org/en/blog/article/making-use-of-the-mystic-chants",
+  "ev": "available in 10 minute and 1 hour versions"
+ },
+ {
+  "id": "mn030",
+  "cat": "mn",
+  "lvl": 1,
+  "type": "mc",
+  "q": "An ashtakam is a Sanskrit poetic composition of how many stanzas?",
+  "a": "Eight",
+  "w": [
+   "Five",
+   "Twelve",
+   "Sixteen"
+  ],
+  "fact": "Isha's Shiva Ashtakam page gathers several such octets, including the Chandrashekara and Kalabhairava Ashtakams.",
+  "src": "https://isha.sadhguru.org/mahashivratri/shiva/shiva-ashtakam/",
+  "ev": "an ashtakam is a poetic composition in sanskrit of eight stanzas or verses"
+ },
+ {
+  "id": "mn031",
+  "cat": "mn",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Shiva's name Chandrashekara means the one who wears what on his head?",
+  "a": "The crescent moon",
+  "w": [
+   "A golden crown",
+   "A peacock feather",
+   "A lotus garland"
+  ],
+  "fact": "The Chandrashekara Ashtakam is said to have been written by sage Markandeya, who was saved by Shiva at the age of sixteen.",
+  "src": "https://isha.sadhguru.org/mahashivratri/shiva/shiva-ashtakam/",
+  "ev": "chandrashekara (the one who wears the crescent moon on his head)"
+ },
+ {
+  "id": "mn032",
+  "cat": "mn",
+  "lvl": 3,
+  "type": "mc",
+  "q": "In the Shivashtakam, the name Ardhanarishwara means Shiva has included what within himself?",
+  "a": "The feminine",
+  "w": [
+   "All the oceans",
+   "The nine planets",
+   "The four Vedas"
+  ],
+  "fact": "Isha describes the Shivashtakam as a salutation to Shiva's many attributes, including the one who beats the damaru.",
+  "src": "https://isha.sadhguru.org/mahashivratri/shiva/shiva-ashtakam/",
+  "ev": "ardhanarishwara (the one who has included the feminine as a part of himself)"
+ },
+ {
+  "id": "mn033",
+  "cat": "mn",
+  "lvl": 2,
+  "type": "mc",
+  "q": "The Yogeshwaraya album was offered by Sounds of Isha, Rakesh Chaurasia and which singer?",
+  "a": "Pandit Jasraj",
+  "w": [
+   "Pandit Bhimsen Joshi",
+   "M. S. Subbulakshmi",
+   "Kishori Amonkar"
+  ],
+  "fact": "Yogeshwaraya means the lord of yoga. The album is a musical offering of several renditions of the chant to Adiyogi.",
+  "src": "https://isha.sadhguru.org/mahashivratri/downloads/yogeshwaraya-mahadevaya-album-lyrics/",
+  "ev": "yogeshwaraya - meaning the lord of yoga - is a musical offering to adiyogi by sounds of isha, pandit jasraj and rakesh chaurasia"
+ },
+ {
+  "id": "mn034",
+  "cat": "mn",
+  "lvl": 2,
+  "type": "mc",
+  "q": "Isha released the Yogeshwaraya album as a musical garland for which occasion?",
+  "a": "Guru Purnima",
+  "w": [
+   "Diwali",
+   "Pongal",
+   "Holi"
+  ],
+  "fact": "Guru Purnima marks the day Adiyogi began passing the yogic sciences to the Saptarishis, his first seven disciples.",
+  "src": "https://isha.sadhguru.org/mahashivratri/downloads/yogeshwaraya-mahadevaya-album-lyrics/",
+  "ev": "so this guru purnima, this is our musical garland"
+ },
+ {
+  "id": "mn035",
+  "cat": "mn",
+  "lvl": 3,
+  "type": "mc",
+  "q": "On which instrument does Rakesh Chaurasia play the Yogeshwaraya instrumental?",
+  "a": "Bansuri (flute)",
+  "w": [
+   "Sitar",
+   "Veena",
+   "Tabla"
+  ],
+  "fact": "Pandit Jasraj sang the chant in two raags: Shuddh Nat, a morning raag, and Shankara, a raag best sung at night.",
+  "src": "https://isha.sadhguru.org/mahashivratri/downloads/yogeshwaraya-mahadevaya-album-lyrics/",
+  "ev": "this instrumental rendition of the yogeshwaraya chant is by bansuri maestro rakesh chaurasia"
+ },
+ {
+  "id": "mn036",
+  "cat": "mn",
+  "lvl": 1,
+  "type": "mc",
+  "q": "Isha's Navratri album Triveni takes its name from a word meaning what?",
+  "a": "Three rivers",
+  "w": [
+   "Three mountains",
+   "Three moons",
+   "Three temples"
+  ],
+  "fact": "Triveni celebrates Durga, Lakshmi and Saraswati, the three main aspects of Devi honored during Navratri.",
+  "src": "https://isha.sadhguru.org/en/blog/article/triveni-navratri-offering-sadhguru-sounds-isha",
+  "ev": "triveni or \"three rivers\" celebrates the three predominant aspects of the devi"
+ },
+ {
+  "id": "mn037",
+  "cat": "mn",
+  "lvl": 2,
+  "type": "mc",
+  "q": "On the Triveni album, who chants the verse Bhairavi Prarthana?",
+  "a": "Sadhguru",
+  "w": [
+   "A children's choir",
+   "A temple priest",
+   "A guest film singer"
+  ],
+  "fact": "Isha says Bhairavi Prarthana extols Linga Bhairavi as the one who is blissful, fierce and compassionate.",
+  "src": "https://isha.sadhguru.org/en/blog/article/triveni-navratri-offering-sadhguru-sounds-isha",
+  "ev": "bhairavi prarthana chanted by sadhguru, this verse extols the many qualities of linga bhairavi"
+ },
+ {
+  "id": "mn038",
+  "cat": "mn",
+  "lvl": 1,
+  "type": "mc",
+  "q": "The Maha Mrityunjaya mantra begins by worshipping whom?",
+  "a": "The three-eyed one",
+  "w": [
+   "The thousand-armed one",
+   "The moon-faced one",
+   "The four-headed one"
+  ],
+  "fact": "The meaning given by Isha describes the three-eyed one as fragrant and as the one who nourishes all.",
+  "src": "https://isha.sadhguru.org/mahashivratri/shiva/maha-mrityunjaya-mantra",
+  "ev": "we worship the three-eyed one, who is fragrant and who nourishes all"
+ },
+ {
+  "id": "mn039",
+  "cat": "mn",
+  "lvl": 3,
+  "type": "mc",
+  "q": "The Maha Mrityunjaya mantra asks for freedom from death, like a fruit falling from what?",
+  "a": "Its stem",
+  "w": [
+   "A high wall",
+   "A cloud",
+   "A riverbank"
+  ],
+  "fact": "The mantra's meaning ends with a wish to be liberated from death, from mortality.",
+  "src": "https://isha.sadhguru.org/mahashivratri/shiva/maha-mrityunjaya-mantra",
+  "ev": "like the fruit falls off from the bondage of the stem, may we be liberated from death"
+ },
+ {
+  "id": "mn040",
+  "cat": "mn",
+  "lvl": 2,
+  "type": "tf",
+  "q": "Isha offers a free download of the Maha Mrityunjaya mantra sung by Sounds of Isha.",
+  "a": "true",
+  "fact": "Isha's page also gives the lyrics of the Maha Mrityunjaya mantra in Sanskrit and English.",
+  "src": "https://isha.sadhguru.org/mahashivratri/shiva/maha-mrityunjaya-mantra",
+  "ev": "download a powerful rendition of the maha mrityunjaya mantra by sounds of isha for free"
+ }
+]
