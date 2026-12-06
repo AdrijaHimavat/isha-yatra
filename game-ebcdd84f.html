@@ -1179,6 +1179,279 @@ body.dr-photo #hud > *,body.dr-photo #yWp,body.dr-photo .dr-bub,body.dr-photo #y
 .dr-ko-cols button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.2);cursor:pointer}
 .dr-ko-cols button.on{box-shadow:0 0 0 3px var(--y-accent)}
 @media (prefers-reduced-motion:reduce){.dr-cell.today,.dr-gift{animation:none}}
+/* ===== ⚡ Rapid Fire: a night game-show stage (indigo night + saffron gold) ===== */
+#qz{position:fixed;inset:0;z-index:75;display:flex;justify-content:center;color:#fff6e6;font:500 15px var(--font);overflow:hidden;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(90% 55% at 50% 108%,rgba(255,146,44,.42),rgba(255,146,44,0) 70%),radial-gradient(70% 45% at 50% 30%,rgba(122,92,255,.28),rgba(122,92,255,0) 70%),linear-gradient(180deg,#170f38 0%,#24164f 55%,#341b58 100%)}
+#qz[hidden]{display:none}
+/* the stage behind everything: a slow line mandala, soft rays, floating gold motes */
+#qz .qz-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#qz .qz-bg i{position:absolute;display:block}
+#qz .qz-bg .m{left:50%;top:38%;width:980px;height:980px;margin:-490px 0 0 -490px;border-radius:50%;opacity:.5;
+  background:repeating-conic-gradient(from 0deg,rgba(255,211,92,.09) 0 1.2deg,transparent 1.2deg 11.25deg),repeating-radial-gradient(circle,rgba(255,211,92,.08) 0 1.5px,transparent 1.5px 46px);
+  -webkit-mask:radial-gradient(circle,transparent 0 14%,#000 15% 62%,transparent 63%);mask:radial-gradient(circle,transparent 0 14%,#000 15% 62%,transparent 63%);animation:qzSpin 140s linear infinite}
+#qz .qz-bg .r{left:50%;top:-10%;width:160%;height:90%;margin-left:-80%;opacity:.45;
+  background:conic-gradient(from 160deg at 50% 0%,transparent 0 6deg,rgba(255,200,110,.10) 9deg,transparent 13deg 18deg,rgba(170,140,255,.10) 22deg,transparent 26deg 33deg,rgba(255,200,110,.08) 37deg,transparent 41deg)}
+#qz .qz-bg .f{left:0;right:0;top:0;height:200%;opacity:.8;animation:qzRise 38s linear infinite;
+  background-image:radial-gradient(2px 2px at 12% 8%,#ffd35c,transparent),radial-gradient(1.5px 1.5px at 78% 14%,#fff,transparent),radial-gradient(2.5px 2.5px at 40% 28%,#ffb347,transparent),
+    radial-gradient(1.5px 1.5px at 90% 36%,#ffd35c,transparent),radial-gradient(2px 2px at 22% 44%,#fff,transparent),radial-gradient(1.5px 1.5px at 62% 47%,#ffd35c,transparent),
+    radial-gradient(2px 2px at 8% 58%,#ffb347,transparent),radial-gradient(2.5px 2.5px at 84% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 48% 70%,#ffd35c,transparent),
+    radial-gradient(2px 2px at 30% 82%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 88%,#ffb347,transparent),radial-gradient(2px 2px at 56% 96%,#ffd35c,transparent)}
+@keyframes qzSpin{to{transform:rotate(360deg)}}
+@keyframes qzRise{to{transform:translateY(-50%)}}
+#qz .qz-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+/* the last three seconds: the screen edge glows red and beats */
+#qz .qz-wrap::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 90px 10px rgba(255,40,40,.55);transition:opacity .25s;z-index:5}
+#qz.qz-hot .qz-wrap::after{animation:qzBeat 1s ease-out infinite}
+@keyframes qzBeat{0%{opacity:.95}60%{opacity:.25}100%{opacity:.15}}
+#qz.qz-flash .qz-wrap::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:5;animation:qzFlash .45s ease-out forwards;background:var(--fl,rgba(80,255,160,.22))}
+@keyframes qzFlash{0%{opacity:1}100%{opacity:0}}
+#qz .qz-wrap{position:relative;width:min(560px,100%);height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#qz .qz-top{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 16px 6px}
+#qz .qz-top b{font:800 21px var(--font);letter-spacing:.01em;flex:1;color:#ffd35c;text-shadow:0 0 18px rgba(255,190,60,.55)}
+#qz .qz-hd{font:800 17px var(--font);color:#ffd35c}
+#qz .qz-sc{display:inline-flex;align-items:center;gap:4px;padding:5px 12px 5px 10px;border-radius:999px;background:rgba(255,211,92,.14);box-shadow:inset 0 0 0 1.5px rgba(255,211,92,.45);font-variant-numeric:tabular-nums}
+#qz .qz-sc.bump{animation:qzBump2 .4s ease-out}
+@keyframes qzBump2{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+#qz .qz-x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff6e6;font-size:18px;cursor:pointer;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+#qz .qz-x:hover{background:rgba(255,255,255,.18)}
+#qz .qz-body{position:relative;z-index:2;flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 16px 24px;-webkit-overflow-scrolling:touch}
+#qz button{font-family:inherit}
+#qz :focus-visible{outline:3px solid #ffd35c;outline-offset:2px}
+#qz .qz-lead{margin:4px 0 14px;color:#ddd2f5;line-height:1.45}
+#qz .qz-src,#qz .qz-sub{margin:10px 0;color:#bfb2df;font-size:13px;line-height:1.4}
+#qz .qz-msg{margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.1);color:#fff1d6;box-shadow:inset 0 0 0 1px rgba(255,211,92,.3);line-height:1.4}
+#qz .qz-wait{margin:40px 0;text-align:center;color:#ddd2f5;font-weight:600}
+#qz .qz-h{margin:6px 0 10px;font:800 21px var(--font);color:#fff}
+#qz .qz-h4{margin:18px 0 8px;font:700 15px var(--font);color:#ddd2f5}
+/* topic chips */
+#qz .qz-cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+#qz .qz-chip{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#f3ecff;font-weight:600;font-size:14px;cursor:pointer}
+#qz .qz-chip.on{border-color:color-mix(in srgb,var(--c) 70%,#fff);background:color-mix(in srgb,var(--c) 45%,transparent);color:#fff;box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent)}
+#qz .qz-cats.sm .qz-chip{min-height:36px;font-size:13px;padding:4px 12px}
+/* the three big tiles */
+#qz .qz-big{display:grid;gap:12px}
+#qz .qz-tile{position:relative;overflow:hidden;display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:12px;text-align:start;padding:16px 18px;border:0;border-radius:20px;cursor:pointer;
+  color:#fff;min-height:86px;box-shadow:0 6px 0 rgba(0,0,0,.28),0 12px 26px rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s}
+#qz .qz-tile::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:qzShine 4.5s ease-in-out infinite}
+#qz .t-rooms::after{animation-delay:1.5s}#qz .t-board::after{animation-delay:3s}
+@keyframes qzShine{0%,70%{left:-60%}100%{left:130%}}
+#qz .qz-tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.28),0 6px 14px rgba(0,0,0,.3)}
+#qz .qz-tile .qz-ti{grid-row:1/3;font-size:34px;text-align:center;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+#qz .qz-tile b{font:800 19px var(--font)}
+#qz .qz-tile small{font-size:13.5px;opacity:.92}
+#qz .t-solo{background:linear-gradient(135deg,#ff9a3c,#d9531e)}
+#qz .t-rooms{background:linear-gradient(135deg,#8f66ff,#5434d1)}
+#qz .t-board{background:linear-gradient(135deg,#e9b93a,#a8720f)}
+#qz .qz-pub{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;color:#ddd2f5;font-size:14px;line-height:1.4;cursor:pointer}
+#qz .qz-pub input{width:20px;height:20px;margin:1px 0 0;accent-color:#ff9a3c;flex:none}
+/* buttons */
+#qz .qz-btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+#qz .qz-btn{min-height:46px;padding:10px 18px;border-radius:14px;border:0;background:linear-gradient(180deg,#ff9a3c,#e0621f);color:#fff;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 0 #9c3b0f,0 8px 18px rgba(0,0,0,.3);transition:transform .08s,box-shadow .08s}
+#qz .qz-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #9c3b0f,0 4px 10px rgba(0,0,0,.3)}
+#qz .qz-btn:disabled{opacity:.45;cursor:default;transform:none}
+#qz .qz-btn.ghost{background:rgba(255,255,255,.12);color:#fff6e6;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
+#qz .qz-btn.link{background:none;box-shadow:none;color:#ffd35c;padding:10px 4px;text-decoration:underline;text-underline-offset:3px}
+#qz .qz-btn.wide{width:100%;margin:6px 0}
+#qz .qz-btn.sm{min-height:40px;padding:6px 14px;font-size:14px}
+/* 3 · 2 · 1 · Go */
+#qz .qz-count{height:72%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#qz .qz-cring{position:relative;width:180px;height:180px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(closest-side,#2b1a5e 80%,transparent 82%),conic-gradient(#ffd35c,#ff8a2b,#ff4d6d,#8f66ff,#ffd35c);box-shadow:0 0 50px rgba(255,170,60,.45)}
+#qz .qz-cring::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:4px solid rgba(255,211,92,.8);opacity:0}
+#qz .qz-cring.bump::after{animation:qzWave .7s ease-out}
+@keyframes qzWave{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.9);opacity:0}}
+#qz .qz-count b{font:800 96px var(--font);color:#fff;line-height:1;text-shadow:0 0 24px rgba(255,190,60,.8)}
+#qz .qz-count b.go{font-size:56px;color:#ffd35c}
+#qz .qz-count b.bump{animation:qzBump .5s cubic-bezier(.2,.9,.3,1.4)}
+#qz .qz-count p{color:#ddd2f5;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+@keyframes qzBump{0%{transform:scale(2);opacity:0}100%{transform:scale(1);opacity:1}}
+/* the HUD above a card */
+#qz .qz-meta{display:flex;align-items:center;gap:10px;margin:2px 0 10px;font-weight:800}
+#qz .qz-k{font-size:14px;color:#ddd2f5;min-width:38px;font-variant-numeric:tabular-nums}
+#qz .qz-pips{display:flex;gap:5px;flex:1;min-width:0}
+#qz .qz-pips i{flex:1;max-width:26px;height:8px;border-radius:99px;background:rgba(255,255,255,.16)}
+#qz .qz-pips i.ok{background:#3ddc84;box-shadow:0 0 8px rgba(61,220,132,.6)}
+#qz .qz-pips i.no{background:#ff5a5f}
+#qz .qz-pips i.cur{background:#ffd35c;box-shadow:0 0 10px rgba(255,211,92,.9);animation:qzPip 1s ease-in-out infinite}
+@keyframes qzPip{50%{opacity:.55}}
+#qz .qz-stk{flex:none;padding:3px 10px;border-radius:999px;font-size:15px;color:#fff;background:linear-gradient(180deg,#ff8a2b,#e5402a);box-shadow:0 0 14px rgba(255,110,40,.7)}
+#qz .qz-stk.bump{animation:qzBump2 .45s ease-out}
+#qz .qz-stk.hot{animation:qzFire .6s ease-in-out infinite alternate}
+@keyframes qzFire{to{box-shadow:0 0 22px rgba(255,140,40,1),0 0 4px #ffd35c}}
+/* a card */
+#qz .qz-stack{position:relative;margin:54px 6px 20px;perspective:1000px}
+#qz .qz-card{position:relative;z-index:2;min-height:170px;padding:52px 20px 22px;border-radius:24px;color:#2b1d12;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#fffaf1) 0,#fffaf1 46px);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 60%,#fff),0 18px 44px rgba(0,0,0,.5),0 0 46px color-mix(in srgb,var(--c) 45%,transparent);
+  animation:qzIn .55s cubic-bezier(.2,.9,.3,1.15);display:flex;flex-direction:column;justify-content:center;transform-origin:50% 120%}
+#qz .qz-card.tremble{animation:qzTremble .12s linear infinite}
+@keyframes qzTremble{25%{transform:translate(-2px,1px) rotate(-.4deg)}75%{transform:translate(2px,-1px) rotate(.4deg)}}
+#qz .qz-u1,#qz .qz-u2{position:absolute;left:12px;right:12px;bottom:-9px;height:50px;border-radius:20px;background:color-mix(in srgb,var(--c) 30%,#e9dcc4);box-shadow:0 6px 14px rgba(0,0,0,.3);z-index:1}
+#qz .qz-u2{left:26px;right:26px;bottom:-18px;background:color-mix(in srgb,var(--c) 40%,#cbbba0);z-index:0}
+@keyframes qzIn{0%{transform:translateX(55%) rotateY(-70deg) rotate(6deg) scale(.85);opacity:0}60%{transform:rotateY(8deg);opacity:1}100%{transform:none;opacity:1}}
+body.rtl #qz .qz-card{animation-name:qzInR}
+@keyframes qzInR{0%{transform:translateX(-55%) rotateY(70deg) rotate(-6deg) scale(.85);opacity:0}60%{transform:rotateY(-8deg);opacity:1}100%{transform:none;opacity:1}}
+#qz .qz-cat{align-self:center;margin:0 0 10px;padding:3px 12px;border-radius:999px;background:var(--c);color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;box-shadow:0 3px 10px color-mix(in srgb,var(--c) 45%,transparent)}
+#qz .qz-lv{position:absolute;top:14px;inset-inline-end:16px;font-size:10px;letter-spacing:2px;color:color-mix(in srgb,var(--c) 70%,#2b1d12)}
+#qz .qz-wm{position:absolute;right:10px;bottom:4px;font-size:96px;opacity:.07;pointer-events:none;line-height:1}
+body.rtl #qz .qz-wm{right:auto;left:10px}
+#qz .qz-time{display:none;position:absolute;left:0;right:0;top:0;height:5px;border-radius:24px 24px 0 0;overflow:hidden;background:rgba(43,29,18,.08)}
+#qz .qz-time i{display:block;height:100%;background:linear-gradient(90deg,#ffd35c,#ff8a2b);transform-origin:left center}
+body.rtl #qz .qz-time i{transform-origin:right center}
+#qz .qz-time i.hot{background:linear-gradient(90deg,#ff5a3c,#d8202e)}
+/* the big timer ring sitting on the card's top edge */
+#qz .qz-ring{--p:1;--rc:#ffd35c;position:absolute;left:50%;top:-50px;width:96px;height:96px;margin-left:-48px;border-radius:50%;display:grid;place-items:center;z-index:3;
+  background:radial-gradient(closest-side,#2a1958 77%,transparent 79%),conic-gradient(var(--rc) calc(var(--p)*360deg),rgba(255,255,255,.16) 0);
+  box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 26px color-mix(in srgb,var(--rc) 65%,transparent)}
+#qz .qz-ring b{font:800 40px var(--font);color:#fff;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 12px color-mix(in srgb,var(--rc) 80%,transparent)}
+#qz .qz-ring b.tk{animation:qzTk .35s ease-out}
+@keyframes qzTk{0%{transform:scale(1.45)}100%{transform:scale(1)}}
+#qz .qz-ring.warm{--rc:#ff9a3c}
+#qz .qz-ring.hot{--rc:#ff3d4a;animation:qzHeart 1s ease-in-out infinite}
+@keyframes qzHeart{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1.04)}}
+#qz .qz-ring.done{--rc:#8f84b8}
+#qz .qz-q{margin:4px 0 0;font:800 22px/1.32 var(--font);color:#2b1d12;overflow-wrap:anywhere;position:relative}
+#qz .qz-tfh{margin:10px 0 0;font-size:13.5px;color:#7a6550;font-weight:700}
+#qz .qz-pop{position:absolute;top:-14px;inset-inline-end:14px;padding:5px 12px;border-radius:999px;font:800 15px var(--font);color:#fff;animation:qzPop .35s ease-out;z-index:4}
+#qz .qz-pop.ok{background:#1fa35b;box-shadow:0 0 16px rgba(61,220,132,.8)}#qz .qz-pop.no{background:#d63a3a}#qz .qz-pop.wait{background:#5b4a8a}
+@keyframes qzPop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+/* stamps that slam onto the card: ⚡ Fast! / ⏰ Time's up */
+#qz .qz-stamp{position:absolute;bottom:-22px;inset-inline-end:16px;z-index:4;padding:4px 14px;border-radius:10px;border:3px solid currentColor;font:900 21px var(--font);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;
+  transform:rotate(-7deg);background:#fffaf1;box-shadow:0 6px 16px rgba(0,0,0,.35);animation:qzSlam .4s cubic-bezier(.3,1.6,.5,1) both;pointer-events:none}
+#qz .qz-stamp.fast{color:#e07a00}
+#qz .qz-stamp.time{color:#d63a3a}
+@keyframes qzSlam{0%{transform:rotate(-7deg) scale(2.8);opacity:0}100%{transform:rotate(-7deg) scale(1);opacity:1}}
+/* answers: chunky game-show buttons, one colour each */
+#qz .qz-opts{display:grid;gap:10px}
+@media (min-width:600px){#qz .qz-opts{grid-template-columns:1fr 1fr}}
+#qz .qz-opts.tf{grid-template-columns:1fr 1fr}
+#qz .qz-o{--oc:#b9580c;--od:#7a3606;position:relative;display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 14px;border-radius:16px;border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--oc) 82%,#fff),var(--oc));color:#fff;
+  font-weight:800;font-size:16px;text-align:start;cursor:pointer;box-shadow:0 5px 0 var(--od),0 10px 18px rgba(0,0,0,.3);transition:transform .08s,box-shadow .08s,opacity .25s,filter .25s;animation:qzOpt .4s cubic-bezier(.2,.9,.3,1.3) both}
+#qz .qz-o:nth-child(2){--oc:#6a4be0;--od:#3e279a;animation-delay:.06s}
+#qz .qz-o:nth-child(3){--oc:#11807a;--od:#08504c;animation-delay:.12s}
+#qz .qz-o:nth-child(4){--oc:#c2306a;--od:#7e1a43;animation-delay:.18s}
+#qz .qz-opts.tf .qz-o{--oc:#1b8a4c;--od:#0e5730;justify-content:center;min-height:72px;font-size:19px}
+#qz .qz-opts.tf .qz-o:nth-child(2){--oc:#c4372c;--od:#7f1d16}
+@keyframes qzOpt{0%{transform:translateY(18px) scale(.94);opacity:0}100%{transform:none;opacity:1}}
+#qz .qz-o:not(:disabled):hover{filter:brightness(1.08)}
+#qz .qz-o:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 var(--od),0 4px 10px rgba(0,0,0,.3)}
+#qz .qz-o b{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.22);color:#fff;font-size:15px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+#qz .qz-o span{overflow-wrap:anywhere;line-height:1.3;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+#qz .qz-o:disabled{cursor:default}
+#qz .qz-o.ok:not(#qzX){--oc:#1fa35b;--od:#0d6436;animation:qzWin .6s ease-out;box-shadow:0 5px 0 var(--od),0 0 0 3px #b9ffd6,0 0 30px rgba(61,220,132,.9)}
+#qz .qz-o.ok::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);background-size:250% 100%;animation:qzSweep .8s ease-out}
+@keyframes qzSweep{from{background-position:120% 0}to{background-position:-60% 0}}
+@keyframes qzWin{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
+#qz .qz-o.no:not(#qzX){--oc:#d63a3a;--od:#7f1d1d;animation:qzShake .4s}
+#qz .qz-o.dim{opacity:.35;filter:grayscale(.7)}
+#qz .qz-o.sel{box-shadow:0 5px 0 var(--od),0 0 0 3px #fff,0 0 24px rgba(255,255,255,.6)}
+#qz .qz-o.miss{animation:qzRing 1s ease-out 2}
+@keyframes qzRing{0%{box-shadow:0 5px 0 var(--od),0 0 0 0 rgba(61,220,132,.9)}100%{box-shadow:0 5px 0 var(--od),0 0 0 14px rgba(61,220,132,0)}}
+@keyframes qzShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#qz .qz-fact{margin:16px 0 0;padding:14px 16px;border-radius:18px;background:rgba(20,12,48,.6);color:#f3ecff;box-shadow:inset 0 0 0 1.5px rgba(255,211,92,.45),0 10px 24px rgba(0,0,0,.3);line-height:1.45;animation:qzUp .3s ease-out}
+#qz .qz-fact p{margin:0 0 10px}
+#qz .qz-fact b{color:#ffd35c}
+#qz .qz-fr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#qz .qz-fr a{color:#ffd35c;font-size:13px;font-weight:700}
+#qz .qz-next{position:relative;overflow:hidden;min-height:44px;padding:8px 20px;border:0;border-radius:12px;background:linear-gradient(180deg,#ff9a3c,#e0621f);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #9c3b0f}
+#qz .qz-next i{position:absolute;inset:0;background:rgba(255,255,255,.25);transform:scaleX(0);transform-origin:left center}
+body.rtl #qz .qz-next i{transform-origin:right center}
+#qz .qz-next span{position:relative}
+@keyframes qzUp{0%{transform:translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+/* points that fly from the answer up to the score */
+#qz .qz-fly{position:absolute;z-index:7;pointer-events:none;font:900 26px var(--font);color:#ffd35c;text-shadow:0 0 14px rgba(255,190,60,.9),0 2px 0 #9c3b0f;white-space:nowrap}
+/* the end of a round */
+#qz .qz-end{text-align:center;padding-top:10px}
+#qz .qz-stars{display:flex;justify-content:center;gap:10px;margin:8px 0 2px;font-size:46px;line-height:1}
+#qz .qz-star{color:rgba(255,255,255,.16)}
+#qz .qz-star.on{color:#ffd35c;text-shadow:0 0 18px rgba(255,190,60,.9);animation:qzStar .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+#qz .qz-star:nth-child(2){font-size:60px;transform:translateY(-8px)}
+#qz .qz-star.on:nth-child(2){animation-name:qzStar2}
+@keyframes qzStar{0%{transform:scale(2.6) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes qzStar2{0%{transform:translateY(-8px) scale(2.6) rotate(-30deg);opacity:0}100%{transform:translateY(-8px);opacity:1}}
+#qz .qz-score small{display:block;color:#ddd2f5;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px}
+#qz .qz-score b{display:block;font:900 76px var(--font);color:#ffd35c;line-height:1.05;font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(255,170,50,.7)}
+#qz .qz-line{margin:6px 0;font-weight:700;color:#f3ecff}
+#qz .qz-pb{display:inline-block;margin:8px 0;padding:6px 18px;border-radius:8px;background:linear-gradient(90deg,#ff8a2b,#ff4d6d);color:#fff;font-weight:900;box-shadow:0 0 22px rgba(255,90,90,.6);animation:qzPop .5s ease-out .6s both}
+#qz .qz-coins{margin:4px 0;min-height:1em;font-weight:800;color:#ffd35c}
+#qz .qz-rank{margin:8px 0;color:#ddd2f5;font-size:14px;min-height:1.4em}
+#qz .qz-rank.ok{color:#c9b6ff;font-weight:800}
+#qz .qz-end .qz-btns{justify-content:center}
+/* review */
+#qz .qz-rev{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#qz .qz-rev li{display:flex;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+#qz .qz-rev p{margin:0 0 4px;line-height:1.4}
+#qz .qz-rm{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:#1fa35b}
+#qz .qz-rev li.no .qz-rm{background:#d63a3a}
+#qz .qz-ra{font-size:14px}#qz .qz-ra s{color:#ff9d8f}
+#qz .qz-rf{font-size:13px;color:#cfc3ec}
+#qz .qz-rf a{color:#ffd35c;text-decoration:none;font-weight:700}
+/* the board */
+#qz .qz-tabs{display:flex;gap:6px;padding:4px;border-radius:14px;background:rgba(255,255,255,.08);margin:0 0 8px}
+#qz .qz-tab{flex:1;min-height:40px;border:0;border-radius:10px;background:none;color:#ddd2f5;font-weight:700;cursor:pointer}
+#qz .qz-tab.on{background:#ffd35c;color:#2b1a5e}
+#qz .qz-lb{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+#qz .qz-lb li{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+#qz .qz-lb li.top{background:linear-gradient(90deg,rgba(255,211,92,.28),rgba(255,255,255,.06))}
+#qz .qz-lb li.me{box-shadow:inset 0 0 0 2px #a98bff}
+#qz .qz-rk{width:30px;text-align:center;font-weight:800;color:#ddd2f5;font-size:17px}
+#qz .qz-nm{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#qz .qz-cc{font-size:12.5px;color:#cfc3ec}
+#qz .qz-lb b{font-weight:800;color:#ffd35c;min-width:46px;text-align:end}
+#qz .qz-me{margin:8px 0;font-weight:800;color:#c9b6ff}
+/* rooms */
+#qz .qz-rooms{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#qz .qz-rooms li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 14px;border-radius:14px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+#qz .qz-rooms li span{min-width:0;display:flex;flex-direction:column}
+#qz .qz-rooms li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#qz .qz-rooms li small{color:#cfc3ec;font-size:12.5px}
+#qz .qz-rooms li em{color:#cfc3ec;font-size:13px}
+#qz .qz-pls{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#qz .qz-pls li{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700;max-width:100%}
+#qz .qz-pls li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#qz .qz-pls li.me{box-shadow:inset 0 0 0 2px #ffd35c}
+#qz .qz-pls small{color:#cfc3ec;font-weight:600}
+#qz .qz-cat1{display:inline-block;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 45%,transparent);font-weight:700}
+/* live scores above the card */
+#qz .qz-live{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 10px;padding:2px 16px 4px;scrollbar-width:none}
+#qz .qz-live::-webkit-scrollbar{display:none}
+#qz .qz-lp{flex:none;display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);font-size:13px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#qz .qz-lp b{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#qz .qz-lp em{font-style:normal;font-weight:800;color:#ffd35c}
+#qz .qz-lp i{font-style:normal;font-weight:800;min-width:.6em;color:#cfc3ec}
+#qz .qz-lp.me{box-shadow:inset 0 0 0 2px #ffd35c}
+#qz .qz-lp.ok i{color:#3ddc84}#qz .qz-lp.no i{color:#ff7a7a}
+#qz .qz-lp.gone{opacity:.45}
+/* podium */
+#qz .qz-pod{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:8px;margin:14px 0 8px}
+#qz .qz-pc{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;text-align:center}
+#qz .qz-pc b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+#qz .qz-pc i{font-style:normal;font-weight:800;color:#ffd35c}
+#qz .qz-medal{font-size:34px}
+#qz .qz-ped{width:100%;border-radius:12px 12px 4px 4px;color:#fff;font:800 22px var(--font);display:grid;place-items:center;animation:qzPed .7s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:bottom}
+#qz .qz-pc.p1 .qz-ped{height:110px;background:linear-gradient(#f5cc4f,#c99318);box-shadow:0 0 26px rgba(255,200,60,.6)}
+#qz .qz-pc.p2 .qz-ped{height:80px;background:linear-gradient(#d5dce6,#8f9bab);animation-delay:.15s}
+#qz .qz-pc.p3 .qz-ped{height:60px;background:linear-gradient(#f2b984,#c07a42);animation-delay:.3s}
+@keyframes qzPed{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+#qz .qz-pc.me b{color:#c9b6ff}
+#qz .qz-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#qz .qz-conf span{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:qzFall 2.6s ease-in forwards}
+@keyframes qzFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(105vh) rotate(540deg);opacity:.6}}
+/* the invitation card */
+#qzInv{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + max(170px, 26vh));transform:translateX(-50%);z-index:80;width:min(360px,calc(100vw - 32px));padding:14px 16px;border-radius:18px;
+  background:linear-gradient(180deg,#2c1b5e,#1b1440);color:#fff6e6;box-shadow:0 0 0 1.5px rgba(255,211,92,.5),0 12px 30px rgba(0,0,0,.35);font:500 15px var(--font);animation:qzUp .3s ease-out}
+#qzInv[hidden]{display:none}
+#qzInv p{margin:0 0 10px;font-weight:700;line-height:1.35}
+#qzInv div{display:flex;gap:8px}
+#qzInv .qz-btn{min-height:42px;padding:6px 16px;border-radius:12px;border:0;background:linear-gradient(180deg,#ff9a3c,#e0621f);color:#fff;font-weight:800;cursor:pointer;font-family:inherit}
+#qzInv .qz-btn.ghost{background:rgba(255,255,255,.14);color:#fff6e6}
+/* the invite button in the people list */
+#chatPeople .qzi{border:0;background:none;cursor:pointer;font-size:15px;padding:2px 4px}
+#chatPeople .qzi:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:reduce){
+  #qz .qz-bg .m,#qz .qz-bg .f,#qz .qz-tile::after,#qz .qz-card,#qz .qz-card.tremble,#qz .qz-o,#qz .qz-o.ok,#qz .qz-o.ok::after,#qz .qz-o.no,#qz .qz-o.miss,#qz .qz-ring.hot,#qz .qz-ring b.tk,#qz .qz-stamp,
+  #qz .qz-fact,#qz .qz-pop,#qz .qz-count b.bump,#qz .qz-cring.bump::after,#qz .qz-pips i.cur,#qz .qz-stk.hot,#qz .qz-stk.bump,#qz .qz-sc.bump,#qz .qz-star.on,#qz .qz-pb,#qz .qz-ped,#qzInv{animation:none}
+  #qz.qz-hot .qz-wrap::after{animation:none;opacity:.5}#qz.qz-flash .qz-wrap::before{display:none}#qz .qz-conf{display:none}}
 </style>
 
 <div id="app"></div>
@@ -1366,7 +1639,7 @@ const $ = s => document.querySelector(s);
    Release builds ship one language at a time: the loader (index.html) fetches the player's language pack
    and passes it in window.__I18N_PRE (block index → strings) with window.__I18N_L; other languages are
    fetched on demand from window.__I18N_FILES when the player switches. Dev builds (--inline) embed all. */
-const BUILD = '1a04dbcc';
+const BUILD = 'ebcdd84f';
 /* ---------- errors: report them, keep the game running ---------- */
 const ERRS = {n: 0, seen: new Set()};
 function reportErr(e, where){
@@ -3596,7 +3869,8 @@ const Net = {
       .on('broadcast', {event: 'st'}, m => this.cloudState(m && m.payload))
       .on('broadcast', {event: 'chat'}, m => this.cloudChat(m && m.payload))
       .on('broadcast', {event: 'x'}, m => Priv.onX(m && m.payload))
-      .on('broadcast', {event: 'ak'}, m => window.__akRecv && __akRecv(m && m.payload));
+      .on('broadcast', {event: 'ak'}, m => window.__akRecv && __akRecv(m && m.payload))
+      .on('broadcast', {event: 'qz'}, m => window.__qzRecv && __qzRecv(m && m.payload));
     await new Promise((res, rej) => { const to = setTimeout(() => rej('timeout'), 15000);
       ch.subscribe(st => { if (st === 'SUBSCRIBED') { clearTimeout(to); res(); if (this.mode === 'cloud' && this.cl && this.cl.ch === ch && this.state !== 'live') this.cloudBack(); } else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') { clearTimeout(to); if (this.mode === 'cloud' && this.cl && this.cl.ch === ch) this.cloudLost(); rej(st); } }); });
     this.mode = 'cloud'; this.state = 'live'; this.since = performance.now();
@@ -3735,12 +4009,13 @@ function renderLog(){
 }
 function renderPeople(){
   const el = $('#chatPeople'); if (!el) return;
-  const sig = Net.state + '|' + (save.name || '') + '|' + lang + '|' + Voice.ok() + '|' + !!Voice.peer + '|' + [...Net.remotes.values()].map(r => r.id + ':' + r.name + ':' + !!Priv.peerKey(r.id) + ':' + (Priv.unread.get(r.id) || 0) + ':' + MUTED.has(r.name)).join(',');
+  const sig = Net.state + '|' + (save.name || '') + '|' + lang + '|' + Voice.ok() + '|' + !!Voice.peer + '|' + [...Net.remotes.values()].map(r => r.id + ':' + r.name + ':' + !!Priv.peerKey(r.id) + ':' + (Priv.unread.get(r.id) || 0) + ':' + MUTED.has(r.name)).join(',') + '|' + (window.__qzSig ? __qzSig() : '');
   if (el.dataset.sig === sig) return; el.dataset.sig = sig; el.textContent = '';
   if (Net.state !== 'live') return;
   const me = document.createElement('span'); me.className = 'me'; me.textContent = (save.name || 'Pilgrim') + ' · ' + tr('You'); el.appendChild(me);
   for (const r of Net.remotes.values()) { const s = document.createElement('span'); const mu = MUTED.has(r.name); s.textContent = (mu ? '🔇 ' : '🟢 ') + r.name; if (mu) s.classList.add('muted');
     { const b = document.createElement('button'); b.type = 'button'; b.className = 'mute'; b.dataset.mute = r.name; b.textContent = mu ? '🔈' : '🔇'; b.title = tr(mu ? 'Unmute' : 'Mute'); b.setAttribute('aria-label', b.title + ' ' + r.name); s.appendChild(b); }
+    if (!mu && window.__qzInv) { const q = __qzInv(r.id); if (q) { const b = document.createElement('button'); b.type = 'button'; b.className = 'qzi'; b.dataset.qzinv = r.id; b.textContent = '⚡'; b.title = tr(q === 2 ? 'Invited' : 'Invite to Rapid Fire'); b.setAttribute('aria-label', b.title + ' ' + r.name); b.disabled = q === 2; s.appendChild(b); } }
     if (Net.mode && Priv.peerKey(r.id)) { s.className = 'pp'; const u = Priv.unread.get(r.id);
       if (u) { const i = document.createElement('i'); i.textContent = u; s.appendChild(i); }
       const d = document.createElement('button'); d.type = 'button'; d.dataset.dm = r.id; d.textContent = '💬'; d.title = tr('Private chat'); d.setAttribute('aria-label', d.title); s.appendChild(d);
@@ -3984,7 +4259,7 @@ $('#voiceAccept').addEventListener('click', () => Voice.accept());
 $('#voiceDecline').addEventListener('click', () => Voice.decline());
 $('#voiceHang').addEventListener('click', () => Voice.hang());
 $('#voiceMute').addEventListener('click', () => Voice.toggleMute());
-$('#chatPeople').addEventListener('click', e => { const mb = e.target.closest('[data-mute]'); if (mb) { const n = mb.dataset.mute; if (MUTED.has(n)) MUTED.delete(n); else MUTED.add(n); save.muted = [...MUTED].slice(-60); persist(); renderPeople(); renderLog(); return; } const b = e.target.closest('[data-dm],[data-call]'); if (!b) return; if (b.dataset.dm) Priv.openDm(b.dataset.dm); else Voice.call(b.dataset.call); });
+$('#chatPeople').addEventListener('click', e => { const qb = e.target.closest('[data-qzinv]'); if (qb) { if (window.__qzInvite) __qzInvite(qb.dataset.qzinv); return; } const mb = e.target.closest('[data-mute]'); if (mb) { const n = mb.dataset.mute; if (MUTED.has(n)) MUTED.delete(n); else MUTED.add(n); save.muted = [...MUTED].slice(-60); persist(); renderPeople(); renderLog(); return; } const b = e.target.closest('[data-dm],[data-call]'); if (!b) return; if (b.dataset.dm) Priv.openDm(b.dataset.dm); else Voice.call(b.dataset.call); });
 addEventListener('beforeunload', () => { if (Voice.peer) Voice.hang(); });
 
 
@@ -4656,7 +4931,7 @@ function safeHook(name, f, a, b){
   }
 }
 const SCENE_HIDDEN = new Set(); window.__hideScene = (why, on) => { if (on) SCENE_HIDDEN.add(why); else SCENE_HIDDEN.delete(why); };
-const COVER_FULL = '#lfs:not([hidden]),.mg-book:not([hidden]),.mg-end:not([hidden]),.vyr:not([hidden]),#vySleep:not([hidden]),#jr:not([hidden])';
+const COVER_FULL = '#lfs:not([hidden]),.mg-book:not([hidden]),.mg-end:not([hidden]),.vyr:not([hidden]),#vySleep:not([hidden]),#jr:not([hidden]),#qz:not([hidden])';
 const COVER_SOFT = '.hub-back:not([hidden]),#akPan:not([hidden]),#saPan:not([hidden]),#tohPan:not([hidden]),.vyb-back:not([hidden]),#photoBox:not([hidden]),#donateBox:not([hidden]),#tzBox:not([hidden]),#askBox:not([hidden]),#infoBox:not([hidden]),#gpBox:not([hidden]),#dressBox:not([hidden]),#vyShop:not([hidden]),#vyIntro:not([hidden])';
 const COVER = {mode: 0, next: 0, last: 0};
 function coverCheck(){   // real time, so slow devices pause just as quickly
@@ -4666,7 +4941,7 @@ function coverCheck(){   // real time, so slow devices pause just as quickly
   for (const el of document.querySelectorAll(COVER_SOFT)) if (shown(el)) { COVER.mode = 1; return; }
 }
 const netUpd = (a, b) => Net.update(a, b);
-const TICKS = [['vy', '__vyTick'], ['jr', '__jrTick'], ['lv', '__lvTick'], ['sa', '__saTick'], ['toh', '__tohTick'], ['ak', '__akTick'], ['mg', '__mgTick'], ['vyfix', '__vyfixTick'], ['hub', '__hubTick'], ['yatra', '__yatraTick'], ['drops', '__dropsTick']];
+const TICKS = [['vy', '__vyTick'], ['jr', '__jrTick'], ['lv', '__lvTick'], ['sa', '__saTick'], ['toh', '__tohTick'], ['ak', '__akTick'], ['mg', '__mgTick'], ['vyfix', '__vyfixTick'], ['hub', '__hubTick'], ['yatra', '__yatraTick'], ['drops', '__dropsTick'], ['quiz', '__qzTick']];
 function frame(){
   requestAnimationFrame(frame);
   try { frameBody(); } catch (e) { reportErr(e, 'frame'); try { renderer.render(scene, camera); } catch (_) {} }
@@ -8118,10 +8393,10 @@ const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStor
 TABS.push({label: 'Late for Sadhana?', game: 'lfs'});
 const CATS = [['sacred', '🛕', S('Sacred')], ['ashram', '🏡', S('Ashram')], ['play', '🎮', S('Play')]];
 const CAT_OF = {Adiyogi: 'sacred', Dhyanalinga: 'sacred', Bhairavi: 'sacred', Nandi: 'sacred', Suryakund: 'sacred', Chandrakund: 'sacred', 'Naga Shrine': 'sacred', Kalabhairava: 'sacred',
-  'Akshaya Kitchen': 'play', 'Social Hub': 'play', 'Late for Sadhana?': 'play', 'Velliangiri Yatra': 'play', 'Bullock cart': 'play'};
+  'Akshaya Kitchen': 'play', 'Social Hub': 'play', 'Late for Sadhana?': 'play', 'Velliangiri Yatra': 'play', 'Bullock cart': 'play', 'Rapid Fire': 'play'};
 const ICON = {Adiyogi: '🔱', Dhyanalinga: '🕉️', Bhairavi: '🔥', Nandi: '🐂', Suryakund: '☀️', Chandrakund: '🌙', 'Naga Shrine': '🐍', Kalabhairava: '🪔', Entrance: '🚪', 'Upa Yoga Hall': '🧘',
   'Bhiksha Hall': '🍛', Gaushala: '🐄', 'Kalari Ground': '🥋', 'Save Soil Farm': '🌱', 'Tree of Humanity': '🌳', 'Mango Garden': '🥭', 'Akshaya Kitchen': '🍲', 'Social Hub': '📱',
-  'Late for Sadhana?': '⏰', 'Velliangiri Yatra': '⛰️', 'Bullock cart': '🛞'};
+  'Late for Sadhana?': '⏰', 'Velliangiri Yatra': '⛰️', 'Bullock cart': '🛞', 'Rapid Fire': '⚡'};
 const PM = {cat: null};
 const tabsEl = $('#tabs'); tabsEl.classList.add('pm');
 renderTabs = function(){
@@ -8136,7 +8411,7 @@ const pmClose = () => { if (PM.cat) { PM.cat = null; renderTabs(); } };
 tabsEl.addEventListener('click', e => {
   const c = e.target.closest('[data-cat]'); if (c) { e.stopPropagation(); PM.cat = c.dataset.cat === 'close' || PM.cat === c.dataset.cat ? null : c.dataset.cat; renderTabs(); const f = tabsEl.querySelector('.pm-tile:not([hidden])'); f && f.focus({preventScroll: true}); return; }
   const b = e.target.closest('[data-tab]'); if (!b) return; const t = TABS[+b.dataset.tab];
-  if (t && t.game) { e.stopPropagation(); pmClose(); return LFS.open(); }
+  if (t && t.game) { e.stopPropagation(); pmClose(); if (t.game === 'lfs') return LFS.open(); const g = window.__games && __games[t.game]; return g && g(); }
   setTimeout(pmClose, 0); }, true);
 document.addEventListener('pointerdown', e => { if (PM.cat && !e.target.closest('#tabs')) pmClose(); }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && PM.cat) pmClose(); });
@@ -9630,6 +9905,494 @@ window.__drops = {DROPS, isOpen, localDate, dayIdx, talkTo, pickTalker, lineFor,
       ...PILS.map(d => ['home:' + d.id, d.home.x, d.home.z]), ...PILS.filter(d => d.item).map(d => ['item:' + d.id, d.item.x, d.item.z])]
     .map(([n, x, z]) => { const v = new THREE.Vector3(x, 0, z); resolve(v, .4); return {n, x, z, rx: +v.x.toFixed(2), rz: +v.z.toFixed(2), hit: colliders.filter(c => Math.hypot(c.x - x, c.z - z) < c.r + .4).map(c => [+c.x.toFixed(2), +c.z.toFixed(2), +c.r.toFixed(2)]), moved: +Math.hypot(v.x - x, v.z - z).toFixed(2), pool: inPool(v), dome: inDome(v), zone: zoneOf(v)}; }),
   setDate: d => { window.__dropDate = d; DAY = localDate(); dayAt = performance.now(); cardDone = false; secT = 0; }};
+})();
+/* ================= ⚡ Rapid Fire: question cards about Isha — play alone, in a live room, and see the week's top players ================= */
+(() => { const T = __I18NB(20); for (const l in T) { I18N[l] = I18N[l] || {}; Object.assign(I18N[l], T[l]); } })();
+(() => {
+const S = k => k;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const PACKS = {"en":"/quiz/en.14fc7fb1.json","hi":"/quiz/hi.ac2c1680.json","bn":"/quiz/bn.b9e76951.json","mr":"/quiz/mr.91c14ec4.json","gu":"/quiz/gu.a203cdaa.json","pa":"/quiz/pa.8cf27ae6.json","ta":"/quiz/ta.66df6a3c.json","te":"/quiz/te.3064ab55.json","kn":"/quiz/kn.e9b6cfad.json","ml":"/quiz/ml.3110f74c.json","ur":"/quiz/ur.8f0f7e59.json","ne":"/quiz/ne.07116492.json","vi":"/quiz/vi.5f417171.json","id":"/quiz/id.92e2fee0.json","th":"/quiz/th.4ecb351c.json","zh":"/quiz/zh.70acda4f.json","ja":"/quiz/ja.1261edde.json","ko":"/quiz/ko.f9406ff2.json","ru":"/quiz/ru.0e6b322b.json","uk":"/quiz/uk.a4a1d818.json","pl":"/quiz/pl.509769a8.json","de":"/quiz/de.ad9abf50.json","nl":"/quiz/nl.bd50ed21.json","fr":"/quiz/fr.b837f199.json","es":"/quiz/es.67b4e0d7.json","pt":"/quiz/pt.56dc13df.json","it":"/quiz/it.92783afb.json","tr":"/quiz/tr.488173a8.json","ar":"/quiz/ar.7af6215f.json","fa":"/quiz/fa.cffe0628.json","sa":"/quiz/sa.b7a071ad.json"};          // build.py puts a {lang: '/quiz/<lang>.<hash>.json'} map here
+const QT = 15000, N = 10, REVEAL = 4500, ROOM_REVEAL = 4000, MAXP = 8, SRC_OK = /^https:\/\/isha\.sadhguru\.org\//;
+const CATS = [['all', '✨', S('All topics'), '#d9822b'], ['pr', '🧘', S('Practices & programs'), '#e0862f'], ['mn', '🕉️', S('Mantras & chants'), '#7a5cd6'],
+  ['sb', '🌅', S('Sandhya & chakras'), '#23887f'], ['pl', '🛕', S('Places & festivals'), '#c0453a']];
+const CAT = Object.fromEntries(CATS.map(c => [c[0], c]));
+// the same formula runs on the server (quiz_submit), which recomputes every round
+const pts = (ms, st) => 100 + Math.floor(50*(QT - Math.max(400, ms))/QT) + Math.min(50, 10*(st - 1));
+const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0)/4294967296; };
+const shuffle = (a, r) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r()*(i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const myName = () => cleanTxt(save.name || '', 14) || 'Pilgrim';
+const now_ = () => performance.now();
+
+/* ---------- the question bank: one small pack per language, fetched only when Rapid Fire opens ---------- */
+let BANK = null, BANK_L = '', loading = null;
+const packUrl = l => (PACKS && typeof PACKS === 'object') ? (PACKS[l] || PACKS.en || null) : null;
+async function getPack(l){ const u = packUrl(l); if (!u) throw new Error('no quiz pack'); const r = await fetch(u, {cache: 'force-cache'}); if (!r.ok) throw new Error('quiz pack ' + r.status); return r.json(); }
+function parse(d){ const m = new Map(); for (const e of d.q) { const [id, lvl, type, q, a, w, fact, ui] = e; const src = d.u[ui]; m.set(id, {id, cat: id.slice(0, 2), lvl, type, q, a, w: w || [], fact, src: SRC_OK.test(src || '') ? src : 'https://isha.sadhguru.org/'}); } return m; }
+function loadBank(){ const l = lang; if (BANK && BANK_L === l) return Promise.resolve(BANK);
+  if (loading && loading.l === l) return loading.p;
+  const p = getPack(l).catch(e => l === 'en' ? Promise.reject(e) : getPack('en')).then(d => { BANK = parse(d); BANK_L = l; return BANK; });
+  loading = {l, p}; p.catch(() => {}).then(() => { if (loading && loading.p === p) loading = null; }); return p; }
+// ten cards: four easy, four medium, two hard (in that order), questions you haven't seen lately first
+function pick(cat, seed, avoid){ const r = rng(seed), all = [...BANK.values()].filter(q => cat === 'all' || q.cat === cat), fresh = q => avoid && avoid.has(q.id) ? 0 : 1, out = [];
+  [[1, 4], [2, 4], [3, 2]].forEach(([l, n]) => out.push(...shuffle(all.filter(q => q.lvl === l), r).sort((a, b) => fresh(b) - fresh(a)).slice(0, n)));
+  if (out.length < N) out.push(...shuffle(all.filter(q => !out.includes(q)), r).slice(0, N - out.length));
+  return out.slice(0, N).map(q => q.id); }
+function opts(q, seed, k){ if (!q) return {o: ['…'], c: -1};
+  if (q.type === 'tf') return {o: [tr('True'), tr('False')], c: q.a === 'true' ? 0 : 1, tf: true};
+  const o = shuffle([q.a, ...q.w], rng(seed + k*7919)); return {o, c: o.indexOf(q.a)}; }
+const answerText = q => q.type === 'tf' ? tr(q.a === 'true' ? 'True' : 'False') : q.a;
+
+/* ---------- the overlay ---------- */
+const ov = document.createElement('div'); ov.id = 'qz'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'qzT');
+ov.innerHTML = '<div class="qz-bg" aria-hidden="true"><i class="r"></i><i class="m"></i><i class="f"></i></div><canvas class="qz-fx" aria-hidden="true"></canvas>'
+  + '<div class="qz-wrap"><header class="qz-top"><b id="qzT">⚡ Rapid Fire</b><span class="qz-hd" id="qzHd"></span><button type="button" class="qz-x" data-q="close">✕</button></header><main class="qz-body" id="qzB" aria-live="polite"></main></div>';
+document.body.appendChild(ov);
+const body = ov.querySelector('#qzB'), hd = ov.querySelector('#qzHd'), xBtn = ov.querySelector('.qz-x');
+const calm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } };
+const fmt = n => String(Math.round(n));
+/* ---------- effects: sparks and confetti on one small canvas, points that fly to the score, numbers that count up ---------- */
+const FX = {cv: ov.querySelector('.qz-fx'), ps: [], w: 0, h: 0, dirty: false};
+FX.g = FX.cv.getContext('2d');
+function fxSize(){ const w = ov.clientWidth, h = ov.clientHeight, d = Math.min(2, window.devicePixelRatio || 1);
+  if (w !== FX.w || h !== FX.h) { FX.w = w; FX.h = h; FX.cv.width = Math.round(w*d); FX.cv.height = Math.round(h*d); FX.g.setTransform(d, 0, 0, d, 0, 0); } }
+const SPARK = ['#ffd35c', '#ffb347', '#fff3c4', '#ff8a2b', '#7be0a5'], CONF = ['#ffd35c', '#ff7a59', '#7be0a5', '#a98bff', '#3ec6ff', '#ff4d6d'];
+function burst(el, n){ if (calm() || !el) return; fxSize(); const r = el.getBoundingClientRect(), o = ov.getBoundingClientRect(), x = r.left + r.width/2 - o.left, y = r.top + r.height/2 - o.top;
+  for (let i = 0; i < n; i++) { const a = Math.random()*Math.PI*2, v = 160 + Math.random()*340;
+    FX.ps.push({x: x + (Math.random() - .5)*r.width*.6, y, vx: Math.cos(a)*v, vy: Math.sin(a)*v - 220, g: 640, life: 0, max: .6 + Math.random()*.6, s: 2 + Math.random()*3.5, c: SPARK[i % SPARK.length], r: 0, sp: 0, k: i % 3 ? 0 : 2}); } }
+function confetti(n){ if (calm()) return; fxSize();
+  for (let i = 0; i < n; i++) FX.ps.push({x: Math.random()*FX.w, y: -20 - Math.random()*FX.h*.5, vx: (Math.random() - .5)*80, vy: 120 + Math.random()*160, g: 60, life: 0, max: 3.2 + Math.random(), s: 4 + Math.random()*3, c: CONF[i % CONF.length], r: Math.random()*6, sp: (Math.random() - .5)*10, k: 1}); }
+function fxStep(dt){ const g = FX.g; if (!FX.ps.length) { if (FX.dirty) { g.clearRect(0, 0, FX.w, FX.h); FX.dirty = false; } return; }
+  const s = dt/1000; g.clearRect(0, 0, FX.w, FX.h); FX.dirty = true; FX.ps = FX.ps.filter(p => (p.life += s) < p.max);
+  for (const p of FX.ps) { p.vy += p.g*s; p.vx *= .985; p.x += p.vx*s; p.y += p.vy*s; p.r += p.sp*s; g.globalAlpha = Math.max(0, 1 - Math.pow(p.life/p.max, 2)); g.fillStyle = p.c;
+    if (p.k === 1) { g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillRect(-p.s, -p.s*.45, p.s*2, p.s*.9); g.restore(); }
+    else if (p.k === 2) { g.beginPath(); for (let j = 0; j < 8; j++) { const a = j*Math.PI/4, rr = j % 2 ? p.s*.45 : p.s*1.6; g.lineTo(p.x + Math.cos(a)*rr, p.y + Math.sin(a)*rr); } g.fill(); }
+    else { g.beginPath(); g.arc(p.x, p.y, p.s, 0, 7); g.fill(); } }
+  g.globalAlpha = 1; }
+function flyPts(from, txt){ const sc = ov.querySelector('#qzSc'); if (!from || !sc || calm()) return;
+  const a = from.getBoundingClientRect(), b = sc.getBoundingClientRect(), o = ov.getBoundingClientRect(), el = document.createElement('span');
+  const x0 = a.left + a.width/2 - o.left, y0 = a.top + a.height/2 - o.top, dx = b.left + b.width/2 - o.left - x0, dy = b.top + b.height/2 - o.top - y0;
+  el.className = 'qz-fly'; el.dir = 'ltr'; el.textContent = txt; el.style.left = x0 + 'px'; el.style.top = y0 + 'px'; ov.appendChild(el);
+  const an = el.animate([{transform: 'translate(-50%,-50%) scale(.5)', opacity: 0}, {transform: 'translate(-50%,-120%) scale(1.6)', opacity: 1, offset: .3}, {transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.6)`, opacity: .9}],
+    {duration: 950, easing: 'cubic-bezier(.5,0,.3,1)'});
+  an.onfinish = () => { el.remove(); sc.classList.remove('bump'); void sc.offsetWidth; sc.classList.add('bump'); }; }
+const bumpEl = (el, cls) => { if (!el) return; el.classList.remove(cls || 'bump'); void el.offsetWidth; el.classList.add(cls || 'bump'); };
+function flash(col){ if (calm()) return; ov.style.setProperty('--fl', col); ov.classList.remove('qz-flash'); void ov.offsetWidth; ov.classList.add('qz-flash'); }
+const ivEl = document.createElement('div'); ivEl.id = 'qzInv'; ivEl.hidden = true; ivEl.setAttribute('role', 'alertdialog'); document.body.appendChild(ivEl);
+const ST = {view: '', cat: CAT[save.qzCat] ? save.qzCat : 'all', mode: 'solo', ids: [], seed: 0, k: -1, el: 0, phase: '', sel: -1, ans: [], sc: 0, scShown: 0, st: 0, best: 0, cr: 0, op: null, revT: 0, cd: null, tick: -1, raf: 0, last: 0, scope: 'week', res: null, msg: '', cu: null};
+const setHd = h => { hd.innerHTML = h || ''; ov.classList.remove('qz-hot'); };
+const btn = (q, label, cls, extra) => `<button type="button" class="qz-btn${cls ? ' ' + cls : ''}" data-q="${q}"${extra || ''}>${label}</button>`;
+
+function open(view){ if (ov.hidden) { ov.hidden = false; document.body.classList.add('qz-on'); window.__qzOn = true; try { Sound.init(); Sound.hush('quiz', true); } catch (_) {}
+    ST.last = 0; cancelAnimationFrame(ST.raf); ST.raf = requestAnimationFrame(loop); }
+  xBtn.setAttribute('aria-label', tr('Close')); ov.querySelector('#qzT').textContent = tr('⚡ Rapid Fire'); ov.dir = document.body.classList.contains('rtl') ? 'rtl' : 'ltr';
+  loadBank().catch(() => {});
+  if (view === 'board') vBoard('week'); else if (view === 'rooms') vRooms(); else if (RM.phase === 'off') vHome();
+  setTimeout(() => { const f = body.querySelector('button:not([disabled])'); f && f.focus({preventScroll: true}); }, 30); }
+function close(){ if (RM.phase !== 'off') leaveRoom(); ST.view = ''; ST.phase = ''; ST.cu = null; FX.ps = []; fxStep(0); ov.classList.remove('qz-hot', 'qz-flash'); ov.hidden = true; document.body.classList.remove('qz-on'); window.__qzOn = false;
+  cancelAnimationFrame(ST.raf); try { Sound.hush('quiz', false); } catch (_) {} refreshUI(); }
+function back(){ if (ST.view === 'home' || ST.view === '') return close();
+  if (RM.phase !== 'off') { leaveRoom(); return vRooms(); }
+  vHome(); }
+
+/* ---------- home ---------- */
+function vHome(msg){ ST.view = 'home'; ST.phase = ''; setHd('');
+  const best = save.qzBest || 0;
+  body.innerHTML = `<p class="qz-lead">${esc(tr('Question cards about Isha: practices, mantras, sandhya and sacred places. 10 cards, 15 seconds each.'))}</p>
+  <div class="qz-cats" role="radiogroup" aria-label="${esc(tr('Topic'))}">${CATS.map(c => `<button type="button" class="qz-chip${ST.cat === c[0] ? ' on' : ''}" role="radio" aria-checked="${ST.cat === c[0]}" data-cat="${c[0]}" style="--c:${c[3]}"><span aria-hidden="true">${c[1]}</span> ${esc(tr(c[2]))}</button>`).join('')}</div>
+  <div class="qz-big">
+    <button type="button" class="qz-tile t-solo" data-q="solo"><span class="qz-ti" aria-hidden="true">🎯</span><b>${esc(tr('Play alone'))}</b><small>${esc(best ? tr('Your best: {n}', {n: best}) : tr('10 quick cards'))}</small></button>
+    <button type="button" class="qz-tile t-rooms" data-q="rooms"><span class="qz-ti" aria-hidden="true">👥</span><b>${esc(tr('Play together'))}</b><small>${esc(tr('Live rooms with other pilgrims'))}</small></button>
+    <button type="button" class="qz-tile t-board" data-q="board"><span class="qz-ti" aria-hidden="true">🏆</span><b>${esc(tr('Top of the week'))}</b><small>${esc(tr('A new board every Monday'))}</small></button>
+  </div>
+  <label class="qz-pub"><input type="checkbox" id="qzPub"${save.qzPublic === false ? '' : ' checked'}> <span>${esc(tr('Show my name ({name}) on the weekly board', {name: myName()}))}</span></label>
+  ${msg ? `<p class="qz-msg" role="status">${esc(msg)}</p>` : ''}
+  <p class="qz-src">${esc(tr('Every question comes from isha.sadhguru.org. A fan-made game, not affiliated with Isha Foundation.'))}</p>`; }
+
+/* ---------- solo ---------- */
+function resetRound(){ ST.k = -1; ST.sc = 0; ST.scShown = 0; ST.st = 0; ST.best = 0; ST.cr = 0; ST.ans = []; ST.res = null; }
+async function startSolo(){ if (RM.phase !== 'off') leaveRoom();
+  body.innerHTML = `<p class="qz-wait">${esc(tr('Shuffling the cards…'))}</p>`;
+  try { await loadBank(); } catch (_) { return vHome(tr('Couldn’t load the questions. Check your connection and try again.')); }
+  if (ov.hidden) return;
+  ST.mode = 'solo'; ST.seed = (Math.random()*2147483647) | 0; ST.ids = pick(ST.cat, ST.seed, new Set(save.qzSeen || [])); resetRound();
+  vCount(() => { ST.k = 0; vCard(); }); }
+function vCount(cb){ ST.view = 'count'; ST.phase = ''; setHd('');
+  body.innerHTML = `<div class="qz-count"><div class="qz-cring"><b id="qzCd" class="bump">3</b></div><p>${esc(tr('Get ready…'))}</p></div>`; ST.cd = {t: 0, n: 3, cb}; beep(0);
+  bumpEl(body.querySelector('.qz-cring')); }
+function beep(n){ try { Sound.tone(n ? 880 : 660, n ? 880 : 660, .09, .07, 'triangle'); } catch (_) {} }
+
+function vCard(){ ST.view = 'card'; const id = ST.ids[ST.k], q = BANK && BANK.get(id), c = CAT[q ? q.cat : 'all'];
+  ST.op = ST.mode === 'room' ? RM.op(ST.k) : opts(q, ST.seed, ST.k); ST.sel = -1; ST.phase = 'ask'; ST.el = 0; ST.tick = -1; ST.revT = 0;
+  ov.classList.remove('qz-hot'); setHd(`<span class="qz-sc" id="qzSc">⚡ <span id="qzScN">${fmt(ST.scShown)}</span></span>`);
+  const past = ST.mode === 'room' ? RM.mine : ST.ans;
+  const pips = Array.from({length: N}, (_, j) => `<i class="${j < ST.k ? (past[j] && past[j].ok ? 'ok' : 'no') : j === ST.k ? 'cur' : ''}"></i>`).join('');
+  body.innerHTML = `${ST.mode === 'room' ? '<div class="qz-live" id="qzLive"></div>' : ''}
+  <div class="qz-meta"><span class="qz-k">${ST.k + 1}/${N}</span><span class="qz-pips" aria-hidden="true">${pips}</span><span class="qz-stk${ST.st > 2 ? ' hot' : ''}" id="qzStk"${ST.st > 1 ? '' : ' hidden'}>🔥×${ST.st}</span></div>
+  <div class="qz-stack"><div class="qz-u2" aria-hidden="true" style="--c:${c[3]}"></div><div class="qz-u1" aria-hidden="true" style="--c:${c[3]}"></div>
+    <div class="qz-card" id="qzCard" style="--c:${c[3]}"><div class="qz-time" aria-hidden="true"><i id="qzTm"></i></div>
+      <div class="qz-ring" id="qzRing" aria-hidden="true"><b id="qzSec">${QT/1000}</b></div>
+      <span class="qz-lv" title="${esc(tr('Level {n}', {n: q ? q.lvl : 1}))}">${q ? '●'.repeat(q.lvl) + '○'.repeat(3 - q.lvl) : ''}</span><span class="qz-wm" aria-hidden="true">${c[1]}</span>
+      <span class="qz-cat"><span aria-hidden="true">${c[1]}</span> ${esc(tr(c[2]))}</span>
+      <p class="qz-q" dir="auto" id="qzQ">${esc(q ? q.q : '…')}</p>${q && q.type === 'tf' ? `<p class="qz-tfh">${esc(tr('True or false?'))}</p>` : ''}<span class="qz-pop" id="qzPop" dir="auto" hidden></span></div></div>
+  <div class="qz-opts${ST.op.tf ? ' tf' : ''}" role="group" aria-labelledby="qzQ">${ST.op.o.map((o, i) => `<button type="button" class="qz-o" data-o="${i}"><b aria-hidden="true">${ST.op.tf ? (i ? '✗' : '✓') : 'ABCD'[i]}</b><span dir="auto">${esc(o)}</span></button>`).join('')}</div>
+  <div class="qz-fact" id="qzF" hidden></div>`;
+  if (ST.mode === 'room') liveStrip();
+  try { Sound.tone(260, 820, .14, .02, 'sine'); } catch (_) {}
+  const f = body.querySelector('.qz-o'); f && f.focus({preventScroll: true}); }
+function answer(i){ if (ST.view !== 'card' || ST.phase !== 'ask' || !ST.op || i >= ST.op.o.length) return;
+  const ms = Math.round(Math.min(QT, ST.el));
+  if (ST.mode === 'room') return roomAnswer(i, ms);
+  const ok = i === ST.op.c; ST.sel = i; ST.st = ok ? ST.st + 1 : 0; const p = ok ? pts(ms, ST.st) : 0; ST.sc += p; if (ok) ST.cr++; ST.best = Math.max(ST.best, ST.st);
+  ST.ans.push({q: ST.ids[ST.k], ok, ms: ok ? ms : null, sel: i}); reveal(ok, p, false); }
+function timeUp(){ if (ST.phase !== 'ask') return;
+  if (ST.mode === 'room') return roomAnswer(-1, QT);
+  ST.sel = -1; ST.st = 0; ST.ans.push({q: ST.ids[ST.k], ok: false, ms: null, sel: -1}); reveal(false, 0, true); }
+function reveal(ok, p, timeout){ ST.phase = 'rev'; ST.revT = 0; const q = BANK && BANK.get(ST.ids[ST.k]);
+  body.querySelectorAll('.qz-o').forEach(b => { const i = +b.dataset.o; b.disabled = true; if (i === ST.op.c) b.classList.add('ok'); else if (i === ST.sel) b.classList.add('no'); else b.classList.add('dim'); });
+  const pop = body.querySelector('#qzPop'); if (pop) { pop.hidden = false; pop.className = 'qz-pop ' + (ok ? 'ok' : 'no'); pop.textContent = ok ? '+' + p : timeout ? tr('Time’s up') : tr('Not quite'); }
+  ov.classList.remove('qz-hot'); const ring = body.querySelector('#qzRing'), card = body.querySelector('#qzCard'); if (ring) ring.className = 'qz-ring done'; if (card) card.classList.remove('tremble');
+  const sk = body.querySelector('#qzStk'); if (sk) { sk.hidden = ST.st < 2; sk.textContent = '🔥×' + ST.st; sk.classList.toggle('hot', ST.st > 2); if (ok && ST.st > 1) bumpEl(sk); }
+  const me = ST.mode === 'room' ? (RM.mine[ST.k] || {}) : ST.ans[ST.ans.length - 1] || {}, fast = ok && me.ms != null && me.ms < 3000;
+  if (card && (timeout || fast)) { const s = document.createElement('span'); s.className = 'qz-stamp ' + (timeout ? 'time' : 'fast'); s.textContent = timeout ? '⏰ ' + tr('Time’s up') : '⚡ ' + tr('Fast!'); card.appendChild(s); }
+  const pip = body.querySelector('.qz-pips i.cur'); if (pip) pip.className = ok ? 'ok' : 'no';
+  const good = body.querySelector('.qz-o.ok');
+  if (ok) { burst(good, 46); flyPts(good, '+' + p); flash('rgba(80,255,160,.16)'); }
+  else { flash('rgba(255,60,60,.18)'); if (good) good.classList.add('miss'); }
+  try { if (ok) { const u = 1 + .06*Math.min(6, ST.st - 1); Sound.tone(660*u, 990*u, .14, .1, 'triangle'); Sound.tone(990*u, 1320*u, .16, .08, 'triangle', .1); if (ST.st > 2) Sound.tone(1320*u, 1760*u, .14, .06, 'triangle', .2); }
+    else if (timeout) { Sound.tone(392, 196, .5, .09, 'triangle'); } else Sound.tone(300, 190, .22, .08, 'triangle'); } catch (_) {}
+  const f = body.querySelector('#qzF'); if (f && q) { f.hidden = false;
+    f.innerHTML = `<p><b>💡 ${esc(tr('Did you know?'))}</b> <span dir="auto">${esc(q.fact)}</span></p><div class="qz-fr"><a href="${esc(q.src)}" target="_blank" rel="noopener">${esc(tr('Source'))}: isha.sadhguru.org ↗</a>${ST.mode === 'solo' ? `<button type="button" class="qz-next" data-q="next"><i id="qzNb"></i><span>${esc(ST.k < N - 1 ? tr('Next') : tr('See my score'))} ›</span></button>` : ''}</div>`;
+    const nb = f.querySelector('.qz-next'); nb && nb.focus({preventScroll: true}); } }
+function next(){ if (ST.mode !== 'solo' || ST.phase !== 'rev') return; if (ST.k < N - 1) { ST.k++; vCard(); } else endSolo(); }
+
+function rewardRound(cr){ const today = new Date().toISOString().slice(0, 10), d = (save.qzDay && save.qzDay.d === today) ? save.qzDay : {d: today, c: 0};
+  const give = Math.max(0, Math.min(cr, 10, 40 - d.c)); d.c += give; save.qzDay = d; save.qzN = (save.qzN || 0) + 1;
+  const Y = window.__yatra; if (Y && Y.stamp) try { Y.stamp('b-curious'); } catch (_) {}
+  if (window.__YE) __YE('quizDone', {n: cr});
+  if (give) addCoins(give); else persist(); return {give, capped: d.c >= 40}; }
+function endSolo(){ ST.view = 'end'; ST.phase = ''; setHd('');
+  const pb = ST.sc > (save.qzBest || 0); if (pb) save.qzBest = ST.sc;
+  const seen = (save.qzSeen || []).filter(x => !ST.ids.includes(x)); save.qzSeen = seen.concat(ST.ids).slice(-60);
+  const rw = rewardRound(ST.cr);
+  const stars = ST.cr >= 9 ? 3 : ST.cr >= 7 ? 2 : ST.cr >= 4 ? 1 : 0;
+  body.innerHTML = `<div class="qz-end"><div class="qz-stars" aria-hidden="true">${[0, 1, 2].map(i => `<span class="qz-star${i < stars ? ' on' : ''}" style="--d:${(.35 + i*.3).toFixed(2)}s">★</span>`).join('')}</div>
+    <div class="qz-score"><small>${esc(tr('Your score'))}</small><b data-v="${ST.sc}">${calm() ? ST.sc : 0}</b></div>
+    <p class="qz-line">${esc(tr('{c} of 10 correct · best streak {s}', {c: ST.cr, s: ST.best}))}</p>
+    ${pb ? `<p class="qz-pb">🎉 ${esc(tr('New personal best!'))}</p>` : ''}
+    <p class="qz-coins">${rw.give ? '+' + rw.give + ' 🪙' : rw.capped ? esc(tr('Today’s coins from Rapid Fire are all collected. Play for fun!')) : ''}</p>
+    <p class="qz-rank" id="qzRank" role="status">${esc(save.qzPublic === false ? tr('Your name is hidden from the weekly board. You can change this on the first page.') : tr('Saving to this week’s board…'))}</p>
+    <div class="qz-btns">${btn('solo', '🔁 ' + esc(tr('Play again')))}${btn('review', '📖 ' + esc(tr('Review answers')), 'ghost')}${btn('board', '🏆 ' + esc(tr('Top of the week')), 'ghost')}</div>
+    ${btn('home', '‹ ' + esc(tr('Back')), 'link')}</div>`;
+  ST.review = ST.ans.map(a => Object.assign({}, a)); ST.reviewSeed = ST.seed;
+  ST.cu = calm() ? null : {el: body.querySelector('.qz-score b'), to: ST.sc, t: 0, dur: 1300};
+  if (stars >= 2 || pb) setTimeout(() => { if (ST.view === 'end') confetti(90); }, 900);
+  [0, 1, 2].slice(0, stars).forEach(i => setTimeout(() => { if (ST.view === 'end') try { Sound.tone(784 + i*196, 1046 + i*262, .16, .07, 'triangle'); } catch (_) {} }, 350 + i*300));
+  submit('solo', ST.ans).then(showRank); try { Sound.bell(784, .1); } catch (_) {} body.querySelector('.qz-btn').focus({preventScroll: true}); }
+async function submit(mode, ans){ if (save.qzPublic === false) return {skip: 1};
+  const r = await RPC('quiz_submit', {p_dev: devId, p_name: myName(), p_mode: mode, p_ans: ans.map(a => ({q: a.q, ok: !!a.ok, ms: a.ok ? Math.max(400, Math.min(QT, a.ms | 0)) : null}))});
+  if (r && r.ok) BD.t = 0; return r || {error: 'net'}; }
+function showRank(r){ ST.res = r; const el = body.querySelector('#qzRank'); if (!el || !r || r.skip) return;
+  el.textContent = r.ok ? tr('This week: #{r} · your best {b}', {r: r.rank, b: r.best})
+    : r.error === 'name' ? tr('This name can’t be shown on the board. Try another name in the settings.')
+    : r.error === 'too_fast' ? tr('Rounds are saved at most once every 30 seconds.')
+    : r.error === 'limit' ? tr('That’s today’s limit for the board. See you tomorrow!')
+    : tr('Couldn’t reach the board right now.');
+  el.classList.toggle('ok', !!r.ok); }
+function vReview(){ ST.view = 'review'; setHd(''); const a = ST.review || [];
+  body.innerHTML = `<h3 class="qz-h">${esc(tr('Your answers'))}</h3><ol class="qz-rev">${a.map((x, k) => { const q = BANK && BANK.get(x.q); if (!q) return '';
+      const op = opts(q, ST.reviewSeed, k), yours = x.sel >= 0 ? op.o[x.sel] : null;
+      return `<li class="${x.ok ? 'ok' : 'no'}"><span class="qz-rm" aria-label="${esc(tr(x.ok ? 'Correct' : 'Not quite'))}">${x.ok ? '✓' : '✗'}</span><div><p dir="auto">${esc(q.q)}</p>
+        <p class="qz-ra">✅ <b dir="auto">${esc(answerText(q))}</b>${!x.ok && yours ? ` · <s dir="auto">${esc(yours)}</s>` : ''}</p><p class="qz-rf" dir="auto">${esc(q.fact)} <a href="${esc(q.src)}" target="_blank" rel="noopener">↗</a></p></div></li>`; }).join('')}</ol>
+    <div class="qz-btns">${btn('solo', '🔁 ' + esc(tr('Play again')))}${btn('home', '‹ ' + esc(tr('Back')), 'ghost')}</div>`; }
+
+/* ---------- top of the week ---------- */
+const BD = {t: 0, rows: null, lang: '', tex: null};
+const medal = i => ['🥇', '🥈', '🥉'][i] || String(i + 1);
+function untilTxt(iso){ const ms = Date.parse(iso) - Date.now(); if (!(ms > 0)) return ''; const d = Math.floor(ms/86400000), h = Math.floor(ms % 86400000/3600000), m = Math.floor(ms % 3600000/60000);
+  return d ? tr('{d} d {h} h', {d, h}) : h ? tr('{h} h {m} min', {h, m}) : tr('{m} min', {m: Math.max(1, m)}); }
+async function vBoard(scope){ ST.view = 'board'; ST.scope = scope === 'last' ? 'last' : 'week'; setHd('');
+  const tabs = `<div class="qz-tabs" role="tablist">${[['week', S('This week')], ['last', S('Last week')]].map(([k, l]) => `<button type="button" role="tab" aria-selected="${ST.scope === k}" class="qz-tab${ST.scope === k ? ' on' : ''}" data-scope="${k}">${esc(tr(l))}</button>`).join('')}</div>`;
+  body.innerHTML = `<h3 class="qz-h">🏆 ${esc(tr('Top of the week'))}</h3>${tabs}<p class="qz-wait">${esc(tr('Loading…'))}</p>`;
+  const r = await RPC('quiz_board', {p_scope: ST.scope, p_limit: 20, p_dev: devId});
+  if (ST.view !== 'board') return;
+  if (!r || !Array.isArray(r.rows)) { body.innerHTML = `<h3 class="qz-h">🏆 ${esc(tr('Top of the week'))}</h3>${tabs}<p class="qz-msg">${esc(tr('Couldn’t reach the board right now.'))}</p>${btn('home', '‹ ' + esc(tr('Back')), 'ghost')}`; return; }
+  if (ST.scope === 'week') { BD.rows = r.rows.slice(0, 5); BD.t = now_(); drawBoard(); }
+  const me = r.me && r.me.rank ? r.me : null, left = ST.scope === 'week' && r.reset ? untilTxt(r.reset) : '';
+  const rows = r.rows.map((x, i) => `<li class="${i < 3 ? 'top t' + i : ''}${me && me.rank === i + 1 ? ' me' : ''}"><span class="qz-rk">${medal(i)}</span><span class="qz-nm" dir="auto">${esc(x.name)}</span><span class="qz-cc">${esc(tr('{c}/10', {c: x.correct}))}</span><b>${x.score}</b></li>`).join('');
+  body.innerHTML = `<h3 class="qz-h">🏆 ${esc(tr('Top of the week'))}</h3>${tabs}
+    <p class="qz-sub">${esc((r.players || 0) === 1 ? tr('1 player') : tr('{n} players', {n: r.players || 0}))}${left ? ' · ' + esc(tr('New board in {t}', {t: left})) : ''}</p>
+    ${rows ? `<ol class="qz-lb">${rows}</ol>` : `<p class="qz-msg">${esc(ST.scope === 'week' ? tr('No scores yet this week. Be the first!') : tr('No scores last week.'))}</p>`}
+    ${me ? `<p class="qz-me">${esc(tr('You: #{r} · best {b}', {r: me.rank, b: me.best}))}</p>` : ''}
+    <div class="qz-btns">${btn('solo', '🎯 ' + esc(tr('Play alone')))}${btn('home', '‹ ' + esc(tr('Back')), 'ghost')}</div>`; }
+
+/* ---------- live rooms over the lobby channel (event "qz"); the host keeps time, everyone scores the same way ---------- */
+const RM = {id: '', host: '', amHost: false, phase: 'off', pl: new Map(), ids: [], seed: 0, cat: 'all', k: -1, t0: 0, qAt: 0, revK: -1, nextAt: 0, mine: [], joinT: 0, adT: 0, miss: 0, inv: new Map(), ops: [], timer: 0, msg: '',
+  op(k){ if (!this.ops[k]) this.ops[k] = opts(BANK && BANK.get(this.ids[k]), this.seed, k); return this.ops[k]; }};
+const ADS = new Map(), RL = new Map(), INVR = new Map();
+const live = () => Net.mode === 'cloud' && Net.state === 'live' && !!(Net.cl && Net.cl.ch);
+const meId = () => (Net.cl && Net.cl.id) || '';
+const nameOf = id => id === meId() ? myName() : cleanTxt(((Net.remotes.get(id) || {}).name) || '', 14);
+const pl0 = () => ({sc: 0, cr: 0, st: 0, shown: 0, a: {}, gone: false});
+const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => 'abcdefghijkmnpqrstuvwxyz23456789'[b % 32]).join('');
+function send(p){ if (!live()) return false; p.i = meId(); try { Net.cl.ch.send({type: 'broadcast', event: 'qz', payload: p}).catch(() => {}); } catch (_) { return false; } return true; }
+function bc(p){ p.r = RM.id; send(p); recv(Object.assign({}, p, {i: meId()}), true); }   // broadcasts don't echo back to the sender, so apply our own message here too
+function rate(id){ const t = now_(), e = RL.get(id) || [0, t]; if (t - e[1] > 5000) { e[0] = 0; e[1] = t; } e[0]++; RL.set(id, e); return e[0] <= 40; }
+window.__qzRecv = p => { try { recv(p, false); } catch (e) { reportErr(e, 'qz:recv'); } };
+function recv(p, local){
+  if (!p || typeof p !== 'object' || typeof p.t !== 'string') return;
+  const from = p.i; if (typeof from !== 'string' || !/^[a-z0-9]{4,16}$/.test(from)) return;
+  if (!local && (from === meId() || !Net.remotes.has(from) || !rate(from))) return;
+  const r = typeof p.r === 'string' && /^[a-z0-9]{6}$/.test(p.r) ? p.r : ''; if (!r) return;
+  switch (p.t) {
+    case 'ad': if (!local) { ADS.set(r, {host: from, n: Math.max(1, Math.min(MAXP, p.n | 0)), c: CAT[p.c] ? p.c : 'all', p: p.p === 'play' ? 'play' : 'lobby', ts: now_()}); if (ST.view === 'rooms') roomsSoon(); } return;
+    case 'iv': if (!local && p.to === meId()) gotInvite(from, r, p); return;
+    case 'jn': if (!local && RM.amHost && r === RM.id) hostJoin(from); return;
+    case 'no': if (!local && p.to === meId() && RM.phase === 'joining' && r === RM.id) joinFail(p.why); return;
+  }
+  if (r !== RM.id || RM.phase === 'off') return;
+  const isHost = from === RM.host;
+  switch (p.t) {
+    case 'lv': if (isHost && !RM.amHost) hostGone(); else if (RM.amHost && !local) dropPlayer(from); return;
+    case 'rs': if (isHost) gotRoster(p); return;
+    case 'go': if (isHost) gotGo(p); return;
+    case 'q': if (isHost) gotQ(p.k | 0); return;
+    case 'an': gotAns(from, p); return;
+    case 'rv': if (isHost) gotRev(p.k | 0); return;
+    case 'en': if (isHost) gotEnd(p); return;
+    case 'lb': if (isHost) gotLobby(); return;
+  }
+}
+function startTimer(){ clearInterval(RM.timer); RM.timer = setInterval(() => { try { roomTick(now_()); } catch (e) { reportErr(e, 'qz:room'); } }, 200); }
+function resetRM(){ clearInterval(RM.timer); Object.assign(RM, {id: '', host: '', amHost: false, phase: 'off', pl: new Map(), ids: [], seed: 0, k: -1, t0: 0, qAt: 0, revK: -1, nextAt: 0, mine: [], joinT: 0, adT: 0, miss: 0, ops: [], timer: 0}); RM.inv.clear(); try { renderPeople(); } catch (_) {} }
+function leaveRoom(){ if (RM.phase !== 'off' && RM.id) { if (RM.amHost) ADS.delete(RM.id); send({t: 'lv', r: RM.id}); } resetRM(); }
+async function createRoom(){ if (!live()) return vRooms(); leaveRoom();
+  body.innerHTML = `<p class="qz-wait">${esc(tr('Opening a room…'))}</p>`;
+  try { await loadBank(); } catch (_) { return vRooms(tr('Couldn’t load the questions. Check your connection and try again.')); }
+  RM.id = rid(); RM.host = meId(); RM.amHost = true; RM.phase = 'lobby'; RM.cat = ST.cat; RM.pl = new Map([[meId(), pl0()]]); RM.adT = 0;
+  startTimer(); vLobby(); try { renderPeople(); } catch (_) {} }
+async function joinRoom(r, host){ if (!live() || !Net.remotes.has(host)) return vRooms(tr('Couldn’t join that room.'));
+  leaveRoom(); body.innerHTML = `<p class="qz-wait">${esc(tr('Joining…'))}</p>`;
+  try { await loadBank(); } catch (_) { return vRooms(tr('Couldn’t load the questions. Check your connection and try again.')); }
+  RM.id = r; RM.host = host; RM.amHost = false; RM.phase = 'joining'; RM.joinT = now_(); RM.pl = new Map(); startTimer();
+  send({t: 'jn', r}); vLobby(); }
+function joinFail(why){ resetRM(); vRooms(why === 'full' ? tr('That room is full.') : why === 'started' ? tr('That room is already playing. Try again in a minute.') : tr('Couldn’t join that room.')); }
+function bcRoster(){ bc({t: 'rs', p: RM.phase === 'play' ? 'play' : 'lobby', c: RM.cat, pl: [...RM.pl.keys()].filter(id => !RM.pl.get(id).gone)}); }
+function hostJoin(from){ const n = nameOf(from);
+  if (RM.pl.has(from) && !RM.pl.get(from).gone) return bcRoster();
+  if (RM.phase !== 'lobby') return void send({t: 'no', r: RM.id, to: from, why: 'started'});
+  if (RM.pl.size >= MAXP || !n || MUTED.has(n)) return void send({t: 'no', r: RM.id, to: from, why: 'full'});
+  RM.pl.set(from, pl0()); RM.inv.delete(from); bcRoster(); try { Sound.pop(); } catch (_) {} try { renderPeople(); } catch (_) {} }
+function dropPlayer(id){ const p = RM.pl.get(id); if (!p) return; if (RM.phase === 'lobby') RM.pl.delete(id); else p.gone = true; bcRoster(); try { renderPeople(); } catch (_) {} }
+function gotRoster(p){ if (!Array.isArray(p.pl)) return; const ids = p.pl.filter(id => typeof id === 'string' && /^[a-z0-9]{4,16}$/.test(id)).slice(0, MAXP);
+  if (!RM.amHost) { if (!ids.includes(meId())) { if (RM.phase !== 'joining') { resetRM(); vRooms(tr('You’re no longer in that room.')); } return; }
+    const old = RM.pl; RM.pl = new Map(ids.map(id => [id, old.get(id) || pl0()])); old.forEach((v, id) => { if (!RM.pl.has(id) && RM.phase === 'play') { v.gone = true; RM.pl.set(id, v); } });
+    RM.cat = CAT[p.c] ? p.c : 'all'; if (RM.phase === 'joining') { RM.phase = 'lobby'; try { Sound.pop(); } catch (_) {} } }
+  if (ST.view === 'lobby') vLobby(); else if (ST.view === 'card') liveStrip(); }
+function hostStart(){ if (!RM.amHost || RM.phase !== 'lobby' || [...RM.pl.values()].filter(p => !p.gone).length < 2) return;
+  const seed = (Math.random()*2147483647) | 0; bc({t: 'go', s: seed, q: pick(RM.cat, seed), c: RM.cat}); RM.qAt = now_() + 3300; }
+function gotGo(p){ if (!Array.isArray(p.q) || p.q.length !== N || !p.q.every(x => typeof x === 'string' && /^[a-z]{2}\d{3}$/.test(x))) return;
+  RM.ids = p.q.slice(); RM.seed = p.s | 0; RM.cat = CAT[p.c] ? p.c : 'all'; RM.ops = []; RM.k = -1; RM.revK = -1; RM.nextAt = 0; RM.mine = [];
+  RM.pl.forEach(v => Object.assign(v, {sc: 0, cr: 0, st: 0, shown: 0, a: {}})); RM.phase = 'play';
+  if (ov.hidden) open(); ST.mode = 'room'; ST.ids = RM.ids; ST.seed = RM.seed; resetRound(); vCount(null); }
+function gotQ(k){ if (RM.phase !== 'play' || k < 0 || k >= N || k <= RM.k) return;
+  for (let j = 0; j < k; j++) if (!RM.mine[j]) RM.mine[j] = {q: RM.ids[j], ok: false, ms: null, sel: -1};
+  RM.k = k; RM.t0 = now_(); RM.qAt = 0; ST.k = k; ST.cd = null; vCard(); }
+function roomAnswer(i, ms){ if (ST.phase !== 'ask') return; ST.phase = 'wait'; ST.sel = i;
+  body.querySelectorAll('.qz-o').forEach(b => { b.disabled = true; if (+b.dataset.o === i) b.classList.add('sel'); });
+  const pop = body.querySelector('#qzPop'); if (pop) { pop.hidden = false; pop.className = 'qz-pop wait'; pop.textContent = i < 0 ? tr('Time’s up') : tr('Locked in'); }
+  bc({t: 'an', k: RM.k, o: i, ms}); }
+function gotAns(from, p){ const k = p.k | 0, pl = RM.pl.get(from); if (RM.phase !== 'play' || k !== RM.k || !pl || pl.a[k]) return;
+  const o = Math.max(-1, Math.min(3, p.o | 0)), ms = Math.max(0, Math.min(QT, p.ms | 0)), ok = o >= 0 && o === RM.op(k).c;
+  pl.st = ok ? pl.st + 1 : 0; pl.sc += ok ? pts(ms, pl.st) : 0; if (ok) pl.cr++; pl.a[k] = {o, ok, ms};
+  if (from === meId()) RM.mine[k] = {q: RM.ids[k], ok, ms: ok ? ms : null, sel: o};
+  if (ST.view === 'card') liveStrip(); }
+function gotRev(k){ if (RM.phase !== 'play' || k < 0 || k >= N) return;
+  if (k > RM.k) { RM.k = k; ST.k = k; vCard(); }
+  if (k !== RM.k || ST.phase === 'rev') return;
+  const me = RM.pl.get(meId()); if (!RM.mine[k]) RM.mine[k] = {q: RM.ids[k], ok: false, ms: null, sel: -1};
+  RM.pl.forEach(v => { v.shown = v.sc; });
+  const mine = RM.mine[k]; ST.sc = me ? me.sc : 0; ST.st = me ? me.st : 0; ST.cr = me ? me.cr : 0; ST.sel = mine.sel; ST.best = Math.max(ST.best, ST.st);
+  const a = me && me.a[k], p = a && a.ok ? pts(a.ms, me.st) : 0;
+  reveal(!!(a && a.ok), p, !a || a.o < 0); liveStrip(true); }
+function gotEnd(p){ if (RM.phase !== 'play') return;
+  if (Array.isArray(p.sc)) p.sc.forEach(e => { if (Array.isArray(e) && RM.pl.has(e[0])) { const v = RM.pl.get(e[0]); v.sc = v.shown = Math.max(0, Math.min(2000, e[1] | 0)); v.cr = Math.max(0, Math.min(N, e[2] | 0)); } });
+  finishRoom(''); }
+function finishRoom(note){ for (let j = 0; j < N; j++) if (!RM.mine[j]) RM.mine[j] = {q: RM.ids[j], ok: false, ms: null, sel: -1};
+  RM.pl.forEach(v => { v.shown = v.sc; });   // a round cut short mid-card still counts the answers already given, as the board will
+  RM.phase = RM.amHost ? 'lobby' : 'end'; if (!RM.amHost && note) RM.phase = 'off';
+  const me = RM.pl.get(meId()) || pl0(), rw = rewardRound(me.cr);
+  ST.review = RM.mine.map(a => Object.assign({}, a)); ST.reviewSeed = RM.seed; ST.mode = 'room'; ST.res = null;
+  vPodium(note, rw); submit('room', RM.mine).then(showRank); }
+function gotLobby(){ if (RM.amHost) return; RM.phase = 'lobby'; RM.pl.forEach(v => Object.assign(v, {sc: 0, cr: 0, st: 0, shown: 0, a: {}})); if (!ov.hidden) vLobby(); }
+function hostGone(){ if (RM.phase === 'play') { RM.pl.delete(RM.host); finishRoom(tr('The host left, so the round ended here.')); resetRM(); }
+  else if (RM.phase === 'end') resetRM();   // stay on the podium; its button now leads back to the rooms list
+  else { resetRM(); if (!ov.hidden) vRooms(tr('The host closed the room.')); } }
+function roomTick(t){
+  if (RM.phase === 'joining' && t - RM.joinT > 7000) return joinFail('timeout');
+  if (!live()) { if (RM.phase === 'play' && !RM.amHost) { RM.pl.delete(RM.host); finishRoom(tr('The connection dropped, so the round ended here.')); resetRM(); } else if (RM.phase !== 'off') { resetRM(); if (!ov.hidden) vRooms(); } return; }
+  if (!RM.amHost) { if (RM.phase === 'off' || RM.phase === 'end') return; if (!Net.remotes.has(RM.host)) { if (!RM.miss) RM.miss = t; else if (t - RM.miss > 6000) hostGone(); } else RM.miss = 0; return; }
+  if (t - RM.adT > 4000) { RM.adT = t; send({t: 'ad', r: RM.id, n: [...RM.pl.values()].filter(p => !p.gone).length, c: RM.cat, p: RM.phase === 'play' ? 'play' : 'lobby'}); }
+  for (const [id, p] of RM.pl) if (id !== meId() && !p.gone && !Net.remotes.has(id)) dropPlayer(id);
+  if (RM.phase !== 'play') return;
+  if (RM.qAt && t >= RM.qAt) { RM.qAt = 0; bc({t: 'q', k: RM.k + 1}); return; }
+  if (RM.k >= 0 && RM.revK !== RM.k && !RM.nextAt) { const act = [...RM.pl.values()].filter(p => !p.gone);
+    if (act.every(p => p.a[RM.k]) || t - RM.t0 > QT + 900) { RM.revK = RM.k; bc({t: 'rv', k: RM.k}); RM.nextAt = t + ROOM_REVEAL; } }
+  if (RM.nextAt && t >= RM.nextAt) { RM.nextAt = 0; if (RM.k < N - 1) bc({t: 'q', k: RM.k + 1}); else bc({t: 'en', sc: [...RM.pl].map(([id, p]) => [id, p.sc, p.cr])}); } }
+function liveStrip(rev){ const el = body.querySelector('#qzLive'); if (!el) return; const k = RM.k;
+  const rows = [...RM.pl].map(([id, p]) => ({id, p, n: nameOf(id) || '…'})).sort((a, b) => b.p.shown - a.p.shown);
+  el.innerHTML = rows.map(({id, p, n}) => { const a = p.a[k], done = !!a, mark = (rev || ST.phase === 'rev') && done ? (a.ok ? '✓' : '✗') : (rev || ST.phase === 'rev') ? '✗' : done ? '•' : '';
+    return `<span class="qz-lp${id === meId() ? ' me' : ''}${p.gone ? ' gone' : ''}${mark === '✓' ? ' ok' : mark === '✗' ? ' no' : ''}"><i aria-hidden="true">${mark}</i><b dir="auto">${esc(n)}</b><em>${p.shown}</em></span>`; }).join(''); }
+let roomsT = 0;
+function roomsSoon(){ if (now_() - roomsT > 900) { roomsT = now_(); vRooms(ST.msg); } }
+function vRooms(msg){ ST.view = 'rooms'; ST.msg = msg || ''; setHd(''); roomsT = now_();
+  if (!live()) { body.innerHTML = `<h3 class="qz-h">👥 ${esc(tr('Play together'))}</h3><p class="qz-msg">${esc(msg || tr('Group play isn’t available right now. Play alone, or try again in a moment.'))}</p>
+    <div class="qz-btns">${btn('solo', '🎯 ' + esc(tr('Play alone')))}${btn('home', '‹ ' + esc(tr('Back')), 'ghost')}</div>`; return; }
+  const t = now_(), list = [...ADS].filter(([, a]) => t - a.ts < 10000 && Net.remotes.has(a.host));
+  body.innerHTML = `<h3 class="qz-h">👥 ${esc(tr('Play together'))}</h3><p class="qz-lead">${esc(tr('Everyone gets the same card at the same moment. Fastest right answers win.'))}</p>
+    ${msg ? `<p class="qz-msg" role="status">${esc(msg)}</p>` : ''}
+    ${btn('create', '➕ ' + esc(tr('Create a room')), 'wide')}
+    <h4 class="qz-h4">${esc(tr('Open rooms'))}</h4>
+    ${list.length ? `<ul class="qz-rooms">${list.map(([r, a]) => { const c = CAT[a.c]; return `<li><span><b dir="auto">${esc(tr('{name}’s room', {name: nameOf(a.host)}))}</b><small>${c[1]} ${esc(tr(c[2]))} · 👥 ${a.n}/${MAXP}</small></span>${a.p === 'play' ? `<em>${esc(tr('Playing…'))}</em>` : `<button type="button" class="qz-btn sm" data-join="${r}" data-host="${esc(a.host)}">${esc(tr('Join'))}</button>`}</li>`; }).join('')}</ul>`
+      : `<p class="qz-sub">${esc(tr('No open rooms right now. Create one and invite people!'))}</p>`}
+    ${btn('home', '‹ ' + esc(tr('Back')), 'link')}`; }
+function vLobby(){ ST.view = 'lobby'; setHd('');
+  if (RM.phase === 'joining') { body.innerHTML = `<p class="qz-wait">${esc(tr('Joining…'))}</p>${btn('leave', esc(tr('Cancel')), 'ghost')}`; return; }
+  const c = CAT[RM.cat], ids = [...RM.pl.keys()], n = ids.length, others = RM.amHost ? [...Net.remotes.values()].filter(r => !RM.pl.has(r.id) && !MUTED.has(r.name)).slice(0, 30) : [];
+  body.innerHTML = `<h3 class="qz-h">⚡ ${esc(RM.amHost ? tr('Your room') : tr('{name}’s room', {name: nameOf(RM.host)}))}</h3>
+    <ul class="qz-pls">${ids.map(id => `<li${id === meId() ? ' class="me"' : ''}><span aria-hidden="true">${id === RM.host ? '👑' : '🟢'}</span><b dir="auto">${esc(nameOf(id) || '…')}</b>${id === meId() ? `<small>${esc(tr('You'))}</small>` : ''}</li>`).join('')}</ul>
+    <p class="qz-sub">👥 ${n}/${MAXP}</p>
+    ${RM.amHost ? `<div class="qz-cats sm" role="radiogroup" aria-label="${esc(tr('Topic'))}">${CATS.map(x => `<button type="button" class="qz-chip${RM.cat === x[0] ? ' on' : ''}" role="radio" aria-checked="${RM.cat === x[0]}" data-rcat="${x[0]}" style="--c:${x[3]}"><span aria-hidden="true">${x[1]}</span> ${esc(tr(x[2]))}</button>`).join('')}</div>`
+      : `<p class="qz-cat1" style="--c:${c[3]}">${c[1]} ${esc(tr(c[2]))}</p>`}
+    ${RM.amHost ? `${btn('start', '▶ ' + esc(tr('Start the round')), 'wide', n < 2 ? ' disabled' : '')}${n < 2 ? `<p class="qz-sub">${esc(tr('Waiting for at least one more player…'))}</p>` : ''}
+      <h4 class="qz-h4">${esc(tr('Invite pilgrims who are online'))}</h4>
+      ${others.length ? `<ul class="qz-rooms">${others.map(r => { const q = window.__qzInv(r.id); return `<li><span><b dir="auto">${esc(cleanTxt(r.name, 14))}</b></span><button type="button" class="qz-btn sm" data-inv="${esc(r.id)}"${q === 2 ? ' disabled' : ''}>${esc(q === 2 ? tr('Invited') : '⚡ ' + tr('Invite'))}</button></li>`; }).join('')}</ul>`
+        : `<p class="qz-sub">${esc(Net.remotes.size ? tr('Everyone who is online is already in your room.') : tr('Nobody else is online right now. Share the game with a friend!'))}</p>`}
+      <p class="qz-sub">${esc(tr('You can also invite from the 👥 people list in the chat.'))}</p>`
+      : `<p class="qz-wait">${esc(tr('Waiting for the host to start…'))}</p>`}
+    ${btn('leave', esc(tr('Leave room')), 'link')}`; }
+function vPodium(note, rw){ ST.view = 'podium'; ST.phase = ''; setHd('');
+  const rows = [...RM.pl].map(([id, p]) => ({id, n: nameOf(id) || '…', sc: p.shown, cr: p.cr})).sort((a, b) => b.sc - a.sc);
+  const col = i => { const r = rows[i]; return r ? `<div class="qz-pc p${i + 1}${r.id === meId() ? ' me' : ''}"><span class="qz-medal" aria-hidden="true">${medal(i)}</span><b dir="auto">${esc(r.n)}</b><i>${r.sc}</i><div class="qz-ped">${i + 1}</div></div>` : '<div class="qz-pc empty"></div>'; };
+  const me = rows.findIndex(r => r.id === meId()), m = rows[me] || {sc: 0, cr: 0};
+  const conf = Array.from({length: 26}, (_, i) => `<span style="left:${(i*37) % 100}%;animation-delay:${(i % 9)*.12}s;background:${['#ffd35c', '#ff7a59', '#7be0a5', '#8a5cff', '#3ec6ff'][i % 5]}"></span>`).join('');
+  body.innerHTML = `<div class="qz-conf" aria-hidden="true">${conf}</div><h3 class="qz-h">🏁 ${esc(tr('Round over'))}</h3>${note ? `<p class="qz-msg">${esc(note)}</p>` : ''}
+    <div class="qz-pod">${col(1)}${col(0)}${col(2)}</div>
+    ${rows.length > 3 ? `<ol class="qz-lb" start="4">${rows.slice(3).map(r => `<li${r.id === meId() ? ' class="me"' : ''}><span class="qz-nm" dir="auto">${esc(r.n)}</span><b>${r.sc}</b></li>`).join('')}</ol>` : ''}
+    <p class="qz-line">${esc(tr('You: place {p} · {s} points · {c}/10 correct', {p: me + 1, s: m.sc, c: m.cr}))}</p>
+    <p class="qz-coins">${rw && rw.give ? '+' + rw.give + ' 🪙' : ''}</p>
+    <p class="qz-rank" id="qzRank" role="status">${esc(save.qzPublic === false ? tr('Your name is hidden from the weekly board. You can change this on the first page.') : tr('Saving to this week’s board…'))}</p>
+    <div class="qz-btns">${RM.amHost && RM.phase === 'lobby' ? btn('again-room', '▶ ' + esc(tr('Next round'))) : ''}${btn('review', '📖 ' + esc(tr('Review answers')), 'ghost')}${RM.phase !== 'off' ? btn('leave', esc(tr('Leave room')), 'ghost') : btn('rooms', '‹ ' + esc(tr('Back')), 'ghost')}</div>`;
+  setTimeout(() => { if (ST.view === 'podium') confetti(80); }, 500);
+  try { Sound.bell(784, .1); Sound.tone(523, 784, .3, .06, 'triangle', .15); } catch (_) {} }
+
+/* ---------- invites ---------- */
+window.__qzInv = id => { if (!RM.amHost || RM.phase !== 'lobby' || !live() || RM.pl.has(id) || RM.pl.size >= MAXP) return 0; const t = RM.inv.get(id); return t && now_() - t < 30000 ? 2 : 1; };
+window.__qzSig = () => RM.amHost && RM.phase === 'lobby' ? RM.id + ':' + RM.pl.size + ':' + [...RM.inv.entries()].filter(([, t]) => now_() - t < 30000).map(e => e[0]).join('.') : '';
+window.__qzInvite = id => { if (window.__qzInv(id) !== 1) return; RM.inv.set(id, now_()); send({t: 'iv', r: RM.id, to: id, c: RM.cat});
+  toast(tr('Invitation sent to {name}', {name: nameOf(id)})); try { renderPeople(); } catch (_) {} if (ST.view === 'lobby') vLobby(); setTimeout(() => { try { renderPeople(); } catch (_) {} if (ST.view === 'lobby') vLobby(); }, 30100); };
+let ivT = 0;
+function gotInvite(from, r, p){ const n = nameOf(from), t = now_(); if (!n || MUTED.has(n) || RM.phase !== 'off') return;
+  if (t - (INVR.get(from) || -1e9) < 30000) return; INVR.set(from, t);
+  ADS.set(r, Object.assign({host: from, n: 1, p: 'lobby'}, ADS.get(r) || {}, {c: CAT[p.c] ? p.c : 'all', ts: t}));
+  ivEl.dataset.r = r; ivEl.dataset.h = from;
+  ivEl.innerHTML = `<p>⚡ <span dir="auto">${esc(tr('{name} invited you to Rapid Fire', {name: n}))}</span></p><div><button type="button" class="qz-btn sm" data-iv="join">${esc(tr('Join'))}</button><button type="button" class="qz-btn sm ghost" data-iv="no">${esc(tr('Not now'))}</button></div>`;
+  ivEl.hidden = false; try { Sound.pop(); } catch (_) {} clearTimeout(ivT); ivT = setTimeout(() => { ivEl.hidden = true; }, 20000); }
+ivEl.addEventListener('click', e => { const b = e.target.closest('[data-iv]'); if (!b) return; ivEl.hidden = true; clearTimeout(ivT);
+  if (b.dataset.iv === 'join') { if (ov.hidden) open('rooms'); ST.phase = ''; joinRoom(ivEl.dataset.r, ivEl.dataset.h); } });
+
+/* ---------- input ---------- */
+ov.addEventListener('click', e => {
+  const o = e.target.closest('[data-o]'); if (o) return answer(+o.dataset.o);
+  const c = e.target.closest('[data-cat]'); if (c) { ST.cat = c.dataset.cat; save.qzCat = ST.cat; persist(); body.querySelectorAll('[data-cat]').forEach(b => { const on = b.dataset.cat === ST.cat; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); return; }
+  const rc = e.target.closest('[data-rcat]'); if (rc && RM.amHost && RM.phase === 'lobby') { RM.cat = rc.dataset.rcat; bcRoster(); RM.adT = 0; return; }
+  const sc = e.target.closest('[data-scope]'); if (sc) return vBoard(sc.dataset.scope);
+  const j = e.target.closest('[data-join]'); if (j) return joinRoom(j.dataset.join, j.dataset.host);
+  const iv = e.target.closest('[data-inv]'); if (iv) return window.__qzInvite(iv.dataset.inv);
+  if (ST.mode === 'solo' && ST.phase === 'rev' && e.target.closest('.qz-card,.qz-stack')) return next();
+  const b = e.target.closest('[data-q]'); if (!b) return;
+  switch (b.dataset.q) {
+    case 'close': return close();
+    case 'home': if (RM.phase !== 'off') leaveRoom(); return vHome();
+    case 'solo': return startSolo();
+    case 'rooms': return vRooms();
+    case 'board': return vBoard('week');
+    case 'next': return next();
+    case 'review': return vReview();
+    case 'create': return createRoom();
+    case 'start': return hostStart();
+    case 'leave': leaveRoom(); return vRooms();
+    case 'again-room': if (RM.amHost) { RM.pl.forEach((v, id) => { if (v.gone) RM.pl.delete(id); }); bc({t: 'lb'}); RM.phase = 'lobby'; RM.pl.forEach(v => Object.assign(v, {sc: 0, cr: 0, st: 0, shown: 0, a: {}})); bcRoster(); vLobby(); } return;
+  }
+});
+ov.addEventListener('change', e => { if (e.target.id === 'qzPub') { save.qzPublic = !!e.target.checked; persist(); } });
+const keyGuard = e => { if (ov.hidden) return; if (e.key === 'Tab') { e.stopPropagation(); return; } e.stopPropagation();
+  if (e.type !== 'keydown') return; const k = e.key;
+  if (k === 'Escape') { e.preventDefault(); return back(); }
+  if (ST.view === 'card' && ST.phase === 'ask' && k.length === 1) { const m = /[1-4]/.test(k) ? +k - 1 : 'abcd'.indexOf(k.toLowerCase()); if (m >= 0 && ST.op && m < ST.op.o.length) { e.preventDefault(); answer(m); } return; }
+  if (ST.view === 'card' && ST.mode === 'solo' && ST.phase === 'rev' && (k === 'Enter' || k === ' ' || k === 'ArrowRight')) { e.preventDefault(); next(); } };
+document.addEventListener('keydown', keyGuard, true); document.addEventListener('keyup', keyGuard, true);
+
+/* ---------- per frame ---------- */
+function loop(t){ if (ov.hidden) return; const dt = ST.last ? Math.min(100, t - ST.last) : 16; ST.last = t;   // a hidden tab gets no frames, so a solo round simply pauses
+  try { step(dt, t); } catch (e) { reportErr(e, 'qz:step'); } ST.raf = requestAnimationFrame(loop); }
+function step(dt, t){
+  fxStep(dt);
+  if (ST.cu && ST.cu.el) { const c = ST.cu; c.t += dt; const k = Math.min(1, c.t/c.dur), e = 1 - Math.pow(1 - k, 3); c.el.textContent = fmt(c.to*e); if (k >= 1) ST.cu = null; }
+  if (ST.scShown !== ST.sc) { const d = ST.sc - ST.scShown; ST.scShown = Math.abs(d) < 2 ? ST.sc : ST.scShown + d*Math.min(1, dt/260); const n = ov.querySelector('#qzScN'); if (n) n.textContent = fmt(ST.scShown); }
+  if (ST.view === 'count' && ST.cd) { ST.cd.t += dt; const n = 3 - Math.floor(ST.cd.t/1000);
+    if (n !== ST.cd.n) { ST.cd.n = n; const el = body.querySelector('#qzCd'); bumpEl(body.querySelector('.qz-cring'));
+      if (n > 0) { if (el) { el.textContent = n; bumpEl(el); } beep(0); } else { if (el) { el.textContent = tr('Go!'); el.classList.add('go'); bumpEl(el); } beep(1); try { Sound.tone(523, 1046, .2, .08, 'triangle'); } catch (_) {} const cb = ST.cd.cb; ST.cd = null; if (cb) setTimeout(() => { if (ST.view === 'count') cb(); }, 450); } } return; }
+  if (ST.view !== 'card') return;
+  if (ST.phase === 'ask' || (ST.mode === 'room' && ST.phase === 'wait')) {
+    ST.el = ST.mode === 'room' ? t - RM.t0 : ST.el + dt;
+    const left = Math.max(0, QT - ST.el), bar = ov.querySelector('#qzTm'), ring = ov.querySelector('#qzRing');
+    if (bar) { bar.style.transform = `scaleX(${left/QT})`; bar.classList.toggle('hot', left < 3000); }
+    const s = Math.ceil(left/1000), asking = ST.phase === 'ask';
+    if (ring && !ring.classList.contains('done')) { ring.style.setProperty('--p', (left/QT).toFixed(4)); ring.classList.toggle('warm', left < 6000 && left >= 3000); ring.classList.toggle('hot', left < 3000);
+      if (s !== ST.tick) { const b = ring.querySelector('b'); if (b) { b.textContent = s; if (ST.tick >= 0) bumpEl(b, 'tk'); } } }
+    if (asking) { ov.classList.toggle('qz-hot', left < 3000 && left > 0); const card = ov.querySelector('#qzCard'); if (card) card.classList.toggle('tremble', left < 1000 && left > 0 && !calm()); }
+    if (s !== ST.tick) { const first = ST.tick < 0; ST.tick = s;
+      if (asking && !first && s >= 1) try { if (s <= 3) Sound.tone(1180, 1180, .05, .05, 'triangle'); else Sound.tone(880, 880, .025, .014, 'sine'); } catch (_) {} }
+    if (left <= 0 && asking) timeUp(); }
+  else if (ST.phase === 'rev' && ST.mode === 'solo') { ST.revT += dt; const nb = ov.querySelector('#qzNb'); if (nb) nb.style.transform = `scaleX(${Math.min(1, ST.revT/REVEAL)})`; if (ST.revT >= REVEAL) next(); } }
+
+/* ---------- a board in the Social Hub with the week's top five ---------- */
+const bcv = document.createElement('canvas'); bcv.width = 512; bcv.height = 360;
+function drawBoard(){ const g = bcv.getContext('2d'), q = g.createLinearGradient(0, 0, 0, 360); q.addColorStop(0, '#1b1440'); q.addColorStop(1, '#3a1d6e'); g.fillStyle = q; g.fillRect(0, 0, 512, 360);
+  g.textAlign = 'center'; g.fillStyle = '#ffd35c'; g.font = '800 44px Mukta, sans-serif'; g.fillText('⚡ RAPID FIRE', 256, 58);
+  g.fillStyle = 'rgba(255,255,255,.86)'; g.font = '600 24px Mukta, sans-serif'; g.fillText(tr('Top of the week'), 256, 92);
+  g.fillStyle = 'rgba(255,211,92,.5)'; g.fillRect(56, 108, 400, 3);
+  const rows = BD.rows || [];
+  if (!rows.length) { g.fillStyle = '#fff'; g.font = '600 26px Mukta, sans-serif'; g.fillText(BD.rows ? tr('Be the first this week!') : '…', 256, 210); }
+  rows.forEach((r, i) => { const y = 150 + i*42; g.textAlign = 'left'; g.font = '700 28px Mukta, sans-serif'; g.fillStyle = i < 3 ? ['#ffd35c', '#e3e8ef', '#f0a46a'][i] : '#cdbdf5';
+    g.fillText(String(i + 1), 50, y); g.fillStyle = '#fff'; g.font = '600 27px Mukta, sans-serif'; g.fillText(String(r.name).slice(0, 14), 92, y);
+    g.textAlign = 'right'; g.fillStyle = '#ffd35c'; g.font = '800 27px Mukta, sans-serif'; g.fillText(String(r.score), 462, y); });
+  g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.6)'; g.font = '500 18px Mukta, sans-serif'; g.fillText(tr('Play at the Social Hub'), 256, 346);
+  BD.lang = lang; if (BD.tex) BD.tex.needsUpdate = true; }
+let BOARD = null;
+if (window.__hub) {
+  const H = __hub.HUB, g = new THREE.Group(); g.position.set(H.x - 5.6, 0, H.z - 4.4); g.rotation.y = -Math.PI/2; scene.add(g);   // faces west, to people walking up from the kitchen path
+  [-1.12, 1.12].forEach(x => add(g, new THREE.BoxGeometry(.12, 2.4, .12), M(0x2a1d4a), x, 1.2, -.06));
+  add(g, new THREE.BoxGeometry(2.36, 1.72, .08), M(0x140f2e), 0, 1.62, -.07);
+  add(g, new THREE.BoxGeometry(2.4, .08, .12), new THREE.MeshBasicMaterial({color: 0xffd35c}), 0, 2.5, -.06, false);
+  BD.tex = new THREE.CanvasTexture(bcv); drawBoard();
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(2.22, 1.56), new THREE.MeshBasicMaterial({map: BD.tex, toneMapped: false})); scr.position.set(0, 1.62, -.02); g.add(scr);
+  col(g.position.x, g.position.z - 1.12, .3); col(g.position.x, g.position.z + 1.12, .3); col(g.position.x, g.position.z, .45);
+  BOARD = {g, H};
+  const o = window.__hubUI; window.__hubUI = (p, s) => { const r = o(p, s); if (r) r.sec.splice(0, 0, B_('⚡ Rapid Fire', 'qzOpen')); return r; };
+}
+async function boardFetch(){ BD.t = now_(); const r = await RPC('quiz_board', {p_scope: 'week', p_limit: 5, p_dev: devId}); if (r && Array.isArray(r.rows)) { BD.rows = r.rows.slice(0, 5); drawBoard(); } }
+window.__qzTick = () => { if (!BOARD) return; const p = player.a.g.position, dx = p.x - BOARD.H.x, dz = p.z - BOARD.H.z;
+  if (dx*dx + dz*dz < 1600 && (!BD.t || now_() - BD.t > 180000)) boardFetch();
+  else if (BD.lang !== lang) drawBoard(); };
+
+/* ---------- ways in: the Social Hub button, a tile in 🎮 Play, invites ---------- */
+ACTIONS.qzOpen = () => open();
+window.__games = window.__games || {}; window.__games.rf = () => open();
+TABS.push({label: 'Rapid Fire', game: 'rf'}); renderTabs();
+{ const Y = window.__yatra; if (Y && Y.addMoment) Y.addMoment('b-curious', '💡', S('Curious mind')); }
+addEventListener('pagehide', () => { if (RM.phase !== 'off') leaveRoom(); });
+window.__qz = {open, close, ST, RM, ADS, BD, loadBank, pick, opts, pts, bank: () => BANK, answer, next, drawBoard, canvas: bcv, live, leaveRoom};
 })();
 
 })();

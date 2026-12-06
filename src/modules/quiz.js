@@ -4,7 +4,7 @@
 const S = k => k;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const PACKS = '__QZ_PACKS__';          // build.py puts a {lang: '/quiz/<lang>.<hash>.json'} map here
-const QT = 10000, N = 10, REVEAL = 4500, ROOM_REVEAL = 4000, MAXP = 8, SRC_OK = /^https:\/\/isha\.sadhguru\.org\//;
+const QT = 15000, N = 10, REVEAL = 4500, ROOM_REVEAL = 4000, MAXP = 8, SRC_OK = /^https:\/\/isha\.sadhguru\.org\//;
 const CATS = [['all', '✨', S('All topics'), '#d9822b'], ['pr', '🧘', S('Practices & programs'), '#e0862f'], ['mn', '🕉️', S('Mantras & chants'), '#7a5cd6'],
   ['sb', '🌅', S('Sandhya & chakras'), '#23887f'], ['pl', '🛕', S('Places & festivals'), '#c0453a']];
 const CAT = Object.fromEntries(CATS.map(c => [c[0], c]));
@@ -89,7 +89,7 @@ function back(){ if (ST.view === 'home' || ST.view === '') return close();
 /* ---------- home ---------- */
 function vHome(msg){ ST.view = 'home'; ST.phase = ''; setHd('');
   const best = save.qzBest || 0;
-  body.innerHTML = `<p class="qz-lead">${esc(tr('Question cards about Isha: practices, mantras, sandhya and sacred places. 10 cards, 10 seconds each.'))}</p>
+  body.innerHTML = `<p class="qz-lead">${esc(tr('Question cards about Isha: practices, mantras, sandhya and sacred places. 10 cards, 15 seconds each.'))}</p>
   <div class="qz-cats" role="radiogroup" aria-label="${esc(tr('Topic'))}">${CATS.map(c => `<button type="button" class="qz-chip${ST.cat === c[0] ? ' on' : ''}" role="radio" aria-checked="${ST.cat === c[0]}" data-cat="${c[0]}" style="--c:${c[3]}"><span aria-hidden="true">${c[1]}</span> ${esc(tr(c[2]))}</button>`).join('')}</div>
   <div class="qz-big">
     <button type="button" class="qz-tile t-solo" data-q="solo"><span class="qz-ti" aria-hidden="true">🎯</span><b>${esc(tr('Play alone'))}</b><small>${esc(best ? tr('Your best: {n}', {n: best}) : tr('10 quick cards'))}</small></button>

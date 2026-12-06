@@ -7,7 +7,7 @@ const BASE = process.env.BASE || 'http://localhost:8768', W = +(process.env.W ||
 const fails = []; const ok = (c, m) => { if (!c) fails.push(m); console.log((c ? 'ok   ' : 'FAIL ') + m); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rnd = () => Math.random().toString(36).slice(2, 8);
-const pts = (ms, st) => 100 + Math.floor(50*(10000 - Math.max(400, ms))/10000) + Math.min(50, 10*(st - 1));
+const pts = (ms, st) => 100 + Math.floor(50*(15000 - Math.max(400, ms))/15000) + Math.min(50, 10*(st - 1));
 
 async function page(b, {name, dev, room}){
   const ctx = await b.newContext({viewport: {width: W, height: H}, deviceScaleFactor: +(process.env.DSF || 1)});
@@ -28,7 +28,7 @@ async function page(b, {name, dev, room}){
 const qz = (p, f, a) => p.evaluate(f, a);
 async function playCard(p, how){   // how: 'right' | 'wrong' | 'late'
   await p.waitForFunction(() => __qz.ST.view === 'card' && __qz.ST.phase === 'ask', null, {timeout: 20000});
-  if (how === 'late') { await qz(p, () => { __qz.ST.el = 9950; }); await p.waitForFunction(() => __qz.ST.phase === 'rev', null, {timeout: 5000}); return; }
+  if (how === 'late') { await qz(p, () => { __qz.ST.el = 14950; }); await p.waitForFunction(() => __qz.ST.phase === 'rev', null, {timeout: 5000}); return; }
   await sleep(250 + Math.random()*500);
   const o = await qz(p, how => { const c = __qz.ST.op.c, n = __qz.ST.op.o.length; return how === 'right' ? c : (c + 1) % n; }, how);
   await p.click(`#qz .qz-o[data-o="${o}"]`);
