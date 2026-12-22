@@ -1,0 +1,11 @@
+// Three pictures of the real game on a phone, for the phone in the reel. usage: BASE=… OUT=dir node phone.js
+const {chromium} = require('playwright'), fs = require('fs'), BASE = process.env.BASE || 'http://localhost:8802', OUT = process.env.OUT; fs.mkdirSync(OUT, {recursive: true});
+(async () => { const b = await chromium.launch({args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}), W = 390, H = 787, p = await (await b.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, isMobile: true, hasTouch: true})).newPage(), tap = [];
+  await p.addInitScript(() => { window.__dropDate = '2026-12-23'; window.__hourOv = 10; localStorage.setItem('isha-yatra-v2', JSON.stringify({lang: 'en', name: 'Mira', gender: 'f', lv: {weather: false, quality: 'high', amb: 0}})); });
+  await p.route(/supabase\.co|wss:|youtube|cdnjs|jsdelivr|fonts\.g/, r => r.abort()); await p.goto(BASE + '/index-rec.html'); await p.click('#startForm button.primary', {timeout: 90000}); await p.waitForTimeout(12000); await p.evaluate(() => { __santaTick.k = null; });
+  const go = async (x, z, yaw, ry, ms = 7000) => { await p.evaluate(([x, z, y, r]) => { const D = __dbg, a = D.player.a; D.player.path = null; a.g.position.set(x, 0, z); a.ry = a.g.rotation.y = r; D.cam.yaw = y; D.npcs.forEach(n => { if (Math.hypot(n.a.g.position.x - x, n.a.g.position.z - z) < 6) n.a.g.visible = false; }); }, [x, z, yaw, ry]); await p.waitForTimeout(ms); };
+  const shot = async (n, sel) => { if (sel) { const q = await p.locator(sel).first().boundingBox(); tap.push([((q.x + q.width/2)/W - .5)*560, ((q.y + q.height/2)/H - .5)*1130]); } await p.screenshot({path: `${OUT}/p${n}.png`}); };
+  const G = await p.evaluate(() => __santa.GIFTS); await go(-3.0, 30.4, .5, 4.2); await shot(0, '#snGo');
+  await p.evaluate(() => { __santa.st().g = 1; __santa.show(); }); await go(G[1][0] + 1.1, G[1][1] + 1.7, 0, 3.9); await shot(1, '[data-act="snOpen"]');
+  await p.evaluate(() => { __santa.st().s = 1; __santa.st().g = 4; __santa.show(); }); const HM = await p.evaluate(() => __santa.HOME); await go(HM.x + .4, HM.z + 2.7, .55, 3.3, 9000); await shot(2);
+  fs.writeFileSync(OUT + '/tap.json', JSON.stringify(tap)); await b.close(); })();

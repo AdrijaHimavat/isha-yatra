@@ -26,7 +26,7 @@ rep("  camera.lookAt(target);\n", "  camera.lookAt(target);\n  if (window.__camH
 tail = "\n})();\n</script>"
 assert s.count(tail) == 1
 s = s.replace(tail, "\nwindow.__gpath = v => { guidePath = v; }; window.__adn = applyDayNight; window.__dsq = dsTestQ; window.__ds = {dsJoin, dsLeave};\n"
-              "window.__dbg = {POSES, makeAvatar, animAvatar, SKINS, player, cam, ACTIONS, TABS, save, npcs, scene, camera, renderer, adiSpots, place, Sound, Net, HOOKS, refreshUI, setHandItem, packMesh: typeof packMesh === 'undefined' ? null : packMesh, REAL: typeof REAL === 'undefined' ? null : REAL, QL: () => window.__lv && __lv.QL, zone: () => zone};" + tail)
+              "window.__dbg = {POSES, makeAvatar, animAvatar, SKINS, player, cam, ACTIONS, TABS, save, npcs, scene, camera, renderer, cart, cows, adiSpots, place, Sound, Net, HOOKS, refreshUI, setHandItem, packMesh: typeof packMesh === 'undefined' ? null : packMesh, REAL: typeof REAL === 'undefined' ? null : REAL, QL: () => window.__lv && __lv.QL, zone: () => zone};" + tail)
 open(os.path.join(d, 'rec.html'), 'w', encoding='utf-8').write(s)
 open(os.path.join(d, 'index-rec.html'), 'w', encoding='utf-8').write(idx.replace("'/" + game + "'", "'/rec.html'"))
 print('rec.html and index-rec.html written for', game)
