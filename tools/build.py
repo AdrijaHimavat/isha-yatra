@@ -25,7 +25,7 @@ def assemble():
     assert core.count(JS_MARK) == 1 and core.count(CSS_MARK) == 1
     js = ''.join(rd('modules', m + '.js') for m in MODULES)
     css = ''.join(rd('modules', m + '.css') for m in CSS_MODULES)
-    core = core.replace('/*@@REAL_JS@@*/', rd('core', 'real.js'))
+    core = core.replace('/*@@REAL_JS@@*/', rd('core', 'real.js')).replace('/*@@BODY_JS@@*/', rd('core', 'body.js'))
     return core.replace(CSS_MARK, css).replace(JS_MARK, js)
 
 

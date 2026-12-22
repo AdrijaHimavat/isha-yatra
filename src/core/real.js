@@ -27,7 +27,7 @@ THREE.Material.prototype.customProgramCacheKey = function(){ return this.onBefor
 THREE.Material.prototype.defines = null;   // lets every material take defines, and keep them when cloned
 { const cp = THREE.MeshLambertMaterial.prototype.copy; THREE.MeshLambertMaterial.prototype.copy = function(m){ cp.call(this, m); if (m.defines) this.defines = Object.assign({}, m.defines); return this; }; }
 /* what a surface is made of: material.defines = {ISY_K: n} */
-const KIND = {plain: 0, grass: 1, earth: 2, paving: 3, brick: 4, leaf: 5, cloth: 6, skin: 7, blade: 8, rock: 9, hair: 10, bark: 11, range: 12};
+const KIND = {plain: 0, grass: 1, earth: 2, paving: 3, brick: 4, leaf: 5, cloth: 6, skin: 7, blade: 8, rock: 9, hair: 10, bark: 11, range: 12, person: 13};
 const FIELD = {mask: [null], c: {x: 0, y: 0, z: 14, w: 1}};
 (() => {
   const uni = {isyA: {value: REAL.a}, isyS: {value: REAL.s}, isyK: {value: REAL.k}, isyP: {value: REAL.p}, isyT: {value: REAL.tex}, isyM: {value: FIELD.mask}, isyC: {value: FIELD.c}};
@@ -76,7 +76,13 @@ varying vec3 vIsyN, vIsyV, vIsyO, vIsyG, vIsyL; varying float vUvIsy;
 #include <clipping_planes_pars_vertex>
 ${HEAD}
 uniform vec4 isyC; uniform sampler2D isyM[1]; uniform sampler2D isyT[1];
+#if ISY_K == 13
+attribute float isyB; uniform vec3 isyPal[16]; varying vec4 vPal;
+#endif
 void main(){
+  #if ISY_K == 13
+    { int k = int(isyB + .5); vPal = vec4(isyPal[k], isyB < 1.5 ? 0. : isyB < 3.5 ? 1. : isyB < 4.5 ? 2. : isyB < 5.5 ? 3. : 4.); }
+  #endif
   #ifdef USE_INSTANCING
     mat4 isyIM = instanceMatrix;
   #endif
@@ -154,9 +160,15 @@ varying vec3 vIsyN, vIsyV, vIsyO, vIsyG, vIsyL; varying float vUvIsy;
 #include <clipping_planes_pars_fragment>
 ${HEAD}${TONE}
 uniform sampler2D isyT[1]; uniform sampler2D isyM[1];
+#if ISY_K == 13
+varying vec4 vPal;
+#endif
 void main(){
   #include <clipping_planes_fragment>
   vec4 diffuseColor = vec4( diffuse, opacity );
+  #if ISY_K == 13
+    diffuseColor.rgb = vPal.rgb;
+  #endif
   vec3 totalEmissiveRadiance = isyLin(emissive);
   #include <logdepthbuf_fragment>
   #include <map_fragment>
@@ -197,6 +209,10 @@ void main(){
     #elif ISY_K == 6
       vec4 d = texture2D(isyT[0], q*2.6), b = texture2D(isyT[0], q*.7);
       alb *= .86 + .2*d.b + .08*b.a; N = normalize(N + (T*(d.r - .5) + Bt*(d.g - .5))*.42*far); gloss = .08; spec = .02;
+    #elif ISY_K == 13
+      if (vPal.w > 3.5) { vec4 d = texture2D(isyT[0], q*3.1); alb *= .84 + .24*d.b; N = normalize(N + (T*(d.r - .5) + Bt*(d.g - .5))*.4*far); gloss = .08; spec = .02; }
+      else if (vPal.w > 2.5) { gloss = .75; spec = .35; } else if (vPal.w > 1.5) { gloss = .5; spec = .05; } else if (vPal.w > .5) { gloss = .8; spec = .05; }
+      else { gloss = .36; spec = .028; thin = .1; }
     #elif ISY_K == 7
       vec4 d = texture2D(isyT[0], q*3.1); alb *= .95 + .1*d.b; gloss = .38; spec = .028; thin = .12;
     #elif ISY_K == 10

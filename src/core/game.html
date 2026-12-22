@@ -708,7 +708,8 @@ const M = c => matCache[c] || (matCache[c] = new THREE.MeshLambertMaterial({colo
 function disposeObj(root){
   const shared = new Set(Object.values(matCache));
   root.traverse(n => {
-    if (n.geometry) n.geometry.dispose();
+    if (n.geometry && !n.geometry.userData.shared) n.geometry.dispose();
+    if (n.skeleton) n.skeleton.dispose();
     for (const m of n.material ? [].concat(n.material) : []) { if (shared.has(m)) continue; if (m.map) m.map.dispose(); m.dispose(); }
   });
 }
@@ -1293,213 +1294,11 @@ KUNDS.forEach(buildKund);
 })();
 
 /* ---------- avatars ---------- */
-const POSES = {
-  idle:        {leg:0,    splay:0,   armX:0,    armOut:.1,  rootY:0,    tilt:0,   head:0,   eyes:1},
-  walk:        {leg:0,    splay:0,   armX:0,    armOut:.1,  rootY:0,    tilt:.04, head:0,   eyes:1},
-  sit:         {leg:-1.45,splay:.6,  armX:-.7,  armOut:.3,  rootY:-.34, tilt:0,   head:.06, eyes:.12},
-  namaskar:    {leg:0,    splay:0,   armX:-1.2, armOut:-.8, rootY:0,    tilt:.1,  head:.2,  eyes:.35},
-  presence:    {leg:-1.45,splay:.6,  armX:-.7,  armOut:.3,  rootY:-.34, tilt:.04, head:.16, eyes:0},
-  sitNamaskar: {leg:-1.45,splay:.6,  armX:-1.2, armOut:-.8, rootY:-.34, tilt:.08, head:.15, eyes:.12},
-  bow:         {leg:0,    splay:0,   armX:-1.2, armOut:-.8, rootY:-.04, tilt:.45, head:.25, eyes:.3},
-  dandam:      {leg:0,    splay:.06, armX:-2.95,armOut:-.15,rootY:.42,  tilt:1.5708, head:-.15, eyes:.1},
-  dip:         {leg:-.5,  splay:.2,  armX:-1.2, armOut:-.8, rootY:-1.35,tilt:.15, head:.1,  eyes:.1},
-  eat:         {leg:-1.45,splay:.6,  armX:-.7,  armOut:.3,  rootY:-.34, tilt:.12, head:.18, eyes:.6, aR:-.35},
-  dig:         {leg:-.15, splay:.25, armX:-1.0, armOut:-.3, rootY:-.06, tilt:.35, head:.15, eyes:.8},
-  feed:        {leg:0,    splay:.1,  armX:-.15, armOut:.1,  rootY:-.04, tilt:.3,  head:.3,  eyes:.7, aR:-1.15},
-  gaja:        {leg:-.35, splay:.35, armX:-.55, armOut:-.55,rootY:-.1,  tilt:.6,  head:-.35,eyes:1, lL:-.3, lR:.5},
-  simha:       {leg:-.5,  splay:.45, armX:-1.5, armOut:.45, rootY:-.14, tilt:.35, head:-.35,eyes:1, lL:-.2, lR:.4},
-  ashwa:       {leg:-.3,  splay:.55, armX:-.6,  armOut:.2,  rootY:-.13, tilt:.05, head:0,   eyes:1, aL:-2.0, aR:-.5, spin:.45},
-  kickp:       {leg:0,    splay:.05, armX:-.4,  armOut:.5,  rootY:.05,  tilt:-.18,head:.1,  eyes:1, lL:-1.7, aL:-.8, aR:.8},
-  silambam:    {leg:-.25, splay:.35, armX:-1.25,armOut:-.35,rootY:-.12, tilt:.08, head:0,   eyes:1},
-  joy:         {leg:0,    splay:.1,  armX:-2.7, armOut:.45, rootY:.04,  tilt:-.05,head:-.15,eyes:1},
-  armsUp:      {leg:0,    splay:0,   armX:-2.95,armOut:.12, rootY:.03,  tilt:-.12,head:-.3, eyes:.4},
-  fold:        {leg:0,    splay:0,   armX:-.25, armOut:.05, rootY:-.05, tilt:1.15,head:.35, eyes:.2},
-  neck:        {leg:-1.45,splay:.6,  armX:-.7,  armOut:.3,  rootY:-.34, tilt:0,   head:0,   eyes:.08},
-  nadi:        {leg:-1.45,splay:.6,  armX:-.7,  armOut:.3,  rootY:-.34, tilt:0,   head:.05, eyes:.08, aR:-1.75, oR:-1.0},
-  nada:        {leg:-1.45,splay:.6,  armX:-.7,  armOut:.3,  rootY:-.34, tilt:0,   head:.04, eyes:.05},
-  sip:         {leg:-1.45,splay:.6,  armX:-.7,  armOut:.3,  rootY:-.34, tilt:-.05,head:-.2, eyes:.6, aR:-1.5, oR:-.55},
-  hug:         {leg:-.1,  splay:.12, armX:-1.4, armOut:-.42,rootY:-.06, tilt:.25, head:.2,  eyes:.15},
-  wash:        {leg:0,    splay:.08, armX:-1.25,armOut:-.45,rootY:-.03, tilt:.22, head:.25, eyes:.6},
-};
-const PX_KEYS = ['lL', 'lR', 'aL', 'aR', 'spin', 'oL', 'oR'];
-Object.values(POSES).forEach(p => PX_KEYS.forEach(k => { if (p[k] === undefined) p[k] = 0; }));
-const ROBE = 0xe2731f, ROBE2 = 0xc65a14, DIVINE_SKIN = 0x4a7fd8;
-const crownFeatherTex = (() => { const c = document.createElement("canvas"); c.width = 64; c.height = 160; const g = c.getContext('2d');
-  g.strokeStyle = '#3f8a3a'; g.lineWidth = 3; g.beginPath(); g.moveTo(32, 160); g.lineTo(32, 10); g.stroke();
-  for (let y = 18; y < 150; y += 5) { g.strokeStyle = y < 70 ? 'rgba(60,150,110,.9)' : 'rgba(70,160,90,.75)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(32, y); g.lineTo(32 - (y < 70 ? 26 : 16), y + 10); g.moveTo(32, y); g.lineTo(32 + (y < 70 ? 26 : 16), y + 10); g.stroke(); }
-  [['#2b8a5a', 24], ['#e7b93a', 17], ['#1b5fa8', 11], ['#0d1b3d', 6]].forEach(([c2, r]) => { g.fillStyle = c2; g.beginPath(); g.ellipse(32, 44, r, r*1.25, 0, 0, Math.PI*2); g.fill(); });
-  return new THREE.CanvasTexture(c); })();
+/*@@BODY_JS@@*/
 const ACCS = ['None', 'Marigold garland', 'Flower crown', 'Jasmine garland', 'Lotus', 'Rudraksha mala', 'Saffron shawl', 'Peacock feather', 'Rose garland'];
 const PRICE = {acc: {1: 40, 2: 60, 3: 50, 4: 60, 5: 90, 6: 180, 7: 150, 8: 70}, cloth: {6: 60, 7: 60, 8: 60, 9: 60, 10: 60, 11: 60, 12: 80, 13: 110, 14: 150}, div: {f: 800, m: 800}};
 const owns = (k, i) => !PRICE[k][i] || (Array.isArray(save.owned) && save.owned.includes(k + i));
 const ACC_ICON = ['—', '🌼', '🌸', '🤍', '🪷', '📿', '🧣', '🪶', '🌹'];
-const HAIR = 0x1a120d;
-function makeAvatar(o){
-  const g = new THREE.Group(), root = new THREE.Group(); g.add(root);
-  const skin = M(o.skin), cloth = M(o.body), pant = M(o.pant || 0xefe9dc), hair = M(HAIR);
-  const sashM = new THREE.MeshLambertMaterial({color:o.sash, side:THREE.DoubleSide});
-  const legGeo = new THREE.CylinderGeometry(.12, .11, .42, 10); legGeo.translate(0, -.21, 0);
-  const style = o.style || 0, accent = M(o.sash), veshti = M(0xf5f0e4);
-  const legMat = o.gender === 'f' ? (style === 1 ? accent : cloth) : (style === 1 ? veshti : pant);
-  let armMat = cloth;
-  const legMeshes = [], armMeshes = [];
-  const legs = [-1,1].map(s => { const p = new THREE.Group(); p.position.set(s*.15, .44, 0); root.add(p);
-    legMeshes.push(add(p, legGeo, legMat));
-    const foot = add(p, new THREE.SphereGeometry(.11, 10, 8), skin, 0, -.43, .05); foot.scale.set(1, .6, 1.5); return p; });
-  const nRoot0 = root.children.length;
-  if (o.gender === 'f' && style === 1) {          // salwar kameez with dupatta
-    add(root, new THREE.CylinderGeometry(.3, .44, .62, 18), cloth, 0, .76, 0);
-    add(root, new THREE.TorusGeometry(.43, .03, 6, 24), accent, 0, .46, 0).rotation.x = Math.PI/2;
-    add(root, new THREE.TorusGeometry(.33, .07, 8, 24), sashM, 0, 1.0, .02).rotation.x = Math.PI/2 - .25;
-    [-1,1].forEach(s => add(root, new THREE.BoxGeometry(.16, .55, .04), sashM, s*.26, .74, -.36));
-  } else if (o.gender === 'f' && style === 2) {   // half-saree: skirt, blouse, davani
-    add(root, new THREE.CylinderGeometry(.34, .54, .62, 20), cloth, 0, .5, 0);
-    add(root, new THREE.CylinderGeometry(.3, .33, .3, 18), accent, 0, .94, 0);
-    add(root, new THREE.CylinderGeometry(.37, .43, .2, 18, 1, true), sashM, 0, .82, 0).rotation.z = .7;
-    add(root, new THREE.TorusGeometry(.53, .03, 6, 24), M(0xe1b13c), 0, .21, 0).rotation.x = Math.PI/2;
-    armMat = accent;
-  } else if (o.gender === 'f') {                 // saree
-    add(root, new THREE.CylinderGeometry(.3, .5, .86, 18), cloth, 0, .62, 0);
-    add(root, new THREE.CylinderGeometry(.4, .46, .2, 18, 1, true), sashM, 0, .78, 0).rotation.z = .65;
-    add(root, new THREE.TorusGeometry(.48, .03, 6, 24), M(0xe1b13c), 0, .23, 0).rotation.x = Math.PI/2;
-  } else if (style === 1) {                      // veshti with angavastram
-    add(root, new THREE.CylinderGeometry(.34, .4, .5, 18), veshti, 0, .45, 0);
-    add(root, new THREE.TorusGeometry(.385, .03, 6, 24), cloth, 0, .23, 0).rotation.x = Math.PI/2;
-    add(root, new THREE.CylinderGeometry(.29, .34, .38, 18), skin, 0, .88, 0);
-    add(root, new THREE.CylinderGeometry(.33, .37, .17, 18, 1, true), sashM, 0, .9, 0).rotation.z = -.7;
-    add(root, new THREE.TorusGeometry(.17, .02, 6, 18), M(0x5a3a22), 0, 1.0, .13, false).rotation.x = Math.PI/2.6;
-    armMat = skin;
-  } else if (style === 2) {                      // kurta with Nehru jacket
-    add(root, new THREE.CylinderGeometry(.3, .4, .66, 18), cloth, 0, .72, 0);
-    add(root, new THREE.CylinderGeometry(.33, .42, .44, 18, 1, true, .3, Math.PI*2 - .6), sashM, 0, .86, 0);
-  } else {                                       // kurta with shawl
-    add(root, new THREE.CylinderGeometry(.3, .4, .66, 18), cloth, 0, .72, 0);
-    add(root, new THREE.CylinderGeometry(.36, .43, .16, 18, 1, true), sashM, 0, .84, 0).rotation.z = -.7;
-  }
-  const outfit = new THREE.Group(); root.children.slice(nRoot0).forEach(m => outfit.add(m)); root.add(outfit);
-  const robeM = M(ROBE), robe2 = new THREE.MeshLambertMaterial({color:ROBE2, side:THREE.DoubleSide}), robe = new THREE.Group(); robe.visible = false; root.add(robe);
-  add(robe, new THREE.CylinderGeometry(.3, .47, .84, 18), robeM, 0, .63, 0);
-  add(robe, new THREE.CylinderGeometry(.38, .45, .22, 18, 1, true), robe2, 0, .86, 0).rotation.z = -.7;
-  const armGeo = new THREE.CylinderGeometry(.085, .075, .4, 8); armGeo.translate(0, -.2, 0);
-  const hands = [];
-  const arms = [-1,1].map(s => { const p = new THREE.Group(); p.position.set(s*.36, .98, 0); root.add(p);
-    armMeshes.push(add(p, armGeo, armMat)); add(p, new THREE.SphereGeometry(.09, 10, 8), skin, 0, -.43, 0);
-    const h = new THREE.Group(); h.position.set(0, -.47, .04); p.add(h); hands.push(h);
-    if (o.gender === 'f') add(p, new THREE.TorusGeometry(.085, .02, 6, 14), M(0xe1b13c), 0, -.36, 0, false).rotation.x = Math.PI/2;
-    return p; });
-  const head = new THREE.Group(); head.position.y = 1.55; root.add(head);
-  add(head, new THREE.SphereGeometry(.55, 24, 18), skin);
-  add(head, new THREE.SphereGeometry(.575, 24, 14, 0, Math.PI*2, 0, Math.PI*.45), hair).rotation.x = -.42;
-  [-1,1].forEach(s => add(head, new THREE.SphereGeometry(.11, 10, 8), skin, s*.54, -.04, 0));
-  const eyes = [-1,1].map(s => { const e = add(head, new THREE.SphereGeometry(.055, 10, 8), M(0x1b120c), s*.19, -.04, .5, false); e.scale.z = .5; return e; });
-  [-1,1].forEach(s => { const b = add(head, new THREE.CircleGeometry(.07, 14), M(0xe0866a), s*.3, -.17, .465, false); b.rotation.y = s*.55; });
-  add(head, new THREE.TorusGeometry(.07, .014, 6, 12, Math.PI), M(0x4a2216), 0, -.2, .52, false).rotation.z = Math.PI;
-  if (o.gender === 'f') {
-    add(head, new THREE.SphereGeometry(.055, 10, 8), M(0xc8322a), 0, .14, .53, false);
-    add(head, new THREE.SphereGeometry(.23, 14, 10), hair, 0, .02, -.6);
-    add(head, new THREE.TorusGeometry(.21, .05, 6, 18), M(0xfffaf0), 0, .02, -.6, false);
-    ell(head, hair, 0, .05, -.1, .56, .56, .5, 18);
-    [-1,1].forEach(s => add(head, new THREE.SphereGeometry(.035, 8, 6), M(0xe1b13c), s*.55, -.16, .05, false));
-  } else {
-    [-.035, 0, .035].forEach(dy => { add(head, new THREE.BoxGeometry(.32, .018, .02), M(0xf3efe6), 0, .2 + dy, .5, false).rotation.x = -.35; });
-    add(head, new THREE.SphereGeometry(.035, 8, 6), M(0xc8322a), 0, .2, .53, false);
-    if (o.beard) add(head, new THREE.SphereGeometry(.42, 16, 10, 0, Math.PI*2, Math.PI*.55, Math.PI*.45), hair, 0, .02, .1);
-  }
-  const gold = M(0xe1b13c);
-  if (o.divine) {
-    const crown = new THREE.Group(); crown.position.set(0, .42, -.02); crown.rotation.x = -.2; head.add(crown);
-    add(crown, new THREE.CylinderGeometry(.3, .36, .26, 14, 1, true), new THREE.MeshStandardMaterial({color:0xf0c040, metalness:.8, roughness:.3, side:THREE.DoubleSide}), 0, .1, 0);
-    add(crown, new THREE.ConeGeometry(.2, .34, 12), new THREE.MeshStandardMaterial({color:0xf0c040, metalness:.8, roughness:.3}), 0, .38, 0);
-    [0xc8322a, 0x2f7d5b, 0x3d5ea8].forEach((c, i) => add(crown, new THREE.SphereGeometry(.05, 8, 6), M(c), (i-1)*.16, .1, .33 - Math.abs(i-1)*.05, false));
-    const halo = new THREE.Mesh(new THREE.TorusGeometry(.78, .035, 8, 40), new THREE.MeshBasicMaterial({color:0xffd27a, transparent:true, opacity:.85}));
-    halo.position.set(0, .05, -.35); head.add(halo);
-    const glow = new THREE.Mesh(new THREE.CircleGeometry(.78, 32), new THREE.MeshBasicMaterial({color:0xffe2a0, transparent:true, opacity:.22, depthWrite:false}));
-    glow.position.set(0, .05, -.37); head.add(glow);
-    if (o.gender === 'm') {
-      const f = new THREE.Mesh(new THREE.PlaneGeometry(.32, .8), new THREE.MeshBasicMaterial({map:crownFeatherTex, transparent:true, alphaTest:.1, side:THREE.DoubleSide}));
-      f.position.set(.16, .58, -.1); f.rotation.z = -.35; crown.add(f);
-      const flute = add(root, new THREE.CylinderGeometry(.025, .025, .8, 8), M(0x8a5a2e), .22, .78, .32, false); flute.rotation.set(0, 0, 1.1);
-      [-1, 1].forEach(s => add(flute, new THREE.TorusGeometry(.03, .008, 4, 10), gold, 0, s*.3, 0, false).rotation.x = Math.PI/2);
-    }
-  }
-  const acc = o.acc || 0;
-  if (acc === 1 || acc === 3) {
-    const lei = new THREE.Group(); lei.position.set(0, 1.04, .05); lei.rotation.x = Math.PI/2 - .35; root.add(lei);
-    const ms = acc === 1 ? [M(0xf29b1d), M(0xf6c445)] : [M(0xfffaf0), M(0xf3ead6)];
-    const n = acc === 1 ? 16 : 22, r = .3, fr = acc === 1 ? .06 : .045;
-    for (let i = 0; i < n; i++) { const an = i/n*Math.PI*2; add(lei, new THREE.SphereGeometry(fr, 7, 5), ms[i%2], Math.cos(an)*r, Math.sin(an)*r*1.12 + (Math.sin(an) > 0 ? .05 : 0), 0, false); }
-  } else if (acc === 2) {
-    const ring = new THREE.Group(); ring.position.set(0, .3, 0); ring.rotation.x = -.35; head.add(ring);
-    const fm = [M(0xff6fa8), M(0xfffaf0), M(0xf29b1d), M(0xf6c445)];
-    for (let i = 0; i < 14; i++) { const an = i/14*Math.PI*2; add(ring, new THREE.SphereGeometry(.075, 8, 6), fm[i%4], Math.cos(an)*.52, 0, Math.sin(an)*.52, false); }
-    for (let i = 0; i < 7; i++) { const an = i/7*Math.PI*2 + .2; add(ring, new THREE.SphereGeometry(.05, 6, 5), M(0x4f9a30), Math.cos(an)*.54, -.03, Math.sin(an)*.54, false); }
-  } else if (acc === 5 || acc === 8) {
-    const lei = new THREE.Group(); lei.position.set(0, 1.04, .05); lei.rotation.x = Math.PI/2 - .35; root.add(lei);
-    const ms = acc === 5 ? [M(0x5a2e16), M(0x6e3a1c)] : [M(0xc8102e), M(0xff6f91)], n = acc === 5 ? 30 : 18, r = .3, fr = acc === 5 ? .033 : .055;
-    for (let i = 0; i < n; i++) { const an = i/n*Math.PI*2; add(lei, new THREE.SphereGeometry(fr, 7, 5), ms[i%2], Math.cos(an)*r, Math.sin(an)*r*1.12 + (Math.sin(an) > 0 ? .05 : 0), 0, false); }
-    if (acc === 5) add(lei, new THREE.SphereGeometry(.06, 8, 6), M(0x4a2410), 0, -r*1.12 - .07, 0, false);
-  } else if (acc === 6) {
-    const sh = new THREE.Group(); sh.position.set(0, 1.06, 0); root.add(sh); const sm = M(0xf2922e), sm2 = M(0xd9701e);
-    const t = add(sh, new THREE.TorusGeometry(.36, .075, 8, 22), sm, 0, 0, .02, false); t.rotation.x = Math.PI/2 - .25; t.scale.set(1, 1.18, 1);
-    const tail = add(sh, new THREE.BoxGeometry(.2, .62, .05), sm2, -.18, -.33, .3, false); tail.rotation.z = .12;
-    add(sh, new THREE.BoxGeometry(.2, .05, .052), M(0xf6c445), -.2, -.62, .3, false);
-  } else if (acc === 7) {
-    const f = new THREE.Group(); f.position.set(.22, .42, -.12); f.rotation.set(-.35, 0, -.45); head.add(f);
-    add(f, new THREE.CylinderGeometry(.012, .012, .62, 5), M(0xe8e0c8), 0, .25, 0, false);
-    const vane = add(f, new THREE.SphereGeometry(.12, 10, 8), M(0x1f8a6a), 0, .5, 0, false); vane.scale.set(.75, 1.5, .25);
-    const eye = add(f, new THREE.SphereGeometry(.06, 10, 8), M(0x1d3f8f), 0, .55, .02, false); eye.scale.set(.8, 1.1, .4);
-    add(f, new THREE.SphereGeometry(.03, 8, 6), M(0x0b1a3a), 0, .56, .04, false);
-  } else if (acc === 4) {
-    const lotus = new THREE.Group(); lotus.position.set(0, -.04, .1); hands[0].add(lotus);
-    const pm = M(0xf28cb1), pm2 = M(0xfbd0e0);
-    for (let i = 0; i < 8; i++) { const an = i/8*Math.PI*2; const pt = ell(lotus, i%2 ? pm : pm2, Math.cos(an)*.07, .08, Math.sin(an)*.07, .045, .11, .03, 8); pt.rotation.set(Math.sin(an)*.5, 0, -Math.cos(an)*.5); }
-    add(lotus, new THREE.SphereGeometry(.04, 8, 6), M(0xf6c445), 0, .1, 0, false);
-  }
-  const staff = new THREE.Group(); staff.position.set(0, .98, .42); staff.visible = false; root.add(staff);
-  add(staff, new THREE.CylinderGeometry(.028, .028, 1.9, 6), M(0xb08a4a), 0, 0, 0, false).rotation.z = Math.PI/2;
-  [-1, 1].forEach(s => add(staff, new THREE.CylinderGeometry(.034, .034, .12, 6), M(0x6b3a1a), s*.9, 0, 0, false).rotation.z = Math.PI/2);
-  const a = {g, root, head, legL:legs[0], legR:legs[1], armL:arms[0], armR:arms[1], eyes, hand:hands[1], handL:hands[0], staff, outfit, robe, robed:false,
-    pose:'idle', cur:Object.assign({}, POSES.idle), phase:0, seed:Math.random()*10, blink:rand(1,4), speed:0, ry:0, timed:null};
-  const legMat0 = legMat, armMat0 = armMat;
-  a.setRobe = on => { a.robed = on; outfit.visible = !on; robe.visible = on; legMeshes.forEach(m => m.material = on ? robeM : legMat0); armMeshes.forEach(m => m.material = on ? skin : armMat0); };
-  g.userData.av = 1; scene.add(g); return a;
-}
-const _hv = new THREE.Vector3();
-/* hands held in front of the chest (namaskar, bowing, hugging…) stay outside the body: the shoulders lean forward just enough */
-function keepHandsOut(a, k){
-  for (const arm of [a.armL, a.armR]) {
-    _hv.set(0, -.47, .04).applyEuler(arm.rotation);
-    const hx = arm.position.x + _hv.x, hy = arm.position.y + _hv.y, hz = _hv.z; let push = 0;
-    if (hz > .08 && hy > .3 && hy < 1.25) { const r = .41 + Math.min(1, Math.max(0, (1.05 - hy) / .86)) * .17; if (Math.abs(hx) < r) push = Math.max(0, Math.sqrt(r*r - hx*hx) - hz); }
-    arm.position.z += (Math.min(push, .32) - arm.position.z) * k;
-  }
-}
-const PRES = {on: false};
-function animAvatar(a, dt, t){
-  const pres = PRES.on && !a.noPres && (a === player.a ? !!player.sitting : a.pose !== 'walk'), wet = pres && a.robed;
-  const p = (pres && !wet ? POSES.presence : POSES[a.pose]) || POSES.idle, k = 1 - Math.exp(-dt*9), c = a.cur;
-  for (const key in p) c[key] = (c[key] || 0) + (p[key] - (c[key] || 0)) * k;
-  let swing = 0, xR = 0, xL = 0, xT = 0;
-  if (a.pose === 'walk') { a.phase += dt * (4 + a.speed*2.2); swing = Math.sin(a.phase); }
-  else if (a.pose === 'eat') { xR = -Math.max(0, Math.sin(t*2.4 + a.seed))*1.1; }
-  else if (a.pose === 'dig') { const s = Math.sin(t*5 + a.seed); xR = xL = -s*.65; xT = s*.12; }
-  else if (a.pose === 'feed') { xR = Math.sin(t*3)*.08; }
-  else if (a.pose === 'silambam') { xR = Math.sin(t*14)*.18; xL = -xR; }
-  a.legL.rotation.set(c.leg + c.lL + swing*.7, 0, -c.splay); a.legR.rotation.set(c.leg + c.lR - swing*.7, 0, c.splay);
-  a.armL.rotation.set(c.armX + c.aL + xL - swing*.55, 0, -(c.armOut + c.oL)); a.armR.rotation.set(c.armX + c.aR + xR + swing*.55, 0, c.armOut + c.oR);
-  keepHandsOut(a, k);
-  a.root.position.y = c.rootY + (a.pose === 'walk' ? Math.abs(Math.sin(a.phase))*.06 : Math.sin(t*1.7 + a.seed)*.012);
-  a.root.rotation.x = c.tilt + xT; a.root.rotation.y = c.spin;
-  const nk = a.pose === 'neck'; a.head.rotation.x = c.head + (nk ? Math.cos(t*1.3 + a.seed)*.28 : 0);
-  a.head.rotation.y = nk ? Math.sin(t*1.3 + a.seed)*.55 : a.head.rotation.y * Math.max(0, 1 - dt*5);
-  if (a.staff.visible && a.pose === 'silambam') a.staff.rotation.z += dt*13;
-  if (a.robeAuto) { const r = inKundArea(a.g.position); if (r !== a.robed) a.setRobe(r); }
-  a.blink -= dt; let e = c.eyes; if (a.blink < 0) { e = Math.min(e, .1); if (a.blink < -.12) a.blink = rand(2,5); } if (pres) e = 0;
-  a.eyes.forEach(m => m.scale.y = e);
-  let d = a.ry - a.g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); a.g.rotation.y += d * (1 - Math.exp(-dt*10));
-  if (!a.noGround) { const gp = a.g.position, h = heightAt(gp.x, gp.z); gp.y += (h - gp.y) * Math.min(1, dt*12); }
-  if (a.timed) { a.timed.t -= dt; if (a.timed.t <= 0) { const fn = a.timed.then; a.pose = a.timed.back; a.timed = null; fn && fn(); } }
-}
 function timedPose(a, pose, dur, then){ a.timed = {t:dur, back: a.pose === 'sit' || a.pose === 'sitNamaskar' ? 'sit' : a.pose === 'eat' ? 'eat' : 'idle', then}; a.pose = pose; }
 function makeLabel(text, mine){
   const c = document.createElement('canvas'); c.width = 320; c.height = 72; const g = c.getContext('2d');
@@ -1509,7 +1308,7 @@ function makeLabel(text, mine){
   const x = (320-w)/2; g.beginPath(); g.moveTo(x+28,8); g.arcTo(x+w,8,x+w,64,28); g.arcTo(x+w,64,x,64,28); g.arcTo(x,64,x,8,28); g.arcTo(x,8,x+w,8,28); g.fill();
   g.fillStyle = mine ? '#3a1c05' : '#5a3a20'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 160, 40);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthWrite:false, transparent:true}));
-  s.scale.set(1.9, .43, 1); s.position.y = 2.5; return s;
+  s.scale.set(1.9, .43, 1); s.position.y = 2.42; s.userData.over = .36; return s;
 }
 
 /* ---------- bullock cart ---------- */
@@ -1553,7 +1352,7 @@ const cart = {g:new THREE.Group(), seg:0, s:0, state:'wait', wait:6, dest:null, 
   });
   const drv = makeAvatar({gender:'m', skin:0x94603a, body:0xf4efe6, sash:0xe5862c, pant:0xefe9dc, beard:true});
   g.add(drv.g); drv.g.position.set(0, 1.28, 1.05); drv.pose = 'sit'; drv.noGround = true;
-  ell(drv.head, M(0xf6f2ea), 0, .36, -.02, .6, .3, .6, 18);
+  add(drv.head, NATURE.merge([0, 1, 2, 3].map(i => new THREE.TorusGeometry(.1 - i*.012, .03, 7, 18).rotateX(Math.PI/2 + (i % 2 ? .22 : -.18)).translate(0, .2 + i*.026, -.005))), M(0xf6f2ea), 0, 0, 0);   // a wound turban
   cart.driver = drv;
   g.position.set(ROUTE[0].x, 0, ROUTE[0].z); g.rotation.y = Math.atan2(ROUTE[1].x-ROUTE[0].x, ROUTE[1].z-ROUTE[0].z);
 })();
@@ -4112,7 +3911,7 @@ function frameBody(){
   if (innerWidth !== lastW || innerHeight !== lastH) { lastW = innerWidth; lastH = innerHeight; renderer.setSize(innerWidth, innerHeight); fitCam(); }
   if (!BIG.ready) { if (!BIG.wait) { BIG.wait = 1; setTimeout(() => { BIG.ready = 1; }); } }   // the very first frame runs before the modules have built their places
   else { if (!NATURE.F.baked) bakeGrass(); const F = NATURE.F, cd = Math.min(F.c.z*.62, 9), hx = pp.x - camera.position.x, hz = pp.z - camera.position.z, l = Math.hypot(hx, hz) || 1; F.c.x = pp.x + hx/l*cd*.55; F.c.y = pp.z + hz/l*cd*.55; const near = Math.abs(pp.x) < 400, vy = pp.x > 1000; F.mesh.visible = Math.abs(pp.x) < 130; if (BIG.near !== near || BIG.vy !== vy) { BIG.near = near; BIG.vy = vy; for (const m of BIG.a) m.visible = near; for (const m of BIG.v) m.visible = vy; } }
-  aimSun(pp); REAL.a.x = t; REAL.p.x = pp.x; REAL.p.y = pp.y; REAL.p.z = pp.z;
+  FEET.tick(); aimSun(pp); REAL.a.x = t; REAL.p.x = pp.x; REAL.p.y = pp.y; REAL.p.z = pp.z;
   updateRoofs();
   coverCheck();
   const nowR = performance.now();
@@ -5201,7 +5000,7 @@ function packMesh(){ const g = new THREE.Group(); g.name = 'vypack'; const or = 
   return g; }
 function stickMesh(){ const g = new THREE.Group(); g.name = 'vystick'; add(g, new THREE.CylinderGeometry(.025, .02, 1.35, 7), M(0x8a5a32), 0, .67, 0, false); add(g, new THREE.SphereGeometry(.04, 8, 6), M(0x5a3a22), 0, 1.36, 0, false); g.position.set(.42, 0, .18); g.rotation.z = -.12; return g; }
 function packSync(){ const r = player.a.root; let pk = r.getObjectByName('vypack'), sk = player.a.g.getObjectByName('vystick'); const on = vyOn();
-  if (on && !pk) { pk = packMesh(); pk.position.set(0, 1.0, -.4); r.add(pk); } if (pk) pk.visible = on;
+  if (on && !pk) { pk = packMesh(); pk.position.set(0, -.02, -.235); pk.scale.setScalar(.72); player.a.chest.add(pk); } if (pk) pk.visible = on;
   if (on && VYS.gear.stick && !sk) { sk = stickMesh(); player.a.g.add(sk); } if (sk) sk.visible = on && !!VYS.gear.stick && !player.sitting; }
 ACTIONS.vyChai = () => { if (!pay(4)) return toast(tr('Not enough coins. Pick up coins on the trail or work on the farm 🌱'));
   VYS.water = Math.min(100, VYS.water + 15); VYS.food = Math.min(100, VYS.food + 10); persist(); hudRender(); timedPose(player.a, 'sip', 1.4); toast('☕ ' + tr('Hot chai on the mountain! +water +food')); };
