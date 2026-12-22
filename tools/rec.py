@@ -18,6 +18,7 @@ def rep(a, b):
     s = s.replace(a, b)
 
 
+rep("renderer.debug.checkShaderErrors = false;", "renderer.debug.checkShaderErrors = !window.__fastShaders;")
 rep("channel('isha-yatra-lobby'", "channel('isha-yatra-test-q7'")
 rep("function localHour(){\n  if (window.__vyHour != null)", "function localHour(){\n  if (window.__hourOv != null) return window.__hourOv;\n  if (window.__vyHour != null)")
 rep("  try { const hq_ = window.__vyHour != null ? window.__vyHour : hourQ;", "  try { const hq_ = window.__vyHour != null ? window.__vyHour : window.__hourOv != null ? window.__hourOv : hourQ;")

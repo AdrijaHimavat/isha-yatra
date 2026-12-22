@@ -116,7 +116,7 @@ function esc_(s){ return String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': 
 
 /* ---------- graphics quality: low / medium / high / automatic ---------- */
 const QL = {level: 'high', auto: 'high', frames: 0, time: 0, decided: false,
-  apply(l){ this.level = l; REAL.a.w = l === 'low' ? 0 : l === 'medium' ? 1 : 2; envRefresh(true); const dpr = devicePixelRatio || 1; renderer.setPixelRatio(l === 'low' ? Math.min(dpr, 1) : l === 'medium' ? Math.min(dpr, 1.5) : Math.min(dpr, 2));
+  apply(l){ this.level = l; REAL.a.w = l === 'low' ? 0 : l === 'medium' ? 1 : 2; if (REAL.q !== REAL.a.w) { REAL.setQ(REAL.a.w); scene.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true; }); } NATURE.level(REAL.a.w); envRefresh(true); const dpr = devicePixelRatio || 1; renderer.setPixelRatio(l === 'low' ? Math.min(dpr, 1) : l === 'medium' ? Math.min(dpr, 1.5) : Math.min(dpr, 2));
     const sh = l !== 'low'; if (renderer.shadowMap.enabled !== sh) { renderer.shadowMap.enabled = sh; scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => m.needsUpdate = true); }); }
     if (sun.shadow && sun.shadow.mapSize) { const s = l === 'high' ? 2048 : 1024; if (sun.shadow.mapSize.x !== s && sh) { sun.shadow.mapSize.set(s, s); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } } }
     try { renderer.setSize(innerWidth, innerHeight, false); } catch (_) {} } };

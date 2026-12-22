@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   for (const url of process.argv.slice(2)) {
     const ctx = await b.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 3, isMobile: true, hasTouch: true});
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-    await p.addInitScript(() => localStorage.setItem('isha-yatra-v2', JSON.stringify({lang: 'en', name: 'Meera', gender: 'f'})));
+    await p.addInitScript(process_Q => localStorage.setItem('isha-yatra-v2', JSON.stringify({lang: 'en', name: 'Meera', gender: 'f', lv: {weather: false, amb: 0, quality: process_Q}})), process.env.Q || 'medium');
     await p.route(/supabase\.co|wss:|youtube|jsdelivr|fonts\.g/, r => r.abort());
     await p.route('https://cdnjs.cloudflare.com/**', r => r.fulfill({path: __dirname + '/../vendor/three-r128.min.js', contentType: 'application/javascript'}));
     const t0 = Date.now(); await p.goto(url); await p.waitForSelector('#startForm button.primary', {timeout: 60000}); const ready = Date.now() - t0;

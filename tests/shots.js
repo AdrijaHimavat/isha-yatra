@@ -13,8 +13,13 @@ const VIEWS = {
   inside:    {p: [0, -26, Math.PI], eye: [0, 3, -23.6], at: [0, 3.2, -34]},
   bhairavi:  {p: [-20, -19, -1.5], eye: [-13.5, 3, -16.5], at: [-30, 3.6, -20]},
   kund:      {p: [32, -14, Math.PI], eye: [35.5, 4.2, -12.5], at: [31, -1, -24]},
+  lawn:      {p: [-20, 28, .6], eye: [-22, 1.9, 21], at: [-14, 1.2, 40]},
   bhiksha:   {p: [22, 25, 1.5], eye: [17, 3.4, 30], at: [36, 2, 24]},
+  banyan:    {p: [52, 78, 1], eye: [47, 3, 74], at: [64, 6, 84]},
+  mango:     {p: [76, 90, 1], eye: [72, 2.6, 82], at: [82, 3, 94]},
+  farm:      {p: [24, -42, 3.1], eye: [22, 3, -40], at: [25, 1, -52]},
   velliangiri: {vy: 60, p: null},
+  summit: {vy: 900, p: null},
 };
 (async () => {
   const b = await chromium.launch({args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});

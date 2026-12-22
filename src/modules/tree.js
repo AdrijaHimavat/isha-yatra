@@ -15,7 +15,7 @@ let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647)/2147483647;
 /* ---------- the banyan ---------- */
 const G = new THREE.Group(); G.position.set(TX, 0, TZ); scene.add(G);
 const TB = new THREE.Group(); G.add(TB);   // solid parts only (the camera bumps into these)
-const bark = M(0x6b5240), bark2 = M(0x7d6450), stone = M(0xb9ae9a);
+const bark = MK_(0x7d6450, 'bark'), bark2 = MK_(0x8c7560, 'bark'), stone = M(0xb9ae9a);
 const limb = (a, b, r0, r1, mat) => { const d = new THREE.Vector3().subVectors(b, a), L = d.length(), m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, L, 9), mat);
   m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); m.castShadow = true; m.receiveShadow = true; TB.add(m); return m; };
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -26,9 +26,8 @@ for (let i = 0; i < 9; i++) { const a = i/9*Math.PI*2 + rnd()*.3, r = 8.5 + rnd(
   limb(V(Math.cos(a)*.6, y0, Math.sin(a)*.6), tip, .55, .22, bark); tips.push(tip);
   for (let j = 0; j < 2; j++) { const k = .45 + j*.35, p = V(Math.cos(a)*r*k, y0 + (y1 - y0)*k - .1, Math.sin(a)*r*k); limb(p, V(p.x + (rnd() - .5)*.6, 0, p.z + (rnd() - .5)*.6), .05, .16, bark2); col(TX + p.x, TZ + p.z, .3); } }
 // canopy clumps
-const CL = []; const cg = new THREE.IcosahedronGeometry(1, 1);
-const leafM = [M(0x3f6b34), M(0x4a7a3c), M(0x55853f), M(0x3a6230)];
-for (let i = 0; i < 46; i++) { const a = rnd()*Math.PI*2, r = Math.sqrt(rnd())*11.5, y = 8.2 + rnd()*2.6 - r*.12, s = 2.4 + rnd()*1.6, m = new THREE.Mesh(cg, leafM[i % 4]);
+const CL = []; const cg = NATURE.crownSet({m: 20, h: 84, c: .5, sd: 2}), leafM = [0x5b8340, 0x688f47, 0x759a4c, 0x527a3c].map(c => NATURE.leafMat(c));
+for (let i = 0; i < 46; i++) { const a = rnd()*Math.PI*2, r = Math.sqrt(rnd())*11.5, y = 8.2 + rnd()*2.6 - r*.12, s = 2.4 + rnd()*1.6, m = NATURE.lod(NATURE.shade(new THREE.Mesh(cg[0], leafM[i % 4]), NATURE.leafTex), cg);
   m.position.set(Math.cos(a)*r, y, Math.sin(a)*r); m.scale.set(s, s*.62, s); m.castShadow = true; m.receiveShadow = true; TB.add(m); CL.push(m); }
 // a stone ring to sit on, and a small sign
 const ring = add(G, new THREE.TorusGeometry(3.4, .32, 6, 28), stone, 0, .3, 0); ring.rotation.x = Math.PI/2;

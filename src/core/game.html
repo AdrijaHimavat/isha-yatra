@@ -652,6 +652,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.debug.checkShaderErrors = false;   // asking for the log makes every new shader wait (tests switch it on)
 $('#app').appendChild(renderer.domElement);
 const canvas = renderer.domElement;
 const scene = new THREE.Scene();
@@ -808,22 +809,23 @@ const grassTex = softTex(512, '#76a04c', [[26, [40, 110], ['rgba(98,140,58,A)','
   [[900, ['#5f8a3c','#8db45e','#6d9444','#a3b866'], [1, 2.4], .45]], [2600, ['#5d8738','#8fb85c','#6a9542','#a7c46c'], [3, 7], .5]);
 grassTex.repeat.set(1/14, 1/14);
 const ground = new THREE.Mesh(new THREE.ShapeGeometry(holedShape(s => s.absarc(0,0,700,0,Math.PI*2,false), KUNDS), 64), new THREE.MeshLambertMaterial({map:grassTex, defines:{ISY_K:KIND.grass}}));
-ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; ground.renderOrder = 1; scene.add(ground);
 const earthTex = softTex(256, '#b47a54', [[18, [20, 60], ['rgba(198,140,100,A)','rgba(160,100,66,A)','rgba(210,160,120,A)'], .5]],
   [[700, ['#9d5432','#d08a5c','#8a4a2c','#e0a77a'], [.6, 1.6], .5], [60, ['#e8d2b4','#a89a88','#cfb89a'], [1.4, 2.8], .55]]);
 earthTex.repeat.set(4,4);
 const earthMat = new THREE.MeshLambertMaterial({map:earthTex, defines:{ISY_K:KIND.earth}, polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-1});
 const pavingTex = noiseTex('#b5aa98', ['#a59a86','#c4b9a7','#9c917d'], 3000); pavingTex.repeat.set(5,5);
 const paveMat = new THREE.MeshLambertMaterial({map:pavingTex, defines:{ISY_K:KIND.paving}, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2});
-const pathEdges = [];
+const BIG = {a: [], v: []};   // heavy scenery of the ashram and of the mountain: only the world you stand in is drawn
+const pathEdges = [], FLATS = [];   // FLATS: every path and paved disc, for the grass map
 function strip(x1,z1,x2,z2,w,mat=earthMat){
-  const L = Math.hypot(x2-x1, z2-z1); const g = new THREE.Group();
+  FLATS.push({x1, z1, x2, z2, w, soil: mat !== paveMat}); const L = Math.hypot(x2-x1, z2-z1); const g = new THREE.Group(); g.userData.flat = 1;
   const geo = new THREE.PlaneGeometry(w, L), uv = geo.attributes.uv; for (let i=0;i<uv.count;i++) uv.setXY(i, uv.getX(i)*w/34, uv.getY(i)*L/34);
   const p = new THREE.Mesh(geo, mat); p.rotation.x = -Math.PI/2; p.receiveShadow = true; g.add(p);
   g.position.set((x1+x2)/2, .02, (z1+z2)/2); g.rotation.y = Math.atan2(x2-x1, z2-z1); scene.add(g);
   if (mat === earthMat) pathEdges.push({x1, z1, x2, z2, w});
 }
-function disc(x,z,r,mat=earthMat,y=.02){ const d = new THREE.Mesh(new THREE.CircleGeometry(r, 48), mat); d.rotation.x=-Math.PI/2; d.position.set(x,y,z); d.receiveShadow=true; scene.add(d); return d; }
+function disc(x,z,r,mat=earthMat,y=.02){ FLATS.push({x, z, r, soil: mat === earthMat || mat.map === earthTex}); const d = new THREE.Mesh(new THREE.CircleGeometry(r, 48), mat); d.userData.flat = 1; d.rotation.x=-Math.PI/2; d.position.set(x,y,z); d.receiveShadow=true; scene.add(d); return d; }
 
 strip(0,68,0,-20,5);
 strip(0,-8,-20,-20,4);
@@ -839,16 +841,20 @@ KUNDS.forEach(k => { const deck = new THREE.Mesh(new THREE.ShapeGeometry(holedSh
   deck.rotation.x = -Math.PI/2; deck.position.y = .03; deck.receiveShadow = true; scene.add(deck); });
 
 /* ---------- mountains: Velliangiri to the west and north ---------- */
-for (let i=0;i<11;i++){
-  const ang = Math.PI*.82 + i*(Math.PI*.8/10) + rand(-.05,.05);
-  const dist = rand(250, 340), r = rand(55, 95), h = i===4 ? 150 : rand(60, 115);
-  const geo = new THREE.ConeGeometry(r, h, 9, 3);
-  const pos = geo.attributes.position;
-  for (let v=0; v<pos.count; v++){ if (pos.getY(v) < h/2 - .1){ pos.setX(v, pos.getX(v)*rand(.85,1.15)); pos.setZ(v, pos.getZ(v)*rand(.85,1.15)); pos.setY(v, pos.getY(v)+rand(-4,4)); } }
-  geo.computeVertexNormals();
-  const m = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({color: i%2? 0x5e7c78 : 0x6b8780, flatShading:true, shininess:0}));
-  m.position.set(Math.cos(ang)*dist, h/2-6, Math.sin(ang)*dist); scene.add(m);
-}
+(() => {   // one continuous range with ridges and gullies: high to the west and north, low hills around the rest
+  const NA = 190, NR = 20, pos = [], clr = [], idx = [], c = new THREE.Color(), c2 = new THREE.Color(), hsh = n => { const v = Math.sin(n*127.1)*43758.5453; return v - Math.floor(v); };
+  const n1 = (x, sd) => { const i = Math.floor(x), f = x - i, u = f*f*(3 - 2*f); return hsh(i + sd)*(1 - u) + hsh(i + 1 + sd)*u; };
+  const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a)/(b - a))); return t*t*(3 - 2*t); };
+  for (let i = 0; i <= NA; i++) { const an = i/NA*Math.PI*2, deg = ((an*180/Math.PI) + 360) % 360, big = sm(128, 165, deg)*(1 - sm(292, 325, deg)), k = i % NA;
+    const crest = 26*(1 - big)*(.55 + .7*n1(k*.09, 3)) + big*(64 + 62*n1(k*.075, 9) + 34*n1(k*.21, 5) + 13*n1(k*.62, 7) + 66*Math.exp(-(((deg - 214)/9)**2)) + 24*Math.exp(-(((deg - 246)/7)**2)));
+    for (let j = 0; j <= NR; j++) { const t = j/NR, r = 152 + 178*t, up = t < .62 ? t/.62 : 1 - (t - .62)/.38*.8, rid = 1 - Math.abs(2*n1(k*.42 + j*.13, 21) - 1), rid2 = n1(k*.9 - j*.55, 33);
+      const h = -5 + crest*(Math.pow(Math.max(0, up), 1.25)*(1 - .3*rid*(1 - up*.6)) + .05*rid2*up); pos.push(Math.cos(an)*r, h, Math.sin(an)*r);
+      const hh = h/150; c.setHex(0x46683c).lerp(c2.setHex(0x6d7a4c), sm(.1, .5, hh + rid2*.2)).lerp(c2.setHex(0x86867a), sm(.42, .85, hh + rid*.22)); c.multiplyScalar(.5 + .62*rid2); clr.push(c.r, c.g, c.b); } }
+  for (let i = 0; i < NA; i++) for (let j = 0; j < NR; j++) { const a = i*(NR + 1) + j, b = a + NR + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(clr, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+  const nn = geo.attributes.normal; for (let j = 0; j <= NR; j++) { const a = j, b = NA*(NR + 1) + j; const x = nn.getX(a) + nn.getX(b), y = nn.getY(a) + nn.getY(b), z = nn.getZ(a) + nn.getZ(b), l = Math.hypot(x, y, z) || 1; nn.setXYZ(a, x/l, y/l, z/l); nn.setXYZ(b, x/l, y/l, z/l); }
+  const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({vertexColors: true, side: THREE.DoubleSide, defines: {ISY_K: KIND.range}})); m.name = 'range'; m.renderOrder = 2; scene.add(m);
+})();
 
 /* ---------- flames ---------- */
 const flames = [];
@@ -1076,7 +1082,8 @@ function buildKund(k){
   add(scene, new THREE.BoxGeometry(W, .2, k.stairZ-k.z0), M(0xb9d6d2), cx, -3.1, (k.z0+k.stairZ)/2, false);
   const sd = (k.z1-k.stairZ)/6;
   for (let i=0;i<6;i++){ const top = -(i+1)*.5, z1 = k.z1 - i*sd; add(scene, new THREE.BoxGeometry(W, top+3.2, sd), M(i%2 ? 0xe2dccd : 0xd7d0bf), cx, (top-3.2)/2, z1 - sd/2, false); }
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(W, Dp), new THREE.MeshPhongMaterial({color:k.water, transparent:true, opacity:.72, shininess:90, specular:0xffffff, emissive:0x0d3a3c}));
+  const wm = NATURE.waterMat(k.gender === 'f' ? 0x8cc7d8 : 0x6cc0bd, k.gender === 'f' ? 0x1f5570 : 0x17595a); wm.uniforms.top = skyU.top; wm.uniforms.mid = skyU.mid; wm.uniforms.sunC = skyU.sunC; wm.uniforms.par = skyU.par; wm.uniforms.amb.value = hemi.color;
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(W, Dp), wm);
   water.rotation.x = -Math.PI/2; water.position.set(cx, -1.9, cz); scene.add(water); k.waterMesh = water;
   add(scene, new THREE.CylinderGeometry(1, 1.2, .4, 24), blackStone, cx, -2.8, k.z0+1.4);
   add(scene, new THREE.CylinderGeometry(.45, .5, 1.6, 20), blackStone, cx, -1.9, k.z0+1.4);
@@ -1248,34 +1255,40 @@ KUNDS.forEach(buildKund);
     if (ok(x,z) && arecas.every(([ax,az]) => Math.hypot(ax-x, az-z) > 2.2)) arecas.push([x, z, rand(.85,1.2)]);
   }
   const dummy = new THREE.Object3D();
-  const trunkI = new THREE.InstancedMesh(new THREE.CylinderGeometry(.22,.34,2.4,7), M(0x6e4a2e), rounds.length);
-  const crownI = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.7, 0), new THREE.MeshPhongMaterial({color:0x4f7d36, flatShading:true, shininess:0}), rounds.length*2);
+  const NT = NATURE, tint = new THREE.Color();
+  const trunkI = new THREE.InstancedMesh(NT.trunk(.3, .17, 2.7, 9, 4), MK_(0x7a5c42, 'bark'), rounds.length);
+  const crownI = NT.lod(NT.shade(new THREE.InstancedMesh(NT.crownSet()[0], NT.leafMat(0xffffff), rounds.length*2), NT.leafTex), NT.crownSet());
+  const shadeI = new THREE.InstancedMesh(NT.blobGeo, NT.blobMat, rounds.length + palms.length); shadeI.renderOrder = 1; scene.add(shadeI);
   rounds.forEach(([x,z,s], i) => {
-    dummy.position.set(x, 1.2*s, z); dummy.rotation.set(0,0,0); dummy.scale.setScalar(s); dummy.updateMatrix(); trunkI.setMatrixAt(i, dummy.matrix);
-    dummy.position.set(x, 3.2*s, z); dummy.rotation.set(rand(0,3), rand(0,3), 0); dummy.scale.set(s*1.2, s, s*1.2); dummy.updateMatrix(); crownI.setMatrixAt(i*2, dummy.matrix);
-    dummy.position.set(x+rand(-.6,.6)*s, 4.2*s, z+rand(-.6,.6)*s); dummy.scale.setScalar(s*.75); dummy.updateMatrix(); crownI.setMatrixAt(i*2+1, dummy.matrix);
+    dummy.position.set(x, .03, z); dummy.rotation.set(0,0,0); dummy.scale.set(5.2*s, 1, 5.2*s); dummy.updateMatrix(); shadeI.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(x, 0, z); dummy.rotation.set(0,rand(0,6),0); dummy.scale.setScalar(s); dummy.updateMatrix(); trunkI.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(x, 3.2*s, z); dummy.rotation.set(0, rand(0,6), 0); dummy.scale.set(s*2.05, s*1.7, s*2.05); dummy.updateMatrix(); crownI.setMatrixAt(i*2, dummy.matrix);
+    dummy.position.set(x+rand(-.6,.6)*s, 4.2*s, z+rand(-.6,.6)*s); dummy.rotation.y = rand(0,6); dummy.scale.set(s*1.4, s*1.3, s*1.4); dummy.updateMatrix(); crownI.setMatrixAt(i*2+1, dummy.matrix);
+    tint.setHSL(rand(.23,.31), rand(.36,.5), rand(.4,.5)); crownI.setColorAt(i*2, tint); crownI.setColorAt(i*2+1, tint.offsetHSL(0, 0, .03));
     col(x, z, .45*s);
   });
-  const leafGeo = new THREE.BoxGeometry(.5, .05, 3.2); leafGeo.translate(0, 0, 1.6);
-  const ptrunk = new THREE.CylinderGeometry(.16, .26, 7, 7); ptrunk.translate(0, 3.5, 0);
-  const palmI = new THREE.InstancedMesh(ptrunk, M(0x8a6a4a), palms.length);
-  const leafI = new THREE.InstancedMesh(leafGeo, new THREE.MeshLambertMaterial({color:0x5c8d34}), palms.length*7);
+  const leafGeo = NT.frond(5).scale(3.1, 3.4, 3.5), NL = 11;
+  const ptrunk = NT.trunk(.24, .14, 7, 9);
+  const palmI = new THREE.InstancedMesh(ptrunk, MK_(0x9a8268, 'bark'), palms.length);
+  const leafI = NT.shade(new THREE.InstancedMesh(leafGeo, NT.leafMat(0x8dbb56, NT.frondTex), palms.length*NL), NT.frondTex);
   palms.forEach(([x,z,s], i) => {
     const tilt = rand(-.12,.12), tilt2 = rand(-.12,.12);
     dummy.position.set(x,0,z); dummy.rotation.set(tilt, 0, tilt2); dummy.scale.setScalar(s); dummy.updateMatrix(); palmI.setMatrixAt(i, dummy.matrix);
+    dummy.position.y = .03; dummy.rotation.set(0,0,0); dummy.scale.set(4*s, 1, 4*s); dummy.updateMatrix(); shadeI.setMatrixAt(rounds.length + i, dummy.matrix);
     const top = new THREE.Vector3(0, 7, 0).applyEuler(new THREE.Euler(tilt,0,tilt2)).multiplyScalar(s).add(new THREE.Vector3(x,0,z));
-    for (let k=0;k<7;k++){ dummy.position.copy(top); dummy.rotation.set(0,0,0); dummy.rotateY(k/7*Math.PI*2 + rand(-.2,.2)); dummy.rotateX(rand(.35,.6)); dummy.scale.setScalar(s); dummy.updateMatrix(); leafI.setMatrixAt(i*7+k, dummy.matrix); }
+    for (let k=0;k<NL;k++){ dummy.position.copy(top); dummy.rotation.set(0,0,0); dummy.rotateY(k/NL*Math.PI*2*1.6 + rand(-.2,.2)); dummy.rotateX(rand(-.55,.4)); dummy.scale.setScalar(s); dummy.updateMatrix(); leafI.setMatrixAt(i*NL+k, dummy.matrix); }
     col(x, z, .35*s);
   });
-  const atrunk = new THREE.CylinderGeometry(.09, .13, 12, 6); atrunk.translate(0, 6, 0);
-  const arecaI = new THREE.InstancedMesh(atrunk, M(0x9a9184), arecas.length);
-  const aleafGeo = new THREE.BoxGeometry(.35, .04, 2.0); aleafGeo.translate(0, 0, 1.0);
-  const aleafI = new THREE.InstancedMesh(aleafGeo, M(0x4f8a30), arecas.length*6);
+  const atrunk = NT.trunk(.12, .085, 12, 7);
+  const arecaI = new THREE.InstancedMesh(atrunk, MK_(0xa9a08c, 'bark'), arecas.length);
+  const aleafGeo = NT.frond(3).scale(2.1, 2.2, 2.3);
+  const aleafI = NT.shade(new THREE.InstancedMesh(aleafGeo, NT.leafMat(0x7fb052, NT.frondTex), arecas.length*7), NT.frondTex);
   arecas.forEach(([x,z,s], i) => {
     dummy.position.set(x,0,z); dummy.rotation.set(rand(-.03,.03),0,rand(-.03,.03)); dummy.scale.set(1, s, 1); dummy.updateMatrix(); arecaI.setMatrixAt(i, dummy.matrix);
-    for (let k=0;k<6;k++){ dummy.position.set(x, 12*s, z); dummy.rotation.set(0,0,0); dummy.scale.setScalar(1); dummy.rotateY(k/6*Math.PI*2 + rand(-.3,.3)); dummy.rotateX(rand(.2,.7)); dummy.updateMatrix(); aleafI.setMatrixAt(i*6+k, dummy.matrix); }
+    for (let k=0;k<7;k++){ dummy.position.set(x, 11.8*s, z); dummy.rotation.set(0,0,0); dummy.scale.setScalar(1); dummy.rotateY(k/7*Math.PI*2 + rand(-.3,.3)); dummy.rotateX(rand(-.75,.2)); dummy.updateMatrix(); aleafI.setMatrixAt(i*7+k, dummy.matrix); }
     col(x, z, .25);
   });
+  BIG.a.push(trunkI, crownI, palmI, leafI, arecaI, aleafI, shadeI);
   [trunkI, crownI, palmI, leafI, arecaI, aleafI].forEach(m => { m.castShadow = true; m.receiveShadow = true; scene.add(m); });
 })();
 
@@ -1449,7 +1462,7 @@ function makeAvatar(o){
     pose:'idle', cur:Object.assign({}, POSES.idle), phase:0, seed:Math.random()*10, blink:rand(1,4), speed:0, ry:0, timed:null};
   const legMat0 = legMat, armMat0 = armMat;
   a.setRobe = on => { a.robed = on; outfit.visible = !on; robe.visible = on; legMeshes.forEach(m => m.material = on ? robeM : legMat0); armMeshes.forEach(m => m.material = on ? skin : armMat0); };
-  scene.add(g); return a;
+  g.userData.av = 1; scene.add(g); return a;
 }
 const _hv = new THREE.Vector3();
 /* hands held in front of the chest (namaskar, bowing, hugging…) stay outside the body: the shoulders lean forward just enough */
@@ -1500,7 +1513,7 @@ function makeLabel(text, mine){
 }
 
 /* ---------- bullock cart ---------- */
-const cartRoadMat = new THREE.MeshLambertMaterial({map:earthTex, color:0xd9b49a, polygonOffset:true, polygonOffsetFactor:-1.5, polygonOffsetUnits:-1.5});
+const cartRoadMat = new THREE.MeshLambertMaterial({map:earthTex, defines:{ISY_K:KIND.earth}, color:0xd9b49a, polygonOffset:true, polygonOffsetFactor:-1.5, polygonOffsetUnits:-1.5});
 ROUTE.forEach((a,i) => { const b = ROUTE[(i+1)%ROUTE.length]; strip(a.x, a.z, b.x, b.z, 3.2, cartRoadMat); disc(a.x, a.z, 1.6, cartRoadMat, .021); });
 const segLen = ROUTE.map((a,i) => { const b = ROUTE[(i+1)%ROUTE.length]; return Math.hypot(b.x-a.x, b.z-a.z); });
 const seatV = new THREE.Vector3(), bullV = new THREE.Vector3();
@@ -2121,15 +2134,18 @@ function setPlotStage(pl, s){ pl.stage = s; pl.plants.visible = s > 0; const sc 
 (() => {
   const g = new THREE.Group(); g.position.set(FM.x, 0, FM.z); scene.add(g);
   const soilMat = new THREE.MeshLambertMaterial({map: soilTex, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3});
-  const sproutM = M(0x5cae3a), ripeM = M(0xd9b23a), stemM = M(0x3f8a2a);
+  const sproutM = M(0x6fa648), ripeM = M(0xd9b23a), stemM = new THREE.MeshLambertMaterial({color: 0x5d8f3c, side: THREE.DoubleSide});
+  // a millet plant: a stem with six arching leaves, and a full ear on top
+  const cropG = (() => { const P = {pos: [], nor: [], uv: [], idx: []}; for (let l = 0; l < 6; l++) { const a = l*2.4, y0 = .08 + l*.07, L = .3 - l*.02, b = P.pos.length/3; for (let i = 0; i <= 3; i++) { const t = i/3, w = .035*Math.sin(Math.PI*(.15 + t*.85)), r = L*t, y = y0 + .22*t - .24*t*t; for (const q of [-1, 1]) { P.pos.push(Math.cos(a)*r - Math.sin(a)*w*q, y, Math.sin(a)*r + Math.cos(a)*w*q); P.nor.push(0, 1, 0); P.uv.push(0, 0); } } for (let i = 0; i < 3; i++) { const q = b + i*2; P.idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } }
+    const st = NATURE.fromGeo(new THREE.CylinderGeometry(.012, .02, .56, 5).translate(0, .28, 0)); return NATURE.build([P, st]); })(), earG = NATURE.rocks[1].clone().scale(.055, .15, .055);
   for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
     const lx = -6 + c*4, lz = -3 + r*3;
     const pm = add(g, new THREE.PlaneGeometry(3.4, 2.4), soilMat, lx, .03, lz, false); pm.rotation.x = -Math.PI/2;
     const plants = new THREE.Group(); plants.position.set(lx, 0, lz); g.add(plants);
     const heads = [];
     for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) { const pg = new THREE.Group(); pg.position.set(-1.2 + i*.8, 0, -.7 + k*.7); plants.add(pg);
-      add(pg, new THREE.CylinderGeometry(.02, .03, .5, 5), stemM, 0, .25, 0, false);
-      heads.push(add(pg, new THREE.ConeGeometry(.12, .3, 6), sproutM, 0, .55, 0, false)); }
+      add(pg, cropG, stemM, 0, 0, 0, false).rotation.y = i*2.1 + k;
+      heads.push(add(pg, earG, sproutM, 0, .62, 0, false)); }
     const pl = {x: FM.x + lx, z: FM.z + lz, plants, heads, ripeM, sproutM, stage: 0};
     pl.spot = {x: pl.x, z: pl.z + 1.75, ry: Math.PI, occ: null, plot: pl};
     setPlotStage(pl, Math.floor(Math.random()*4));
@@ -2296,15 +2312,8 @@ const birds = [];
     Math.hypot(x - KG.x, z - KG.z) < 9.5 || (Math.abs(x - BH.x) < 10.5 && Math.abs(z - BH.z) < 6.5) || (Math.abs(x - FM.x) < 9 && Math.abs(z - FM.z) < 5.5) ||
     (Math.abs(x - GS.x) < 7.5 && Math.abs(z - GS.z) < 5.5) || (Math.abs(x - YH.x) < 9 && Math.abs(z - YH.z) < 7.5) || KUNDS.some(k => x > k.x0 - 3.5 && x < k.x1 + 3.5 && z > k.z0 - 3.5 && z < k.z1 + 5.5) ||
     ROUTE.some((a, i) => segDist(x, z, a, ROUTE[(i + 1) % ROUTE.length]) < 2.2);
-  const geo = new THREE.ConeGeometry(.07, .42, 3); geo.translate(0, .21, 0);
-  const N = 2200, inst = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({color: 0xffffff}), N);
-  const d = new THREE.Object3D(), c3 = new THREE.Color(); let n = 0, tries = 0;
-  while (n < N && tries++ < 5000) { const cx = rand(-70, 70), cz = rand(-60, 95); if (bad(cx, cz)) continue;
-    const k = 3 + (Math.random()*4|0);
-    for (let j = 0; j < k && n < N; j++) { d.position.set(cx + rand(-.5, .5), 0, cz + rand(-.5, .5)); d.rotation.set(rand(-.25, .25), rand(0, 6), rand(-.25, .25)); d.scale.setScalar(rand(.6, 1.3)); d.updateMatrix();
-      inst.setMatrixAt(n, d.matrix); inst.setColorAt(n, c3.setHSL(rand(.22, .3), rand(.45, .6), rand(.26, .38))); n++; } }
-  inst.count = n; scene.add(inst);
-  const fgeo = new THREE.SphereGeometry(.075, 6, 5), FN = 1500, fi = new THREE.InstancedMesh(fgeo, new THREE.MeshLambertMaterial({color: 0xffffff}), FN);
+  const d = new THREE.Object3D(), c3 = new THREE.Color(); NATURE.F.make(scene);
+  const flM = new THREE.MeshLambertMaterial({color: 0xffffff, side: THREE.DoubleSide}), fgeo = NATURE.flower.clone().scale(.085, .085, .085), FN = 1500, fi = new THREE.InstancedMesh(fgeo, flM, FN);
   const FC = [0xf29b1d, 0xf6c445, 0xe0531f, 0xff6fa8, 0xffffff].map(c => new THREE.Color(c)); let fn = 0;
   const bush = (bx, bz) => { if (blocked(bx, bz)) return; const c = pick(FC); for (let j = 0; j < 9 && fn < FN; j++) { d.position.set(bx + rand(-.35, .35), rand(.08, .35), bz + rand(-.35, .35)); d.rotation.set(0, 0, 0); d.scale.setScalar(rand(.8, 1.3)); d.updateMatrix(); fi.setMatrixAt(fn, d.matrix); fi.setColorAt(fn, c); fn++; } };
   for (let z = -15; z < 66; z += 3.2) [-1, 1].forEach(s => { const x = s*rand(3.6, 4.4); if (!STALLS.some(st => Math.hypot(st.x - x, st.z - z) < 3) && Math.hypot(x - N.x, z - N.z) > 5) bush(x, z); });
@@ -2312,8 +2321,8 @@ const birds = [];
   for (let x = -18; x <= 18; x += 3) bush(x, PLAT.z0 - 2.2);
   fi.count = fn; scene.add(fi);
   // pebbles lining the paths
-  { const pg = new THREE.IcosahedronGeometry(.13, 0); pg.scale(1, .55, 1); pg.translate(0, .03, 0);
-    const PN = 2600, pi = new THREE.InstancedMesh(pg, new THREE.MeshLambertMaterial({color: 0xffffff}), PN); let pn = 0;
+  { const pg = NATURE.lump(0, .3, 4).clone().scale(.13, .075, .12); pg.translate(0, .03, 0);
+    const PN = 2600, pi = new THREE.InstancedMesh(pg, MK_(0xffffff, 'rock'), PN); let pn = 0;
     const PC = [0xcdbda3, 0xb8a68b, 0xa8957c, 0xdccdb3, 0x9c8b74].map(c => new THREE.Color(c));
     for (const e of pathEdges) { const L = Math.hypot(e.x2 - e.x1, e.z2 - e.z1), ux = (e.x2 - e.x1)/L, uz = (e.z2 - e.z1)/L;
       for (let t = 0; t < L && pn < PN; t += rand(.22, .6)) for (const sd of [-1, 1]) { if (Math.random() < .18) continue; const off = e.w/2 + rand(-.08, .16), x = e.x1 + ux*t - uz*off*sd, z = e.z1 + uz*t + ux*off*sd;
@@ -2321,16 +2330,16 @@ const birds = [];
         d.position.set(x, 0, z); d.rotation.set(0, rand(0, 6), 0); d.scale.setScalar(rand(.75, 1.3)); d.updateMatrix(); pi.setMatrixAt(pn, d.matrix); pi.setColorAt(pn, pick(PC)); pn++; } }
     pi.count = pn; pi.receiveShadow = true; scene.add(pi); }
   // round shrubs, rocks and wild flowers scattered on the grass
-  { const sg = new THREE.IcosahedronGeometry(.5, 1); sg.scale(1, .72, 1); sg.translate(0, .3, 0);
-    const SN = 520, si = new THREE.InstancedMesh(sg, new THREE.MeshLambertMaterial({color: 0xffffff, flatShading: true}), SN); let sn = 0;
-    const rg = new THREE.DodecahedronGeometry(.45, 0); rg.scale(1, .6, .85); rg.translate(0, .12, 0);
-    const RN = 160, ri = new THREE.InstancedMesh(rg, new THREE.MeshLambertMaterial({color: 0xffffff, flatShading: true}), RN); let rn = 0;
-    const wg = new THREE.SphereGeometry(.06, 4, 3), WN = 1600, wi = new THREE.InstancedMesh(wg, new THREE.MeshLambertMaterial({color: 0xffffff}), WN); let wn = 0;
+  { const sgs = NATURE.crownSet({m: 30, h: 54, c: .42, sd: 4}).map(g => g.clone().scale(.52, .5, .52).translate(0, .3, 0));
+    const SN = 520, si = NATURE.lod(NATURE.shade(new THREE.InstancedMesh(sgs[0], NATURE.leafMat(0xffffff), SN), NATURE.leafTex), sgs); let sn = 0;
+    const rg = NATURE.rocks[1].clone().scale(.46, .3, .4); rg.translate(0, .1, 0);
+    const RN = 160, ri = new THREE.InstancedMesh(rg, MK_(0xffffff, 'rock'), RN); let rn = 0;
+    const wg = NATURE.flower.clone().scale(.075, .075, .075), WN = 1600, wi = new THREE.InstancedMesh(wg, flM, WN); let wn = 0;
     const SC = [0x4f7d36, 0x5b8a3a, 0x6a9a44, 0x46733a].map(c => new THREE.Color(c)), RC = [0xa89c8c, 0xb8ad9d, 0x968a7b].map(c => new THREE.Color(c));
     const WC = [0xffffff, 0xf6d24a, 0xf4a3c0, 0xc9a7f2, 0xffe9a8].map(c => new THREE.Color(c));
     let tries = 0;
     while (tries++ < 9000 && (sn < SN - 3 || rn < RN || wn < WN - 8)) {
-      const x = rand(-75, 75), z = rand(-65, 100); if (bad(x, z) || heightAt(x, z) !== 0 || pathEdges.some(o => segDist(x, z, {x:o.x1, z:o.z1}, {x:o.x2, z:o.z2}) < o.w/2 + .5)) continue;
+      const x = rand(-75, 75), z = rand(-65, 100); if (bad(x, z) || heightAt(x, z) !== 0 || Math.hypot(x - D.x, z - D.z) < 17.5 || FLATS.some(f => f.r ? Math.hypot(x - f.x, z - f.z) < f.r + .3 : segDist(x, z, {x:f.x1, z:f.z1}, {x:f.x2, z:f.z2}) < f.w/2 + .4) || pathEdges.some(o => segDist(x, z, {x:o.x1, z:o.z1}, {x:o.x2, z:o.z2}) < o.w/2 + .5)) continue;
       const r = Math.random();
       if (r < .4 && sn < SN - 3) { const k = 1 + (Math.random()*3|0), c = pick(SC);
         for (let j = 0; j < k; j++) { d.position.set(x + rand(-.45, .45), 0, z + rand(-.45, .45)); d.rotation.set(0, rand(0, 6), 0); d.scale.setScalar(rand(.55, 1.15)); d.updateMatrix(); si.setMatrixAt(sn, d.matrix); si.setColorAt(sn, c.clone().offsetHSL(0, 0, rand(-.04, .04))); sn++; } }
@@ -3704,7 +3713,7 @@ function tzOpts(sel){
   sel.value = save.tz || '';
 }
 // sky keyframes by local hour: [hour, sky top, sky middle, horizon, fog, hemisphere sky, ground, hemisphere strength, sun colour, sun strength, clouds]
-const NIGHT = [0x0a1430, 0x1a2646, 0x151c30, 0x192236, 0x7d93c6, 0x1b1d2b, .3, 0x9fb4ff, .14, 0x3a4460];
+const NIGHT = [0x0a1430, 0x1a2646, 0x151c30, 0x192236, 0x8a9fd2, 0x262a3a, .38, 0x9fb4ff, .2, 0x3a4460];
 const KF = [[0, ...NIGHT], [4.8, ...NIGHT],
   [5.7, 0x5f78a8, 0xf0b48a, 0xe6b196, 0xcfae9e, 0xc9c2d6, 0x4e463e, .5, 0xff9d62, .34, 0xffd2b4],
   [6.7, 0x7fa0cc, 0xf8d2a2, 0xf3cfa6, 0xe6cbb0, 0xe2dcdc, 0x6b5a42, .58, 0xffbe82, .86, 0xffe6cc],
@@ -3956,6 +3965,21 @@ function glowPass(){
     pass(GLOW.out, GLOW.a.texture, .3, 0, null); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = su;
   } catch (e) { GLOW.ok = false; renderer.setRenderTarget(null); renderer.autoClear = true; renderer.shadowMap.autoUpdate = true; }
 }
+/* the grass map: drawn once from the paths, plazas and buildings that really stand here. R = grass grows, G = bare soil by a path */
+function bakeGrass(){
+  const F = NATURE.F, S = F.SIZE, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d', {willReadFrequently: true}), X = x => (x - F.X0)/F.W*S, Z = z => (z - F.Z0)/F.W*S, K = S/F.W;
+  g.fillStyle = 'rgb(255,0,0)'; g.fillRect(0, 0, S, S); g.lineCap = 'round';
+  const flats = (grow, col, soil) => { for (const f of FLATS) { if (soil && !f.soil) continue; g.strokeStyle = g.fillStyle = col; if (f.r) { g.beginPath(); g.arc(X(f.x), Z(f.z), (f.r + grow)*K, 0, 7); g.fill(); } else { g.lineWidth = (f.w + grow*2)*K; g.beginPath(); g.moveTo(X(f.x1), Z(f.z1)); g.lineTo(X(f.x2), Z(f.z2)); g.stroke(); } } };
+  flats(.95, 'rgb(255,90,0)', 1); flats(.6, 'rgb(170,170,0)', 1); flats(.3, 'rgb(40,255,0)', 1); flats(.15, 'rgb(0,0,0)');
+  const box = new THREE.Box3(), rect = (x0, z0, x1, z1) => g.fillRect(X(x0), Z(z0), (x1 - x0)*K, (z1 - z0)*K); g.fillStyle = 'rgb(0,0,0)';
+  const walk = o => { if (o.userData.flat || o.userData.av || o.isInstancedMesh || o.isSprite || o.isPoints || o === ground || o.name === 'range') return;
+    if (o.isMesh && o.geometry) { box.setFromObject(o); const w = box.max.x - box.min.x, h = box.max.z - box.min.z; if (box.min.y < .14 && box.max.y > -.5 && w > .5 && h > .5 && w < 60 && h < 60 && Math.abs(box.min.x) < 130) rect(box.min.x - .12, box.min.z - .12, box.max.x + .12, box.max.z + .12); return; }
+    for (const k of o.children) walk(k); };
+  scene.updateMatrixWorld(); for (const o of scene.children) walk(o);
+  for (const k of KUNDS) rect(k.x0 - 3.2, k.z0 - 3.2, k.x1 + 3.2, k.z1 + 5.2); rect(PLAT.x0 - .3, PLAT.z0 - .3, PLAT.x1 + .3, PLAT.z1 + .3);
+  const im = g.getImageData(0, 0, S, S), t = F.mask[0]; t.image = {data: new Uint8Array(im.data.buffer), width: S, height: S}; t.needsUpdate = true;   // same texture object: every material already holds it
+  F.baked = true;
+}
 // the shadow box sits a little ahead of the camera and moves in whole shadow-map pixels, so shadow edges stay still while you walk
 const sunQ = new THREE.Quaternion(), sunR = new THREE.Vector3(), sunU = new THREE.Vector3(), sunM = new THREE.Matrix4(), sunC0 = new THREE.Vector3(), V0_ = new THREE.Vector3(), VUP_ = new THREE.Vector3(0, 1, 0);
 function aimSun(pp){
@@ -4086,6 +4110,8 @@ function frameBody(){
   { const f = (innerHeight > innerWidth ? 58 : 50) + (inside ? 18 : 0); if (Math.abs(camera.fov - f) > .05) { camera.fov += (f - camera.fov) * Math.min(1, dt*4); camera.updateProjectionMatrix(); } }
   if (player.label) player.label.visible = pa.g.visible && !dsWatch && !window.__phOn && camera.position.distanceTo(pp) > 5.2;
   if (innerWidth !== lastW || innerHeight !== lastH) { lastW = innerWidth; lastH = innerHeight; renderer.setSize(innerWidth, innerHeight); fitCam(); }
+  if (!BIG.ready) { if (!BIG.wait) { BIG.wait = 1; setTimeout(() => { BIG.ready = 1; }); } }   // the very first frame runs before the modules have built their places
+  else { if (!NATURE.F.baked) bakeGrass(); const F = NATURE.F, cd = Math.min(F.c.z*.62, 9), hx = pp.x - camera.position.x, hz = pp.z - camera.position.z, l = Math.hypot(hx, hz) || 1; F.c.x = pp.x + hx/l*cd*.55; F.c.y = pp.z + hz/l*cd*.55; const near = Math.abs(pp.x) < 400, vy = pp.x > 1000; F.mesh.visible = Math.abs(pp.x) < 130; if (BIG.near !== near || BIG.vy !== vy) { BIG.near = near; BIG.vy = vy; for (const m of BIG.a) m.visible = near; for (const m of BIG.v) m.visible = vy; } }
   aimSun(pp); REAL.a.x = t; REAL.p.x = pp.x; REAL.p.y = pp.y; REAL.p.z = pp.z;
   updateRoofs();
   coverCheck();
@@ -4742,9 +4768,9 @@ window.__vyResolve = p => { const q = VY.nearest(p.x, p.z); if (!q) return;
   }
   for (let r = 0; r < rows - 1; r++) for (let c = 0; c < ncol - 1; c++) { const a = r*ncol + c, b = a + 1, d = a + ncol, e = d + 1; idx.push(a, d, b, b, d, e); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(clr, 3)); g.setIndex(idx); g.computeVertexNormals();
-  const ground = new THREE.Mesh(g, new THREE.MeshLambertMaterial({vertexColors: true})); ground.receiveShadow = true; scene.add(ground);
+  const ground = new THREE.Mesh(g, new THREE.MeshLambertMaterial({vertexColors: true, defines: {ISY_K: KIND.earth}})); ground.receiveShadow = true; scene.add(ground); BIG.v.push(ground);
   // trees, bamboo and rocks (instanced)
-  const dummy = new THREE.Object3D(), place_ = (im, list) => { list.forEach((m, k) => { dummy.position.set(m[0], m[1], m[2]); dummy.rotation.set(0, m[4] || 0, 0); dummy.scale.set(m[3], m[3]*(m[5] || 1), m[3]); dummy.updateMatrix(); im.setMatrixAt(k, dummy.matrix); }); im.castShadow = true; scene.add(im); };
+  const dummy = new THREE.Object3D(), place_ = (im, list) => { list.forEach((m, k) => { dummy.position.set(m[0], m[1], m[2]); dummy.rotation.set(0, m[4] || 0, 0); dummy.scale.set(m[3], m[3]*(m[5] || 1), m[3]); dummy.updateMatrix(); im.setMatrixAt(k, dummy.matrix); }); im.castShadow = true; scene.add(im); BIG.v.push(im); };
   let seed = 3; const rnd = () => (seed = (seed*16807) % 2147483647)/2147483647;
   const trees = [], pines = [], bamboo = [], rocks = [];
   for (let i = 0; i < 1400; i++) { const sI = rnd()*LEN, side = rnd() < .5 ? -1 : 1, o = side*(S[Math.round(sI)].w + 6.5 + rnd()*31), a = VY.at(sI, o), hill = S[Math.round(sI)].hill, sc = .7 + rnd()*.8;
@@ -4754,22 +4780,26 @@ window.__vyResolve = p => { const q = VY.nearest(p.x, p.z); if (!q) return;
     else if (hill === 3 || hill === 5) (rnd() < .3 ? trees : rocks).push([a.x, a.y, a.z, sc*.8, rnd()*6]);
     else trees.push([a.x, a.y, a.z, sc, rnd()*6]); }
   window.__vyObs = {trees, pines, bamboo, rocks};
-  const trunk = new THREE.CylinderGeometry(.12, .2, 3, 6); trunk.translate(0, 1.5, 0);
-  const crown = new THREE.IcosahedronGeometry(1.5, 0); crown.translate(0, 3.6, 0);
-  const pine = new THREE.ConeGeometry(1.2, 4.2, 7); pine.translate(0, 2.6, 0);
-  const bam = new THREE.CylinderGeometry(.06, .07, 6, 5); bam.translate(0, 3, 0);
-  const rock = new THREE.DodecahedronGeometry(.8, 0); rock.translate(0, .3, 0);
-  [[trunk, 0x6b4a2e, trees], [crown, 0x3f7a35, trees], [trunk, 0x5a3e28, pines], [pine, 0x2f5a35, pines], [bam, 0x8aa84a, bamboo], [rock, 0x8a857c, rocks]].forEach(([geo, c, L]) => {
-    if (!L.length) return; place_(new THREE.InstancedMesh(geo, M(c), L.length), L); });
-  // bamboo clumps: three stems per spot
-  const bam2 = new THREE.InstancedMesh(bam, M(0x7a9a40), bamboo.length*2); place_(bam2, bamboo.flatMap(b => [[b[0] + .4, b[1], b[2] + .2, b[3]*.9, b[4]], [b[0] - .3, b[1], b[2] - .3, b[3]*.8, b[4]]]));
+  const NT = NATURE, tint = new THREE.Color(), tr3 = NT.trunk(.2, .1, 3, 7, 3), leafy = (set, list, y, sx, sy, hue) => { const im = NT.lod(NT.shade(new THREE.InstancedMesh(set[0], NT.leafMat(0xffffff), list.length), NT.leafTex), set.map(g => g.clone().scale(sx, sy, sx).translate(0, y, 0)));
+    list.forEach((m, k) => im.setColorAt(k, tint.setHSL(hue + rnd()*.06,   .32 + rnd()*.16, .36 + rnd()*.12))); place_(im, list); };
+  const bam = new THREE.CylinderGeometry(.045, .06, 6, 6, 4); bam.translate(0, 3, 0);
+  if (trees.length) { place_(new THREE.InstancedMesh(tr3, MK_(0x7a5a3e, 'bark'), trees.length), trees); leafy(NT.crownSet({m: 16, h: 48, c: .56, sd: 3}), trees, 3.6, 1.75, 1.6, .22); }
+  if (pines.length) { place_(new THREE.InstancedMesh(tr3, MK_(0x5e4430, 'bark'), pines.length), pines); leafy(NT.crownSet({m: 16, h: 44, c: .54, sd: 8}), pines, 3.0, 1.25, 2.3, .28); }
+  if (rocks.length) place_(new THREE.InstancedMesh(NT.rocks[1].clone().scale(.95, .72, .85).translate(0, .3, 0), MK_(0x8f8a80, 'rock'), rocks.length), rocks);
+  // bamboo clumps: three stems per spot with a feathery top
+  const bamAll = bamboo.flatMap(b => [b, [b[0] + .4, b[1], b[2] + .2, b[3]*.9, b[4]], [b[0] - .3, b[1], b[2] - .3, b[3]*.8, b[4]]]);
+  if (bamAll.length) { place_(new THREE.InstancedMesh(bam, M(0x8aa04c), bamAll.length), bamAll); leafy(NT.crownSet({m: 12, h: 30, c: .6, sd: 6}), bamboo, 5.2, .95, 1.7, .2); }
+  // grass tufts along the trail
+  { const tg = NT.F.mesh.geometry, tm = new THREE.MeshLambertMaterial({color: 0x86a552, side: THREE.DoubleSide, defines: {ISY_K: KIND.blade}}), SEGL = 48; window.__vyTufts = [];
+    for (let s0 = 0; s0 < LEN; s0 += SEGL) { const im = new THREE.InstancedMesh(tg, tm, 460); for (let k = 0; k < 460; k++) { const s = s0 + rnd()*SEGL, q = S[Math.min(LEN, Math.round(s))], sd = rnd() < .5 ? -1 : 1, a = VY.at(s, sd*(q.w + .25 + rnd()*rnd()*7.5)), sc = .26 + rnd()*.34; dummy.position.set(a.x, a.y - .02, a.z); dummy.rotation.set(0, rnd()*6, 0); dummy.scale.set(.8 + sc, sc, .8 + sc); dummy.updateMatrix(); im.setMatrixAt(k, dummy.matrix); im.setColorAt(k, tint.setHSL(.1 + rnd()*.05, .3, .8 + rnd()*.15)); }
+      im.frustumCulled = false; im.receiveShadow = true; im.visible = false; scene.add(im); window.__vyTufts.push([s0 + SEGL/2, im]); } }
   // distant ridges for a skyline
-  const ridgeM = new THREE.MeshLambertMaterial({color: 0x6f86a0});
+  const ridgeM = new THREE.MeshLambertMaterial({color: 0x5e7a58, defines: {ISY_K: KIND.range}}), ridgeG = [NATURE.lump(4, .34, 5), NATURE.lump(4, .3, 9)];
   // ridges only where no part of the trail is near (they used to stand on the path and block the view)
   const far = (x, z, rad) => { for (let i = 0; i <= LEN; i += 8) { const p = S[i]; if (Math.hypot(p.x - x, p.z - z) < rad + 70) return false; } return true; };
   let placed = 0; for (let k = 0; k < 400 && placed < 30; k++) { const i = Math.floor(rnd()*LEN), p = S[i], side = rnd() < .5 ? -1 : 1, off = 160 + rnd()*160, rad = 45 + rnd()*45;
     const x = p.x + p.tz*off*side, z = p.z - p.tx*off*side; if (!far(x, z, rad)) continue;
-    const m = new THREE.Mesh(new THREE.ConeGeometry(rad, 80 + rnd()*90, 6), ridgeM); m.position.set(x, p.y + 10 + rnd()*20, z); scene.add(m); placed++; }
+    const m = new THREE.Mesh(ridgeG[placed % 2], ridgeM); m.scale.set(rad*1.3, 62 + rnd()*60, rad*1.3); m.rotation.y = rnd()*6; m.position.set(x, p.y - 14 + rnd()*16, z); scene.add(m); BIG.v.push(m); placed++; }
 })();
 
 /* ---------- places on the mountain ---------- */
@@ -5312,6 +5342,7 @@ function chestTick(dt, t){
 /* ---------- every frame ---------- */
 let uiT = 0, dnT = 0, prevY = null;
 window.__vyTick = (dt, t) => {
+  if (vyOn()) { const s = sAt(), far = [45, 60, 90][REAL.a.w]; for (const [m, im] of window.__vyTufts) im.visible = Math.abs(m - s) < far; }
   PICK.forEach(p => { if (p.m.visible) p.m.rotation.z += dt*3; });
   if (!vyOn()) { packSync(); const pp = player.a.g.position, nb = Math.hypot(pp.x - BUSSTOP.x, pp.z - BUSSTOP.z - 1.6) < 5.8; if (nb !== VY._nb) { VY._nb = nb; refreshUI(); } return; }
   const P = player.a.g.position, q = VY.nearest(P.x, P.z); if (!q) return; const s = q.sf; packSync(); lifeTick(dt, t, P, s);

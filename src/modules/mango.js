@@ -25,8 +25,8 @@ let seed = 23; const rnd = () => (seed = (seed*16807) % 2147483647)/2147483647;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 /* ---------- mango trees ---------- */
-const barkM = M(0x5a4232), bark2 = M(0x6a4e3a), canM = [M(0x2c5527), M(0x356330), M(0x264a22), M(0x3e6e34)];
-const ICO = new THREE.IcosahedronGeometry(1, 1);
+const barkM = MK_(0x6a5140, 'bark'), bark2 = MK_(0x7a5e48, 'bark'), canM = [0x45713a, 0x527f42, 0x3e6634, 0x5c8a48].map(c => NATURE.leafMat(c, NATURE.mangoTex));
+const ICO = NATURE.crownSet({m: 20, h: 64, c: .52, sd: 5}), leafy = m => NATURE.lod(NATURE.shade(m, NATURE.mangoTex), ICO);
 const FRUIT_G = new THREE.SphereGeometry(.075, 10, 8); FRUIT_G.scale(.85, 1.3, .78); FRUIT_G.translate(0, -.1, 0);
 const FLOWER_G = new THREE.SphereGeometry(.042, 6, 5); FLOWER_G.scale(1, 2.2, 1); FLOWER_G.translate(0, .05, 0);
 const SEED_G = new THREE.SphereGeometry(.06, 10, 8); SEED_G.scale(1.5, .55, 1);
@@ -47,9 +47,9 @@ function makeTree(x, z, scale, nFruit){
   limb(solid, V(0, 0, 0), V(.05, 1.6, 0), .3, .22, barkM);
   const cy = 3.75;
   for (let i = 0; i < 5; i++) { const a = i/5*Math.PI*2 + rnd()*.5, r = 1.5 + rnd()*.6; limb(solid, V(0, 1.45, 0), V(Math.cos(a)*r, 2.9 + rnd()*.6, Math.sin(a)*r), .17, .08, i % 2 ? barkM : bark2); }
-  for (let i = 0; i < 15; i++) { const a = rnd()*Math.PI*2, rr = Math.sqrt(rnd()), s = 1.15 + rnd()*.5, m = new THREE.Mesh(ICO, canM[i % 4]);
+  for (let i = 0; i < 15; i++) { const a = rnd()*Math.PI*2, rr = Math.sqrt(rnd()), s = 1.15 + rnd()*.5, m = leafy(new THREE.Mesh(ICO[0], canM[i % 4]));
     m.position.set(Math.cos(a)*rr*2.3, cy + (rnd() - .35)*1.1 - rr*.35, Math.sin(a)*rr*2.3); m.scale.set(s, s*.72, s); m.castShadow = true; m.receiveShadow = true; solid.add(m); }
-  { const m = new THREE.Mesh(ICO, canM[1]); m.position.set(0, cy + .75, 0); m.scale.set(1.7, 1.1, 1.7); m.castShadow = true; solid.add(m); }
+  { const m = leafy(new THREE.Mesh(ICO[0], canM[1])); m.position.set(0, cy + .75, 0); m.scale.set(1.7, 1.1, 1.7); m.castShadow = true; solid.add(m); }
   // flowers: little cream panicles poking out of the dome
   const NF = 240, fl = new THREE.InstancedMesh(FLOWER_G, flowerMat, NF), fd = []; fl.castShadow = false; big.add(fl);
   for (let i = 0; i < NF; i++) { const a = rnd()*Math.PI*2, yy = -.25 + rnd()*1.15, u = Math.sqrt(Math.max(0, 1 - yy*yy)), n = V(Math.cos(a)*u, yy, Math.sin(a)*u).normalize();
