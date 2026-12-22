@@ -699,7 +699,7 @@ function envRefresh(force){
     if (!ENV.gen) { ENV.gen = new THREE.PMREMGenerator(renderer); ENV.sc = new THREE.Scene(); ENV.sc.add(new THREE.Mesh(new THREE.SphereGeometry(50, 24, 16), skyMat(true)));
       ENV.floor = new THREE.Mesh(new THREE.CircleGeometry(49, 24), new THREE.MeshBasicMaterial()); ENV.floor.rotation.x = -Math.PI/2; ENV.floor.position.y = -3; ENV.sc.add(ENV.floor); }
     ENV.floor.material.color.copy(hemi.groundColor).multiplyScalar(.75); const g = ENV.floor.material.color; g.setRGB(g.r*g.r, g.g*g.g, g.b*g.b);
-    const rt = ENV.gen.fromScene(ENV.sc, .03, .1, 100); if (ENV.rt) ENV.rt.dispose(); ENV.rt = rt; scene.environment = rt.texture; ENV.sig = sig; ENV.at = now;
+    const rt = ENV.gen.fromScene(ENV.sc, 0, .1, 100); if (ENV.rt) ENV.rt.dispose(); ENV.rt = rt; scene.environment = rt.texture; ENV.sig = sig; ENV.at = now;
   } catch (e) { ENV.sig = sig; ENV.at = now; }
 }
 const matCache = {};
@@ -817,6 +817,11 @@ earthTex.repeat.set(4,4);
 const earthMat = new THREE.MeshLambertMaterial({map:earthTex, defines:{ISY_K:KIND.earth}, polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-1});
 const pavingTex = noiseTex('#b5aa98', ['#a59a86','#c4b9a7','#9c917d'], 3000); pavingTex.repeat.set(5,5);
 const paveMat = new THREE.MeshLambertMaterial({map:pavingTex, defines:{ISY_K:KIND.paving}, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2});
+// The first pictures bring in a few kinds of surface at a time: every new kind makes the graphics card prepare a shader, and all of them at once would freeze the start page.
+const WARM = {on: true, seen: new Set(), n: 0};
+function warmRender(){ const hid = []; let left = 3; scene.traverseVisible(o => { if (!o.material || o.isLight) return; const m = Array.isArray(o.material) ? o.material[0] : o.material, k = [m.type, m.customProgramCacheKey(), JSON.stringify(m.defines || 0), !!m.map, !!m.vertexColors, m.side, m.transparent, m.alphaTest, m.flatShading, !!o.isSkinnedMesh, !!o.isInstancedMesh, !!o.instanceColor, o.receiveShadow, o.castShadow].join();
+    if (WARM.seen.has(k)) return; if (left > 0) { left--; WARM.seen.add(k); return; } hid.push(o, o.layers.mask); o.layers.mask = 0; });
+  try { renderer.render(scene, camera); } finally { for (let i = 0; i < hid.length; i += 2) hid[i].layers.mask = hid[i + 1]; } if (BIG.ready && !hid.length || ++WARM.n > 90) WARM.on = false; }
 const BIG = {a: [], v: []};   // heavy scenery of the ashram and of the mountain: only the world you stand in is drawn
 const pathEdges = [], FLATS = [];   // FLATS: every path and paved disc, for the grass map
 function strip(x1,z1,x2,z2,w,mat=earthMat){
@@ -1354,7 +1359,7 @@ const cart = {g:new THREE.Group(), seg:0, s:0, state:'wait', wait:6, dest:null, 
   });
   const drv = makeAvatar({gender:'m', skin:0x94603a, body:0xf4efe6, sash:0xe5862c, pant:0xefe9dc, beard:true});
   g.add(drv.g); drv.g.position.set(0, 1.28, 1.05); drv.pose = 'sit'; drv.noGround = true;
-  add(drv.head, NATURE.merge([0, 1, 2, 3].map(i => new THREE.TorusGeometry(.118 - i*.02, .032, 7, 18).rotateX(Math.PI/2 + (i % 2 ? .22 : -.18)).translate(0, .2 + i*.024, -.005))), M(0xf6f2ea), 0, 0, 0);   // a wound turban
+  add(drv.head, NATURE.merge([0, 1, 2, 3, 4].map(i => new THREE.TorusGeometry(.47 - i*.085, .125, 9, 30).rotateX(Math.PI/2 + (i % 2 ? .16 : -.14)).translate(0, .27 + i*.085, -.03))), M(0xf6f2ea), 0, 0, 0);   // a wound turban
   cart.driver = drv;
   g.position.set(ROUTE[0].x, 0, ROUTE[0].z); g.rotation.y = Math.atan2(ROUTE[1].x-ROUTE[0].x, ROUTE[1].z-ROUTE[0].z);
 })();
@@ -1801,11 +1806,10 @@ function setHandItem(a, kind){
   if (window.__mgHand && __mgHand(a, kind)) {}
   else if (kind === 'banana') { const b = add(a.hand, new THREE.TorusGeometry(.13, .04, 6, 12, Math.PI*.8), M(0xf2d23c), 0, 0, .08, false); b.rotation.y = Math.PI/2; }
   else if (kind === 'leaves') { for (let i = 0; i < 3; i++) { const l = add(a.hand, new THREE.PlaneGeometry(.12, .34), LEAF_HAND_MAT, (i-1)*.04, .05, .1, false); l.rotation.set(-.6, 0, (i-1)*.4); } }
-  else if (kind === 'hoe') { const s = add(a.hand, new THREE.CylinderGeometry(.017, .02, 1.05, 8), M(0x8a5a2e), 0, 0, .27, false); s.rotation.x = Math.PI/2; add(a.hand, new THREE.BoxGeometry(.17, .02, .2), M(0x8f8f95), 0, -.07, .77, false).rotation.x = .9; }
+  else if (kind === 'hoe') { const s = add(a.hand, new THREE.CylinderGeometry(.025, .025, 1.1, 6), M(0x8a5a2e), 0, 0, .35, false); s.rotation.x = Math.PI/2; add(a.hand, new THREE.BoxGeometry(.28, .04, .18), M(0x8f8f95), 0, -.08, .88, false); }
   else if (kind === 'cup') { add(a.hand, new THREE.CylinderGeometry(.065, .05, .15, 12), STEEL, 0, 0, .06, false); }
   else if (kind === 'plate') { add(a.hand, new THREE.CylinderGeometry(.17, .14, .03, 18), STEEL, 0, -.02, .08, false); const f = add(a.hand, new THREE.SphereGeometry(.1, 12, 8, 0, Math.PI*2, 0, Math.PI/2), new THREE.MeshLambertMaterial({color: 0xd9792b}), 0, .0, .08, false); f.name = 'akfood'; f.scale.y = .7; }
   else if (kind === 'bucket') { add(a.hand, new THREE.CylinderGeometry(.13, .1, .22, 12), brass, 0, -.1, 0, false); add(a.hand, new THREE.TorusGeometry(.12, .012, 5, 12, Math.PI), brass, 0, .02, 0, false); }
-  const k = kind === 'hoe' ? 1 : .74; for (const c of a.hand.children) { c.position.multiplyScalar(k); c.scale.multiplyScalar(k); }
 }
 const STEEL = new THREE.MeshStandardMaterial({color:0xd8dde2, metalness:.85, roughness:.25});
 const LEAF_HAND_MAT = new THREE.MeshLambertMaterial({color: 0x4f9a30, side: THREE.DoubleSide});
@@ -3146,6 +3150,7 @@ function refreshUI(){
   if (window.__jrUI) try { const o = __jrUI(primary, sec); if (o) { ({primary, sec} = o); name = o.name; info = o.info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } } catch (e) { reportErr(e, 'ui:__jrUI'); }
   if (window.__vyUI) try { const o = __vyUI(z, primary, sec, name, info); if (o) { ({primary, sec, name, info} = o); $('#placeName').textContent = name; $('#placeInfo').textContent = info; } } catch (e) { reportErr(e, 'ui:__vyUI'); }
   if (window.__drUI) try { const o = __drUI(primary, sec); if (o) { ({primary, sec} = o); if (o.name) { name = o.name; info = o.info || info; $('#placeName').textContent = name; $('#placeInfo').textContent = info; } } } catch (e) { reportErr(e, 'ui:__drUI'); }
+  if (window.__santaUI) try { const o = __santaUI(primary, sec); if (o) ({primary, sec} = o); } catch (e) { reportErr(e, 'ui:__santaUI'); }
   if (PRES.on && !player.sitting && !player.riding) { primary = B_('🙏 Sit with closed eyes', 'presSit'); }
   const pb = $('#primary'), pl = $('#primaryLink');
   if (primary.href) { pb.hidden = true; pl.hidden = false; pl.href = primary.href; pl.textContent = primary.label; }
@@ -3741,7 +3746,7 @@ function coverCheck(){   // real time, so slow devices pause just as quickly
   for (const el of document.querySelectorAll(COVER_SOFT)) if (shown(el)) { COVER.mode = 1; return; }
 }
 const netUpd = (a, b) => Net.update(a, b);
-const TICKS = [['vy', '__vyTick'], ['jr', '__jrTick'], ['lv', '__lvTick'], ['sa', '__saTick'], ['toh', '__tohTick'], ['ak', '__akTick'], ['mg', '__mgTick'], ['vyfix', '__vyfixTick'], ['hub', '__hubTick'], ['yatra', '__yatraTick'], ['drops', '__dropsTick'], ['quiz', '__qzTick'], ['feel', '__feelTick'], ['xmas', '__xmasTick']];
+const TICKS = [['vy', '__vyTick'], ['jr', '__jrTick'], ['lv', '__lvTick'], ['sa', '__saTick'], ['toh', '__tohTick'], ['ak', '__akTick'], ['mg', '__mgTick'], ['vyfix', '__vyfixTick'], ['hub', '__hubTick'], ['yatra', '__yatraTick'], ['drops', '__dropsTick'], ['quiz', '__qzTick'], ['feel', '__feelTick'], ['xmas', '__xmasTick'], ['santa', '__santaTick']];
 /* High quality only: bright things bleed a little light into the picture, and a low sun sends soft rays. Works on a small copy of the
    finished frame, so the picture itself keeps its full sharpness and antialiasing. */
 const GLOW = {ok: true};
@@ -3890,7 +3895,7 @@ function frameBody(){
 
   lookUp += ((zone === 'adiyogi' ? 2.2 : 0) - lookUp) * Math.min(1, dt*3);
   // the camera follows a point that trails the player softly; jumps (doors, buses, new places) are taken at once
-  { const F = FEEL.f, tx = pp.x, ty = pp.y + 1.35 + (pa.cur.py + Math.min(0, pa.cur.ry))*.5, tz = pp.z; if (FEEL.calm() || Math.hypot(tx - F.x, ty - F.y, tz - F.z) > 3) F.set(tx, ty, tz); else { const kx = 1 - Math.exp(-dt*11), ky = 1 - Math.exp(-dt*7); F.x += (tx - F.x)*kx; F.z += (tz - F.z)*kx; F.y += (ty - F.y)*ky; } }
+  { const F = FEEL.f, tx = pp.x, ty = pp.y + 1.35 + Math.min(0, pa.cur.rootY)*.6, tz = pp.z; if (FEEL.calm() || Math.hypot(tx - F.x, ty - F.y, tz - F.z) > 3) F.set(tx, ty, tz); else { const kx = 1 - Math.exp(-dt*11), ky = 1 - Math.exp(-dt*7); F.x += (tx - F.x)*kx; F.z += (tz - F.z)*kx; F.y += (ty - F.y)*ky; } }
   const target = tmp.copy(FEEL.f);
   let pitch = inPool(pp) ? Math.max(cam.pitch, .55) : cam.pitch;
   let d = cam.dist * (innerHeight > innerWidth ? 1.1 : 1); const inside = inDome(pp);
@@ -3931,7 +3936,7 @@ function frameBody(){
   const nowR = performance.now();
   if (window.__lfsOn || SCENE_HIDDEN.size || COVER.mode === 2) { /* hidden behind a full-screen panel: skip drawing */ }
   else if (COVER.mode === 1 && nowR - COVER.last < 66) { /* behind a see-through panel: about 15 fps is plenty */ }
-  else { COVER.last = nowR; if (REAL.q < 2) { renderer.shadowMap.autoUpdate = false; REAL.odd = !REAL.odd; if (REAL.odd) renderer.shadowMap.needsUpdate = true; } else renderer.shadowMap.autoUpdate = true; renderer.render(scene, camera); if (REAL.a.w > 1.5) glowPass(); }
+  else { COVER.last = nowR; if (REAL.q < 2) { renderer.shadowMap.autoUpdate = false; REAL.odd = !REAL.odd; if (REAL.odd) renderer.shadowMap.needsUpdate = true; } else renderer.shadowMap.autoUpdate = true; if (WARM.on) warmRender(); else renderer.render(scene, camera); if (REAL.a.w > 1.5) glowPass(); }
   if (photo && !photo.snapped && photo.t > 1.8) { photo.snapped = true; const url = renderer.domElement.toDataURL('image/jpeg', .92); flash(); Sound.bell(1100, .08); showPhoto(url);
     const ph = photo; setTimeout(() => { ph.pk.photo = false; if (photo === ph) photo = null; }, 700); }
 }
@@ -5014,7 +5019,7 @@ function packMesh(){ const g = new THREE.Group(); g.name = 'vypack'; const or = 
   return g; }
 function stickMesh(){ const g = new THREE.Group(); g.name = 'vystick'; add(g, new THREE.CylinderGeometry(.025, .02, 1.35, 7), M(0x8a5a32), 0, .67, 0, false); add(g, new THREE.SphereGeometry(.04, 8, 6), M(0x5a3a22), 0, 1.36, 0, false); g.position.set(.42, 0, .18); g.rotation.z = -.12; return g; }
 function packSync(){ const r = player.a.root; let pk = r.getObjectByName('vypack'), sk = player.a.g.getObjectByName('vystick'); const on = vyOn();
-  if (on && !pk) { pk = packMesh(); pk.position.set(0, -.04, -.3); pk.scale.setScalar(.66); player.a.chest.add(pk); } if (pk) pk.visible = on;
+  if (on && !pk) { pk = packMesh(); pk.position.set(0, .98, -.42); r.add(pk); } if (pk) pk.visible = on;
   if (on && VYS.gear.stick && !sk) { sk = stickMesh(); player.a.g.add(sk); } if (sk) sk.visible = on && !!VYS.gear.stick && !player.sitting; }
 ACTIONS.vyChai = () => { if (!pay(4)) return toast(tr('Not enough coins. Pick up coins on the trail or work on the farm 🌱'));
   VYS.water = Math.min(100, VYS.water + 15); VYS.food = Math.min(100, VYS.food + 10); persist(); hudRender(); timedPose(player.a, 'sip', 1.4); toast('☕ ' + tr('Hot chai on the mountain! +water +food')); };

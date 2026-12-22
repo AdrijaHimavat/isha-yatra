@@ -482,7 +482,8 @@ function goDrop(id){
 }
 let cardDone = false;
 function cardTick(){
-  if (cardDone || !started) return; const s = D(); if (s.day === DAY) { cardDone = true; return; }
+  if (cardDone || !started || XMAS()) return; const s = D();   // no card at the door during the Christmas days: the Santa game is on
+  if (s.day === DAY) { cardDone = true; return; }
   if (document.querySelector('#yCard:not([hidden]), #photoBox:not([hidden]), #yBook:not([hidden])') || PH.on) return;
   const open = openDrops(); cardDone = true; s.day = DAY; persist(); if (!open.length) return;
   const unseen = open.filter(d => !s.seen[d.id]), d = unseen.length ? unseen[unseen.length - 1] : null; if (!d) return;
