@@ -213,7 +213,7 @@ function animAvatar(a, dt, t){
   for (let i = 0; i < PKEYS.length; i++) { const n = PKEYS[i]; c[n] += (p[n] - c[n])*k; }
   // walking: the steps follow the ground that was really covered
   if (a._x !== undefined && dt > 0) { const v = Math.min(8, Math.hypot(gp.x - a._x, gp.z - a._z)/dt); a.v += ((a.pose === 'walk' ? v : 0) - a.v)*(1 - Math.exp(-dt*10)); } a._x = gp.x; a._z = gp.z;
-  a.gw += ((a.pose === 'walk' && a.v > .12 ? 1 : 0) - a.gw)*(1 - Math.exp(-dt*9)); const gw = a.gw < .004 ? 0 : a.gw, run = ss(2.5, 4.4, a.v), v = a.v, D = mix(.95 + .36*v, 1.35 + .42*v, run), duty = mix(.62, .4, run);
+  a.gw += ((a.pose === 'walk' && a.v > .12 ? 1 : 0) - a.gw)*(1 - Math.exp(-dt*9)); const gw = a.gw < .004 ? 0 : a.gw, run = ss(2.9, 6, a.v), v = a.v, D = mix(.95 + .36*v, 1.35 + .42*v, run), duty = mix(.62, .4, run);
   if (gw) { const st = Math.floor(a.phase/Math.PI); a.phase += v*dt/D*Math.PI*2; a.stepped = Math.floor(a.phase/Math.PI) !== st; } else a.stepped = false;
   const sn = Math.sin(a.phase), br = Math.sin(t*1.5 + a.seed), stand = a.pose === 'idle' || a.pose === 'walk' ? 1 - gw : 0, shift = Math.sin(t*.42 + a.seed*3)*stand;
   let xR = 0, dig = 0, eat = 0; if (a.pose === 'eat') eat = Math.max(0, Math.sin(t*2.1 + a.seed)); else if (a.pose === 'dig') dig = Math.sin(t*4 + a.seed); else if (a.pose === 'feed') xR = Math.sin(t*3)*.02;

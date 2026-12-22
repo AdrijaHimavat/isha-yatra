@@ -115,14 +115,17 @@ function bellTick(dt){ if ((bellT -= dt) > 0) return; bellT = 240 + Math.random(
 function esc_(s){ return String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
 
 /* ---------- graphics quality: low / medium / high / automatic ---------- */
-const QL = {level: 'high', auto: 'high', frames: 0, time: 0, decided: false,
-  apply(l){ this.level = l; REAL.a.w = l === 'low' ? 0 : l === 'medium' ? 1 : 2; if (REAL.q !== REAL.a.w) { REAL.setQ(REAL.a.w); scene.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true; }); } NATURE.level(REAL.a.w); envRefresh(true); const dpr = devicePixelRatio || 1; renderer.setPixelRatio(l === 'low' ? Math.min(dpr, 1) : l === 'medium' ? Math.min(dpr, 1.5) : Math.min(dpr, 2));
+const QL = {res: 1, level: 'high', auto: 'high', frames: 0, time: 0, decided: false,
+  apply(l){ this.level = l; REAL.a.w = l === 'low' ? 0 : l === 'medium' ? 1 : 2; if (REAL.q !== REAL.a.w) { REAL.setQ(REAL.a.w); scene.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true; }); } NATURE.level(REAL.a.w); envRefresh(true); const dpr = devicePixelRatio || 1; renderer.setPixelRatio(l === 'low' ? Math.min(dpr, 1) : l === 'medium' ? Math.max(Math.min(dpr, 1), Math.min(dpr, 1.5)*this.res) : Math.min(dpr, 2));
     const sh = l !== 'low'; if (renderer.shadowMap.enabled !== sh) { renderer.shadowMap.enabled = sh; scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => m.needsUpdate = true); }); }
     if (sun.shadow && sun.shadow.mapSize) { const s = l === 'high' ? 2048 : 1024; if (sun.shadow.mapSize.x !== s && sh) { sun.shadow.mapSize.set(s, s); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } } }
     try { renderer.setSize(innerWidth, innerHeight, false); } catch (_) {} } };
 // phones, small-memory devices and very dense screens start at medium (and Auto never raises them to high)
 const QL_LIGHT = (() => { try { return matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) <= 4 || (devicePixelRatio || 1) > 2; } catch (_) { return false; } })();
-function qualityTick(dt){ if (QL.decided || save.lv.quality !== 'auto') return; if (dt > .2) return; QL.frames++; QL.time += dt; if (QL.time < 6) return; QL.decided = true;
+// Auto keeps watching: when the picture stays slow for a while (a warm phone, a crowded place), it first draws a little coarser, then goes one level down
+const QW = {n: 0, t: 0, slow: 0, last: 0};
+function qualityWatch(){ const now = performance.now(), d = (now - QW.last)/1000; QW.last = now; if (d > .5 || d <= 0 || document.hidden) { QW.n = QW.t = 0; return; } QW.n++; QW.t += d; if (QW.t < 5) return; const fps = QW.n/QW.t; QW.n = QW.t = 0; QW.slow = fps < 26 ? QW.slow + 1 : 0; if (QW.slow >= 2 && QL.level !== 'low') { QW.slow = 0; if (QL.level === 'medium' && QL.res > .8) { QL.res = .8; QL.apply('medium'); return; } QL.res = 1; QL.auto = QL.level === 'high' ? 'medium' : 'low'; QL.apply(QL.auto); } }
+function qualityTick(dt){ if (save.lv.quality !== 'auto') return; if (QL.decided) return qualityWatch(); if (dt > .2) return; QL.frames++; QL.time += dt; if (QL.time < 6) return; QL.decided = true;
   const fps = QL.frames/QL.time; QL.auto = fps < 24 ? 'low' : (fps < 40 || QL_LIGHT) ? 'medium' : 'high'; if (QL.auto !== QL.level) QL.apply(QL.auto); }
 if (save.lv.quality !== 'auto') QL.apply(save.lv.quality);
 else if (QL_LIGHT) { QL.auto = 'medium'; QL.apply('medium'); }

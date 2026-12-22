@@ -1,6 +1,6 @@
 // A sheet of people: every outfit, accessory and pose, on the Adiyogi plaza (needs a rec.py test variant).
 // ZOOM=index,height,distance looks closely at one part of the row; TAG names the file.
-// usage: BASE=http://localhost:8766 OUT=/tmp/people SET=outfits|poses|acc|walk node tests/people.js
+// usage: BASE=http://localhost:8766 OUT=/tmp/people SET=outfits|poses|poses2|acc|walk|items node tests/people.js
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8766', OUT = process.env.OUT || '/tmp/claude-0/people/', SETS = (process.env.SET || 'outfits,poses,acc,walk').split(',');
 require('fs').mkdirSync(OUT, {recursive: true});
@@ -21,6 +21,7 @@ require('fs').mkdirSync(OUT, {recursive: true});
       if (set === 'acc') for (let i = 0; i < 9; i++) mk({gender: i % 2 ? 'm' : 'f', style: i % 3, acc: i}, 'idle', 'acc' + i);
       if (set === 'poses' || set === 'poses2') { const all = Object.keys(D.POSES).filter(k => k !== 'walk' && k !== 'presence'); (set === 'poses' ? all.slice(0, 14) : all.slice(14)).forEach((k, i) => { const a = mk({gender: i % 2 ? 'm' : 'f', style: (i >> 1) % 3}, k, k); if (k === 'silambam') a.staff.visible = true; }); }
       if (set === 'walk') [1.4, 1.4, 1.4, 2.6, 4.4, 4.4, 4.4, 6.5].forEach((v, i) => { const a = mk({gender: i % 2 ? 'm' : 'f', style: i % 3}, 'walk', 'v' + v); a.vv = v; a.phase = i*1.3; });
+      if (set === 'items') [['banana', 'eat'], ['leaves', 'feed'], ['hoe', 'dig'], ['cup', 'sip'], ['plate', 'idle'], ['bucket', 'walk'], ...([['mango', 'idle'], ['can', 'dig']])].forEach(([k, ps], i) => { const a = mk({gender: i % 2 ? 'm' : 'f', style: i % 3}, ps, k); D.setHandItem(a, k); if (ps === 'walk') a.vv = 1.4; });
       const n = L.length, per = n > 10 ? Math.ceil(n/2) : n, gap = set === 'poses' || set === 'poses2' ? 1.75 : 1.25; window.__pp = L;
       L.forEach((a, i) => { const row = Math.floor(i/per), q = i % per; a.home = [X + (q - (per - 1)/2)*gap, Z - row*0]; a.row = row; a.g.position.set(a.home[0], 0, a.home[1] + (row ? 3.2 : 0)); a.ry = a.g.rotation.y = Math.PI + yaw; a.noGround = true; if (row) a.g.position.y = 1.9; });
       const w = per*gap; window.__camHook = c => { const d = w/2/Math.tan(c.fov*Math.PI/360)/c.aspect*1.04; c.position.set(X, per < n ? 2.6 : 1.5, Z - d); c.lookAt(X, per < n ? 1.9 : 1.0, Z); };

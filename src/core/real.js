@@ -160,6 +160,11 @@ varying vec3 vIsyN, vIsyV, vIsyO, vIsyG, vIsyL; varying float vUvIsy;
 #include <clipping_planes_pars_fragment>
 ${HEAD}${TONE}
 uniform sampler2D isyT[1]; uniform sampler2D isyM[1];
+#if ISY_Q > 1 || ISY_K == 5
+#define ISYB(u) texture2D(isyT[0], u)
+#else
+#define ISYB(u) vec4(.5)   // the broad second sample is for High only
+#endif
 #if ISY_K == 13
 varying vec4 vPal;
 #endif
@@ -186,31 +191,37 @@ void main(){
   #endif
   float far = 1. - smoothstep(16., 46., length(vIsyV));
   vec2 q = G.y >= G.x && G.y >= G.z ? vIsyO.xz : G.x > G.z ? vIsyO.zy : vIsyO.xy;
-  vec3 T = normalize(cross(N, abs(N.y) < .9 ? vec3(0., 1., 0.) : vec3(1., 0., 0.))), Bt = cross(N, T);
+  #if ISY_Q > 1
+    vec3 T = normalize(cross(N, abs(N.y) < .9 ? vec3(0., 1., 0.) : vec3(1., 0., 0.))), Bt = cross(N, T);
+    #define ISYN(e) N = normalize(e)
+  #else   // the bump is small: fixed directions and no second normalise look the same
+    const vec3 T = vec3(1., 0., 0.), Bt = vec3(0., .8, .6);
+    #define ISYN(e) N = e
+  #endif
   #if ISY_Q > 0
   {
     #if ISY_K == 1
-      vec4 d = texture2D(isyT[0], q*.23), b = texture2D(isyT[0], q*.017), c = texture2D(isyT[0], q*.071 + .37);
+      vec4 d = texture2D(isyT[0], q*.23), b = ISYB(q*.017), c = texture2D(isyT[0], q*.071 + .37);
       alb *= mix(vec3(.3, .37, .29), vec3(.68, .6, .46), smoothstep(.2, .8, b.a*.6 + c.a*.4)); alb = mix(alb, alb*vec3(1.35, 1.02, .62), smoothstep(.62, .86, c.a)*.55);
       alb *= .72 + .56*d.b;
       { vec2 wm = (vec2(vIsyO.x, -vIsyO.y) - vec2(-110., -95.))/220.; if (wm.x > 0. && wm.x < 1. && wm.y > 0. && wm.y < 1.) { vec4 mk = texture2D(isyM[0], wm); float e = smoothstep(.3, .8, mk.g + (d.b - .5)*.75 + (c.a - .5)*.5)*step(.01, mk.g); alb = mix(alb, vec3(.34, .165, .085)*(.6 + .6*d.b), e*.92); } }
-      N = normalize(N + (T*(d.r - .5) + Bt*(d.g - .5))*1.1*far); gloss = .05;
+      ISYN(N + (T*(d.r - .5) + Bt*(d.g - .5))*1.1*far); gloss = .05;
     #elif ISY_K == 2
-      vec4 d = texture2D(isyT[0], q*.31), b = texture2D(isyT[0], q*.045);
-      alb *= .66 + .5*d.b + .28*b.a; N = normalize(N + (T*(d.r - .5) + Bt*(d.g - .5))*1.5*far); gloss = .06;
+      vec4 d = texture2D(isyT[0], q*.31), b = ISYB(q*.045);
+      alb *= .66 + .5*d.b + .28*b.a; ISYN(N + (T*(d.r - .5) + Bt*(d.g - .5))*1.5*far); gloss = .06;
     #elif ISY_K == 3
       vec2 sq = q/vec2(1.24, .82); sq.x += .5*mod(floor(sq.y), 2.); vec2 fr = fract(sq), e = min(fr, 1. - fr)*vec2(1.24, .82); float gap = 1. - smoothstep(.006, .024, min(e.x, e.y)), id = fract(sin(dot(floor(sq), vec2(12.99, 78.23)))*4375.5);
-      vec4 d = texture2D(isyT[0], q*.4 + id), b = texture2D(isyT[0], q*.05);
-      alb *= (.74 + .22*id + .22*d.b)*(.82 + .3*b.a)*mix(1., .5, gap*far); alb = mix(alb, alb*vec3(1.04, .97, .86), id); N = normalize(N + (T*(d.r - .5) + Bt*(d.g - .5))*.7*far); gloss = .22 + .2*d.b;
+      vec4 d = texture2D(isyT[0], q*.4 + id), b = ISYB(q*.05);
+      alb *= (.74 + .22*id + .22*d.b)*(.82 + .3*b.a)*mix(1., .5, gap*far); alb = mix(alb, alb*vec3(1.04, .97, .86), id); ISYN(N + (T*(d.r - .5) + Bt*(d.g - .5))*.7*far); gloss = .22 + .2*d.b;
     #elif ISY_K == 5
-      vec4 b = texture2D(isyT[0], q*.13 + diffuse.g); thin = .5; alb *= .72 + .5*b.a; gloss = .3; spec = .04;
+      vec4 b = ISYB(q*.13 + diffuse.g); thin = .5; alb *= .72 + .5*b.a; gloss = .3; spec = .04;
     #elif ISY_K == 8
       thin = .5; gloss = .25;
     #elif ISY_K == 6
-      vec4 d = texture2D(isyT[0], q*2.6), b = texture2D(isyT[0], q*.7);
-      alb *= .86 + .2*d.b + .08*b.a; N = normalize(N + (T*(d.r - .5) + Bt*(d.g - .5))*.42*far); gloss = .08; spec = .02;
+      vec4 d = texture2D(isyT[0], q*2.6), b = ISYB(q*.7);
+      alb *= .86 + .2*d.b + .08*b.a; ISYN(N + (T*(d.r - .5) + Bt*(d.g - .5))*.42*far); gloss = .08; spec = .02;
     #elif ISY_K == 13
-      if (vPal.w > 3.5) { vec4 d = texture2D(isyT[0], q*3.1); alb *= .84 + .24*d.b; N = normalize(N + (T*(d.r - .5) + Bt*(d.g - .5))*.4*far); gloss = .08; spec = .02; }
+      if (vPal.w > 3.5) { vec4 d = texture2D(isyT[0], q*3.1); alb *= .84 + .24*d.b; ISYN(N + (T*(d.r - .5) + Bt*(d.g - .5))*.4*far); gloss = .08; spec = .02; }
       else if (vPal.w > 2.5) { gloss = .75; spec = .35; } else if (vPal.w > 1.5) { gloss = .5; spec = .05; } else if (vPal.w > .5) { gloss = .8; spec = .05; }
       else { gloss = .36; spec = .028; thin = .1; }
     #elif ISY_K == 7
@@ -219,23 +230,23 @@ void main(){
       gloss = .5; spec = .07;
     #elif ISY_K == 12
       vec4 d = texture2D(isyT[0], vIsyO.xz*.012 + vIsyO.y*.006), b = texture2D(isyT[0], vIsyO.xz*.0037 + vIsyO.y*.009);
-      alb *= .35 + .75*d.b + .7*b.a; N = normalize(N + (T*(d.r - .5) + Bt*(d.g - .5))*2.6 + (T*(b.r - .5) + Bt*(b.g - .5))*2.);
+      alb *= .35 + .75*d.b + .7*b.a; ISYN(N + (T*(d.r - .5) + Bt*(d.g - .5))*2.6 + (T*(b.r - .5) + Bt*(b.g - .5))*2.);
     #elif ISY_K == 11
-      vec4 d = texture2D(isyT[0], q*vec2(1.5, .22)), b = texture2D(isyT[0], q*vec2(.5, .12) + .3);
-      alb *= .5 + .62*d.b + .24*b.a; N = normalize(N + (T*(d.r - .5)*1.6 + Bt*(d.g - .5)*.5)*1.5*far); gloss = .06;
+      vec4 d = texture2D(isyT[0], q*vec2(1.5, .22)), b = ISYB(q*vec2(.5, .12) + .3);
+      alb *= .5 + .62*d.b + .24*b.a; ISYN(N + (T*(d.r - .5)*1.6 + Bt*(d.g - .5)*.5)*1.5*far); gloss = .06;
     #elif ISY_K == 9
-      vec4 d = texture2D(isyT[0], q*.5), b = texture2D(isyT[0], q*.11);
-      alb *= .5 + .5*d.b + .5*b.a; N = normalize(N + (T*(d.r - .5) + Bt*(d.g - .5) + (T*(b.r - .5) + Bt*(b.g - .5))*1.6)*1.7*far); gloss = .12;
+      vec4 d = texture2D(isyT[0], q*.5), b = ISYB(q*.11);
+      alb *= .5 + .5*d.b + .5*b.a; ISYN(N + (T*(d.r - .5) + Bt*(d.g - .5) + (T*(b.r - .5) + Bt*(b.g - .5))*1.6)*1.7*far); gloss = .12;
     #else
-      vec4 d = texture2D(isyT[0], q*.55), b = texture2D(isyT[0], q*.09);
-      alb *= .9 + .09*d.b + .13*b.a; N = normalize(N + (T*(d.r - .5) + Bt*(d.g - .5))*.26*far); gloss = .16 + .16*d.b;
+      vec4 d = texture2D(isyT[0], q*.55), b = ISYB(q*.09);
+      alb *= .9 + .09*d.b + .13*b.a; ISYN(N + (T*(d.r - .5) + Bt*(d.g - .5))*.26*far); gloss = .16 + .16*d.b;
     #endif
     #if ISY_K == 4 && ISY_Q > 1 && defined( USE_MAP )
-      { float px = 1.4/512.; float h0 = texelColor.g, hx = texture2D(map, vUv + vec2(px, 0.)).g, hy = texture2D(map, vUv + vec2(0., px)).g; N = normalize(N + (T*(h0 - hx) + Bt*(h0 - hy))*1.7*far); }
+      { float px = 1.4/512.; float h0 = texelColor.g, hx = texture2D(map, vUv + vec2(px, 0.)).g, hy = texture2D(map, vUv + vec2(0., px)).g; ISYN(N + (T*(h0 - hx) + Bt*(h0 - hy))*1.7*far); }
     #endif
   }
   #endif
-  vec3 up = normalize((viewMatrix*vec4(0., 1., 0., 0.)).xyz); float ny = dot(N, up);
+  vec3 up = viewMatrix[1].xyz; float ny = dot(N, up);
   #if ISY_K == 1 || ISY_K == 2 || ISY_K == 3
     { float pud = isyA.z*smoothstep(.75, .98, ny); alb *= 1. - .38*pud; gloss = mix(gloss, .82, pud); spec = mix(spec, .05, pud); }
   #endif
@@ -257,19 +268,24 @@ void main(){
   #elif ISY_K == 8
     sh = .12 + .88*sh;
   #endif
-  float pw = exp2(1. + gloss*8.), nv = saturate(dot(N, V)), fres;
+  #if ISY_Q > 1 || !( ISY_K == 1 || ISY_K == 5 || ISY_K == 6 || ISY_K == 8 || ISY_K == 9 || ISY_K == 11 || ISY_K == 12 )
+    #define ISYR   // lighter levels: matt surfaces reflect nothing you would notice
+  #endif
+  float nv = saturate(dot(N, V)), fres = 0.;
   #if ISY_K == 5 || ISY_K == 8
     nv = max(abs(dot(N, V)), .4);
   #endif
-  fres = spec + (1. - spec)*pow(1. - nv, 5.)*gloss;
+  #ifdef ISYR
+  { float f1 = 1. - nv, f2 = f1*f1; fres = spec + (1. - spec)*f2*f2*f1*gloss; }
+  #endif
   #if NUM_DIR_LIGHTS > 0
   { DirectionalLight directionalLight; float nl; vec3 lc;
     #pragma unroll_loop_start
     for ( int i = 0; i < NUM_DIR_LIGHTS; i ++ ) {
       directionalLight = directionalLights[ i ]; nl = dot( N, directionalLight.direction ); lc = isyLight( directionalLight.color )*isyK.x*sh;
       sunC += lc*( max( nl, 0. ) + thin*( .35*max( -nl, 0. ) + .22 ) );
-      #if ISY_Q > 1 || !( ISY_K == 5 || ISY_K == 8 || ISY_K == 12 || ISY_K == 1 )
-      hs += lc*pow( saturate( dot( N, normalize( directionalLight.direction + V ) ) ), pw )*( pw + 2. )*.125*max( nl, 0. );
+      #if ISY_Q > 1 || ISY_K == 13 || ISY_K == 7 || ISY_K == 10
+      { float pw = exp2(1. + gloss*8.); hs += lc*pow( saturate( dot( N, normalize( directionalLight.direction + V ) ) ), pw )*( pw + 2. )*.125*max( nl, 0. ); }
       #endif
     }
     #pragma unroll_loop_end
@@ -277,8 +293,14 @@ void main(){
   #endif
   #if NUM_HEMI_LIGHTS > 0
   { vec3 hs0 = isyLight( hemisphereLights[ 0 ].skyColor ), hg = isyLight( hemisphereLights[ 0 ].groundColor );
-    skyC = mix( hg*( .7 + .5*sh*isyS.w ), hs0, smoothstep( -1., 1., ny ) )*isyK.y; vec3 r = reflect( -V, N ); 
-    hs += mix( hg*.8, hs0*1.15, smoothstep( -.25, .35, dot( r, up ) ) )*isyK.y*( .3 + .7*gloss ); }
+    skyC = mix( hg*( .7 + .5*sh*isyS.w ), hs0, smoothstep( -1., 1., ny ) )*isyK.y; 
+    #ifdef ISYR
+    float ry = 2.*dot( N, V )*ny - dot( V, up );
+    #endif
+    #ifdef ISYR
+    hs += mix( hg*.8, hs0*1.15, smoothstep( -.25, .35, ry ) )*isyK.y*( .3 + .7*gloss );
+    #endif
+  }
   #endif
   vec3 outgoingLight = alb*( sunC + skyC*ao + isyLight( vIsyL + 1e-5 )*isyK.z ) + hs*fres + totalEmissiveRadiance;
   gl_FragColor = vec4( isyOut( outgoingLight ), diffuseColor.a );
@@ -291,7 +313,7 @@ void main(){
   #include <dithering_fragment>
 }`;
   const L = THREE.ShaderLib; Object.assign(L.lambert.uniforms, uni);
-  REAL.setQ = q => { REAL.q = q; const d = `#define ISY_Q ${q}\n`; L.lambert.vertexShader = d + LV; L.lambert.fragmentShader = d + LF; }; REAL.setQ(1);
+  REAL.setQ = q => { REAL.q = q; { const t = REAL.tex[0]; t.anisotropy = q > 1 ? 4 : 1; t.minFilter = q > 1 ? THREE.LinearMipmapLinearFilter : THREE.LinearMipmapNearestFilter; t.needsUpdate = true; } const d = `#define ISY_Q ${q}\n`; L.lambert.vertexShader = d + LV; L.lambert.fragmentShader = d + LF; }; REAL.setQ(1);
   // phong and standard keep three.js' own lighting; only the way in and out changes
   const LIGHTIN = `#if NUM_DIR_LIGHTS > 0
 #define ISYDIR
