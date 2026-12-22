@@ -189,6 +189,9 @@ void main(){
   #if ISY_K == 8
     alb *= vIsyG*mix(.34, 1.12, smoothstep(0., .8, vUvIsy)); ao = .45 + .55*vUvIsy;
   #endif
+  #if ISY_Q == 0 && ISY_K == 5   // light through the leaves, without the detail textures
+    thin = .6; alb *= 1.15;
+  #endif
   float far = 1. - smoothstep(16., 46., length(vIsyV));
   vec2 q = G.y >= G.x && G.y >= G.z ? vIsyO.xz : G.x > G.z ? vIsyO.zy : vIsyO.xy;
   #if ISY_Q > 1
