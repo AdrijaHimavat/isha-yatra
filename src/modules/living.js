@@ -28,20 +28,20 @@ const rd = new Float32Array(RN*3); for (let i = 0; i < RN; i++) { rd[i*3] = (Mat
 // a light streak layer on top, so rain also reads on small phone screens
 const RV = document.createElement('div'); RV.id = 'lvRain'; RV.setAttribute('aria-hidden', 'true'); document.body.appendChild(RV);
 // puddle sheen: darker, cooler ground while wet
-const WETM = [ground.material, earthMat, paveMat, cartRoadMat].filter(Boolean).map(m => ({m, c: m.color.clone()}));
 const grey = new THREE.Color(0x8a919c), tmpC = new THREE.Color();
 const _adn = applyDayNight;
 applyDayNight = function(){ _adn(); if (!inAshram()) return;
   const c = W.cloud, f = W.flash;
   for (const k of ['top', 'mid', 'bot']) { const u = sky.material.uniforms[k].value; u.lerp(tmpC.copy(grey).multiplyScalar(.5 + .5*(1 - W.rain*.6)), c*.8); if (W.mist > .05) u.lerp(tmpC.set(0xdfe2e6), W.mist*.6); if (f) u.lerp(tmpC.set(0xe8ecff), f); }
   hemi.intensity *= 1 - .38*c; hemi.intensity += f*1.2; sun.intensity *= 1 - .85*c;
-  scene.fog.color.lerp(tmpC.set(W.mist > W.rain ? 0xe4e6ea : 0x9aa0aa), Math.max(W.mist*.9, c*.6)); clouds.forEach(s => { s.material.color.lerp(tmpC.set(0x8c9099), c*.65); s.material.opacity = Math.min(1, (s.material.userData.o0 ?? (s.material.userData.o0 = s.material.opacity)) + c*.35); });
-  WETM.forEach(o => o.m.color.copy(o.c).multiplyScalar(1 - .28*W.wet)); };
+  scene.fog.color.lerp(tmpC.set(W.mist > W.rain ? 0xe4e6ea : 0x9aa0aa), Math.max(W.mist*.9, c*.6)); skyU.par.value.y = .28 + c*.85; skyU.par.value.x *= 1 - .92*c; skyU.par.value.z *= 1 - .45*c;
+ };
 let fogBase = null;
 function weatherTick(dt, t){
   const tg = weatherTarget(), k = Math.min(1, dt/40); for (const p of ['rain', 'cloud', 'mist', 'wind']) W[p] = L_(W[p], tg[p], k);
   W.wet = Math.max(0, Math.min(1, W.wet + (W.rain > .1 ? dt/60 : -dt/240)));
   if (tg.kind !== W.kind && Math.abs(W.rain - tg.rain) < .2 && Math.abs(W.cloud - tg.cloud) < .2) { W.kind = tg.kind; if (inAshram() && save.lv.weather) toast(WICON[W.kind] + ' ' + tr(WNAME[W.kind]) + ' · ' + tr('simulated weather')); }
+  REAL.a.y = W.wind; REAL.a.z = inAshram() ? W.wet : 0;
   const here = inAshram(); rain.visible = here && W.rain > .02;
   if (rain.visible) { const cp = camera.position, wx = W.wind*5, n = Math.floor(RN*(QL.level === 'low' ? .35 : 1)*Math.min(1, W.rain*1.4));
     for (let i = 0; i < RN; i++) { let y = rd[i*3 + 1] - dt*22; if (y < 0) { y += 18; rd[i*3] = (Math.random() - .5)*28; rd[i*3 + 2] = (Math.random() - .5)*28; } rd[i*3 + 1] = y;
@@ -116,7 +116,7 @@ function esc_(s){ return String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': 
 
 /* ---------- graphics quality: low / medium / high / automatic ---------- */
 const QL = {level: 'high', auto: 'high', frames: 0, time: 0, decided: false,
-  apply(l){ this.level = l; const dpr = devicePixelRatio || 1; renderer.setPixelRatio(l === 'low' ? Math.min(dpr, 1) : l === 'medium' ? Math.min(dpr, 1.5) : Math.min(dpr, 2));
+  apply(l){ this.level = l; REAL.a.w = l === 'low' ? 0 : l === 'medium' ? 1 : 2; envRefresh(true); const dpr = devicePixelRatio || 1; renderer.setPixelRatio(l === 'low' ? Math.min(dpr, 1) : l === 'medium' ? Math.min(dpr, 1.5) : Math.min(dpr, 2));
     const sh = l !== 'low'; if (renderer.shadowMap.enabled !== sh) { renderer.shadowMap.enabled = sh; scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => m.needsUpdate = true); }); }
     if (sun.shadow && sun.shadow.mapSize) { const s = l === 'high' ? 2048 : 1024; if (sun.shadow.mapSize.x !== s && sh) { sun.shadow.mapSize.set(s, s); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } } }
     try { renderer.setSize(innerWidth, innerHeight, false); } catch (_) {} } };
