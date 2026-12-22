@@ -2772,7 +2772,7 @@ const Net = {
     for (const r of this.remotes.values()) {
       const a = r.a, p = a.g.position, dx = r.tx - p.x, dz = r.tz - p.z, d = Math.hypot(dx, dz);
       if (d > 25) { p.x = r.tx; p.z = r.tz; }
-      else { const k = Math.min(1, dt*8); p.x += dx*k; p.z += dz*k; }
+      else { const k = 1 - Math.exp(-dt*(r.pose === 'walk' ? 5 : 8)); p.x += dx*k; p.z += dz*k; }
       a.ry = r.tr; a.g.visible = !r.q;
       const moving = d > .05;
       if (a.pose !== r.pose && !(r.pose === 'walk' && !moving && d < .02)) a.pose = r.pose;
