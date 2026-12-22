@@ -1,7 +1,7 @@
 // Films the reel's shots from the game itself, frame by frame with a clock of its own (needs a tools/rec.py test variant).
 // usage: BASE=http://localhost:8802 OUT=/tmp/shots [EVERY=1] [FROM=0] node film.js s1 s2 …
 const {chromium} = require('playwright'), fs = require('fs'); const BASE = process.env.BASE || 'http://localhost:8802', OUT = process.env.OUT || '/tmp/shots', EVERY = +(process.env.EVERY || 1), FROM = +(process.env.FROM || 0);
-const LEN = {s1: 93, s2: 90, s3: 123, s4: 96, s5: 69, s6: 57, s7: 93, s8: 153, n1: 63, n2: 81, n3: 90, news: 80, hero: 72}, HOUR = {s1: 10, s2: 9.5, s3: 10, s4: 16.6, s5: 16.8, s6: 16.8, s7: 10, s8: 20, n1: 10, n2: 10, n3: 10, news: 10, hero: 10};
+const LEN = {s1: 93, s2: 90, s3: 123, s4: 96, s5: 69, s6: 90, s7: 93, s8: 153, n1: 63, n2: 81, n3: 90, news: 80, hero: 72}, HOUR = {s1: 10, s2: 9.5, s3: 10, s4: 16.6, s5: 16.8, s6: 16.8, s7: 10, s8: 20, n1: 10, n2: 10, n3: 10, news: 10, hero: 10};
 const setup = shot => { const D = __dbg, {scene, cart, cows, player, makeAvatar, animAvatar, POSES} = D, P = player.a, ss = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a)/(b - a))); return x*x*(3 - 2*x); }, mix = (a, b, k) => a + (b - a)*k;
   window.__santaTick = () => {}; window.__drTick = () => {}; const R = (() => { let s = 7; return () => (s = (s*16807) % 2147483647)/2147483647; })();
   POSES.panic = {leg: 0, splay: .1, armX: -2.55, armOut: .42, rootY: 0, tilt: .02, head: -.06, eyes: 1, lL: 0, lR: 0, aL: 0, aR: 0, oL: 0, oR: 0, spin: 0}; POSES.wave = {...POSES.panic, armX: 0, armOut: .1, aR: -2.7, oR: .35, head: 0};
