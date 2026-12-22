@@ -1354,7 +1354,7 @@ const cart = {g:new THREE.Group(), seg:0, s:0, state:'wait', wait:6, dest:null, 
   });
   const drv = makeAvatar({gender:'m', skin:0x94603a, body:0xf4efe6, sash:0xe5862c, pant:0xefe9dc, beard:true});
   g.add(drv.g); drv.g.position.set(0, 1.28, 1.05); drv.pose = 'sit'; drv.noGround = true;
-  add(drv.head, NATURE.merge([0, 1, 2, 3].map(i => new THREE.TorusGeometry(.1 - i*.012, .03, 7, 18).rotateX(Math.PI/2 + (i % 2 ? .22 : -.18)).translate(0, .2 + i*.026, -.005))), M(0xf6f2ea), 0, 0, 0);   // a wound turban
+  add(drv.head, NATURE.merge([0, 1, 2, 3].map(i => new THREE.TorusGeometry(.118 - i*.02, .032, 7, 18).rotateX(Math.PI/2 + (i % 2 ? .22 : -.18)).translate(0, .2 + i*.024, -.005))), M(0xf6f2ea), 0, 0, 0);   // a wound turban
   cart.driver = drv;
   g.position.set(ROUTE[0].x, 0, ROUTE[0].z); g.rotation.y = Math.atan2(ROUTE[1].x-ROUTE[0].x, ROUTE[1].z-ROUTE[0].z);
 })();
@@ -5014,7 +5014,7 @@ function packMesh(){ const g = new THREE.Group(); g.name = 'vypack'; const or = 
   return g; }
 function stickMesh(){ const g = new THREE.Group(); g.name = 'vystick'; add(g, new THREE.CylinderGeometry(.025, .02, 1.35, 7), M(0x8a5a32), 0, .67, 0, false); add(g, new THREE.SphereGeometry(.04, 8, 6), M(0x5a3a22), 0, 1.36, 0, false); g.position.set(.42, 0, .18); g.rotation.z = -.12; return g; }
 function packSync(){ const r = player.a.root; let pk = r.getObjectByName('vypack'), sk = player.a.g.getObjectByName('vystick'); const on = vyOn();
-  if (on && !pk) { pk = packMesh(); pk.position.set(0, -.02, -.235); pk.scale.setScalar(.72); player.a.chest.add(pk); } if (pk) pk.visible = on;
+  if (on && !pk) { pk = packMesh(); pk.position.set(0, -.04, -.3); pk.scale.setScalar(.66); player.a.chest.add(pk); } if (pk) pk.visible = on;
   if (on && VYS.gear.stick && !sk) { sk = stickMesh(); player.a.g.add(sk); } if (sk) sk.visible = on && !!VYS.gear.stick && !player.sitting; }
 ACTIONS.vyChai = () => { if (!pay(4)) return toast(tr('Not enough coins. Pick up coins on the trail or work on the farm 🌱'));
   VYS.water = Math.min(100, VYS.water + 15); VYS.food = Math.min(100, VYS.food + 10); persist(); hudRender(); timedPose(player.a, 'sip', 1.4); toast('☕ ' + tr('Hot chai on the mountain! +water +food')); };
