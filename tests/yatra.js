@@ -10,6 +10,7 @@ const results = []; const check = (n, ok, info) => { results.push(ok); console.l
   const run = async (saveObj, fn) => {
     const ctx = await b.newContext({viewport: {width: 390, height: 844}});
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.addInitScript(() => setInterval(() => { const c = document.querySelector('#drCard'); if (c && !c.hidden) c.hidden = true; }, 60));   // the gift card of today's date is tested in drops.js
     await p.addInitScript(s => { if (sessionStorage.getItem('t-init')) return; sessionStorage.setItem('t-init', '1'); localStorage.clear(); localStorage.setItem('isha-yatra-v2', JSON.stringify(s)); }, saveObj);
     await p.route(/supabase\.co|wss:|youtube|cdnjs|jsdelivr|fonts\.g/, r => r.abort());
     await p.goto(BASE + '/index-rec.html'); await p.waitForSelector('#startForm button.primary', {timeout: 30000});

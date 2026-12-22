@@ -5,6 +5,7 @@ const OUT = '/tmp/claude-0/mango/bus/'; require('fs').mkdirSync(OUT, {recursive:
   const b = await chromium.launch({args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader']});
   const p = await b.newPage({viewport: {width: 390, height: 844}});
   const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.addInitScript(() => setInterval(() => { const c = document.querySelector('#drCard'); if (c && !c.hidden) c.hidden = true; }, 60));   // the gift card of today's date is tested in drops.js
   await p.addInitScript(() => localStorage.setItem('isha-yatra-v2', JSON.stringify({lang: 'en', name: 'Meera', gender: 'f', coins: 50, owned: [], grand: 1})));
   await p.route('https://cdnjs.cloudflare.com/**', r => r.fulfill({ path: __dirname + '/../vendor/three-r128.min.js', contentType: 'application/javascript' }));
   await p.route(/supabase\.co\/(rest|realtime|functions)|wss:|youtube|\/api\//, r => r.abort());
@@ -28,16 +29,18 @@ const OUT = '/tmp/claude-0/mango/bus/'; require('fs').mkdirSync(OUT, {recursive:
   const sweep = async on => p.evaluate(async on => {
     const fix = window.__vyCamFix; if (!on) window.__vyCamFix = null;
     const res = {n: 0, under: 0, tree: 0, los: 0, worst: []}, P = __dbg.player.a.g.position, cam = __dbg.cam, C = __dbg.camera, F = __vyfix;
-    for (let k = 0; k < 24; k++) { const s = 40 + k*(__vyfix.VY.LEN - 80)/23, o = [-2, 0, 2, 3.5][k % 4], a = __vyfix.VY.at(s, o);
+    for (let k = 0; k < 24; k += on ? 1 : 3) { const s = 40 + k*(__vyfix.VY.LEN - 80)/23, o = [-2, 0, 2, 3.5][k % 4], a = __vyfix.VY.at(s, o);
       for (let j = 0; j < 8; j++) { P.set(a.x, a.y, a.z); cam.yaw = j*Math.PI/4; cam.pitch = .12; cam.dist = j % 2 ? 9 : 6.5; F.VC.k = 1; F.VC.up = 0;
-        await new Promise(r => setTimeout(r, 140)); P.set(a.x, a.y, a.z); await new Promise(r => setTimeout(r, 140));
+        const fr = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); await fr(); P.set(a.x, a.y, a.z); await fr();
         const c = C.position, hx = a.x, hy = a.y + 1.3, hz = a.z; res.n++;
         const u = c.y < F.meshY(c.x, c.z) + .5, len = Math.hypot(c.x - hx, c.y - hy, c.z - hz), h = F.firstHit(hx, hy, hz, c.x, c.y, c.z), t = isFinite(h) && h < len - .25;
         let los = false; for (let i = 1; i <= 8; i++) { const q = i/9, x = hx + (c.x - hx)*q, z = hz + (c.z - hz)*q, y = hy + (c.y - hy)*q; if (F.meshY(x, z) > y + .05) los = true; }
         if (u) res.under++; if (t) res.tree++; if (los) res.los++; if ((u || t || los) && res.worst.length < 4) res.worst.push([k, j, u, t, los]); } }
     window.__vyCamFix = fix; return res; }, on);
+  const vp = p.viewportSize(); await p.setViewportSize({width: 200, height: 360}); await p.evaluate(() => __lv.QL.apply('low'));   // geometry only: small and light
   console.log('sweep OFF', JSON.stringify(await sweep(false)));
   console.log('sweep ON ', JSON.stringify(await sweep(true)));
+  await p.setViewportSize(vp); await p.evaluate(() => __lv.QL.apply('medium'));
   // screenshots in bamboo (hill 2) and pines (hill 5) with the fix on
   for (const [nm, hill, o, yaw] of [['06_bamboo', 1, 3.5, 1.2], ['07_pines', 4, -3, 2.4], ['08_bank', 2, 3.5, 4.0]]) {
     await p.evaluate(([hill, o, yaw]) => { const s = __vyfix.VY.landS(hill) - 20, a = __vyfix.VY.at(s, o), P = __dbg.player.a.g.position; P.set(a.x, a.y, a.z); __dbg.cam.yaw = yaw; __dbg.cam.pitch = .12; __dbg.cam.dist = 8; }, [hill, o, yaw]);

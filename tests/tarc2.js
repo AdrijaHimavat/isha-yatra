@@ -5,6 +5,7 @@ const L = process.env.L || 'en', OUT = '/tmp/claude-0/mango/arc2/'; require('fs'
   const b = await chromium.launch({args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader']});
   const p = await b.newPage({viewport: {width: +(process.env.W || 390), height: +(process.env.H || 844)}});
   const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.addInitScript(() => setInterval(() => { const c = document.querySelector('#drCard'); if (c && !c.hidden) c.hidden = true; }, 60));   // the gift card of today's date is tested in drops.js
   await p.addInitScript(l => localStorage.setItem('isha-yatra-v2', JSON.stringify({lang: l, name: 'Meera', gender: 'f', coins: 50, owned: [], grand: 1})), L);
   await p.route('https://cdnjs.cloudflare.com/**', r => r.fulfill({ path: '/tmp/claude-0/three/package/build/three.min.js', contentType: 'application/javascript' }));
   await p.route(/supabase\.co\/(rest|realtime|functions)|wss:|youtube|\/api\//, r => r.abort());
