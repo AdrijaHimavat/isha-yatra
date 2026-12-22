@@ -1,0 +1,17 @@
+// Christmas theme: on only 18 Dec → 6 Jan, away from the sacred places, hats off inside them (needs a rec.py test variant).
+// usage: BASE=http://localhost:8766 node tests/xmas.js
+const {chromium} = require('playwright'); const BASE = process.env.BASE || 'http://localhost:8766'; let bad = 0; const ok = (c, m) => { console.log(c ? 'PASS' : 'FAIL', m); if (!c) bad++; };
+(async () => { const b = await chromium.launch({args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}), p = await (await b.newContext({viewport: {width: 480, height: 320}})).newPage(), er = []; p.on('pageerror', e => er.push(e.message));
+  await p.addInitScript(() => { window.__dropDate = '2026-12-17'; localStorage.setItem('isha-yatra-v2', JSON.stringify({lang: 'en', name: 'X', gender: 'm', lv: {weather: false, quality: 'low', amb: 0}})); });
+  await p.route(/supabase\.co|wss:|youtube|cdnjs|jsdelivr|fonts\.g/, r => r.abort()); await p.goto(BASE + '/index-rec.html'); await p.waitForSelector('#startForm button.primary', {timeout: 60000});
+  const hatBtn = () => p.evaluate(() => !!document.querySelector('#accSeg [data-v="9"]')), day = async d => { await p.evaluate(d => __drops.setDate(d), d); await p.waitForFunction(w => __xmas.on() === w, d >= '2026-12-18' && d <= '2027-01-06', {timeout: 20000}).catch(() => {}); };
+  ok(!(await p.evaluate(() => __xmas.on())) && !(await hatBtn()), '17 Dec: no decorations, no hat');
+  await day('2026-12-25'); ok(await p.evaluate(() => __xmas.on() && __xmas.G.visible) && await hatBtn(), '25 Dec: decorated, hat offered'); ok((await p.textContent('#xmHi')).includes('Christmas'), 'greeting on the start screen');
+  await day('2026-12-31'); await p.waitForFunction(() => document.querySelector('#xmHi').textContent.includes('New Year'), null, {timeout: 20000}); ok(true, '31 Dec: New Year greeting');
+  await p.evaluate(() => document.querySelector('#accSeg [data-v="9"]').click()); await p.click('#startForm button.primary'); await p.waitForTimeout(2500);
+  const at = async (x, z) => { await p.evaluate(([x, z]) => { const e = document.querySelector('#drCard'); if (e) e.hidden = true; __dbg.player.path = null; __dbg.player.a.g.position.set(x, 0, z); }, [x, z]); await p.waitForTimeout(3000); return p.evaluate(() => __dbg.player.a.kind.acc); };
+  ok(await at(0, 30) === 9, 'hat on along the path'); ok(await at(-30, -20) === 0, 'hat off at Linga Bhairavi'); ok(await at(0, -34) === 0, 'hat off in the Dhyanalinga'); ok(await at(0, 28) === 9, 'hat back on outside'); ok(await p.evaluate(() => __dbg.save.acc) === 9, 'the choice is kept');
+  const near = await p.evaluate(() => { const S = [[0, -34, 17], [-30, -20, 9], [0, -6, 6], [0, 96, 20], [32, -22, 8], [-32, 14, 8], [36, -6, 6], [-30, -6, 5]], v = new THREE.Vector3(), out = []; __xmas.G.updateMatrixWorld(true);
+    __xmas.G.traverse(o => { if (!o.isMesh || o.isInstancedMesh) return; const q = o.geometry.attributes.position; for (let i = 0; i < q.count; i += 7) { v.fromBufferAttribute(q, i).applyMatrix4(o.matrixWorld); for (const s of S) if (Math.hypot(v.x - s[0], v.z - s[1]) < s[2]) { out.push([v.x | 0, v.z | 0]); return; } } }); return out; }); ok(!near.length, 'nothing near a sacred place ' + JSON.stringify(near));
+  await day('2027-01-07'); ok(await p.evaluate(() => !__xmas.on() && !__xmas.G.visible && !__xmas.snow.visible && __xmas.wearers.every(a => a.kind.acc === 0)), '7 Jan: all put away');
+  ok(!er.length, 'no page errors ' + er.slice(0, 3)); await b.close(); process.exit(bad ? 1 : 0); })();

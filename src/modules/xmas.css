@@ -1,0 +1,6 @@
+/* Christmas and New Year on the start screen */
+#xmSnow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+#xmSnow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.8;animation:xmFall linear infinite}
+@keyframes xmFall{to{transform:translate(40px,106vh)}}
+#xmHi{margin:0 0 8px;padding:4px 14px;width:max-content;max-width:100%;border-radius:99px;background:#b8262c;color:#fff;font-weight:600;font-size:.95rem;text-align:center}
+@media (prefers-reduced-motion:reduce){#xmSnow{display:none}}

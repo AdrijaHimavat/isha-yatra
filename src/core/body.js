@@ -4,9 +4,11 @@
    head go; elbows and knees follow by themselves, so palms really meet in namaskar and feet stay on the ground.
    Side 0 is the person's right (x < 0 when facing +z), side 1 the left. */
 const BODY = (() => {
-  const P = {skin: 0, lip: 1, white: 2, dark: 3, hair: 4, gold: 5, cloth: 6, sash: 7, pant: 8, cream: 9, red: 10, brown: 11, a: 12, b: 13, c: 14, light: 15};
+  const P = {skin: 0, lip: 1, white: 2, dark: 3, hair: 4, gold: 5, cloth: 6, sash: 7, pant: 8, cream: 9, red: 10, brown: 11, a: 12, b: 13, c: 14, light: 15, blush: 16};
+  // storybook proportions: a big round head on a short body. SX, SY squash the whole person, HEAD is how much the head grows
+  const SX = 1.05, SY = .84, HEAD = [1.95, 2.04, 1.86];
   const B = {pelvis: 0, spine: 1, chest: 2, neck: 3, head: 4, eyes: 5, ua: 6, fa: 8, hand: 10, th: 12, sh: 14, ft: 16};
-  const EY = 1.887, HC = [0, 1.875, .012], L1 = .325, L2 = .3, T1 = .47, T2 = .465, HIP = 1.02, SHY = 1.585, shX = f => f ? .18 : .205;
+  const EY = 1.862, HC = [0, 1.875, .012], L1 = .325, L2 = .3, T1 = .47, T2 = .465, HIP = 1.02, SHY = 1.585, shX = f => f ? .18 : .205;
   const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a)/(b - a))); return t*t*(3 - 2*t); }, mix = (a, b, t) => a + (b - a)*t, PI = Math.PI;
   const TAB = {m: [[.8, .14, .1, 0], [.9, .155, .112, -.005], [1.0, .168, .122, -.008], [1.1, .16, .115, -.002], [1.2, .15, .105, 0], [1.32, .164, .11, .004], [1.45, .188, .12, .008], [1.54, .194, .112, 0], [1.605, .183, .094, -.006], [1.65, .128, .076, -.008], [1.7, .064, .062, -.002], [1.8, .05, .05, 0]],
     f: [[.8, .15, .115, -.003], [.9, .165, .125, -.008], [1.0, .178, .134, -.012], [1.1, .163, .118, -.005], [1.2, .13, .096, 0], [1.32, .143, .105, .006], [1.43, .157, .121, .013], [1.54, .163, .104, .002], [1.605, .155, .087, -.006], [1.65, .107, .071, -.008], [1.7, .054, .055, -.002], [1.8, .045, .046, 0]]};
@@ -36,10 +38,10 @@ const BODY = (() => {
     geometry(){ const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.nor, 3)); g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(this.si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(this.sw, 4)); g.setAttribute('isyB', new THREE.Float32BufferAttribute(this.pal, 1)); g.setIndex(this.idx); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 1.6); g.userData.shared = true; return g; } }
 
   // --- the head: an egg with a jaw, a nose, eye hollows; everything on the face is laid on this surface
-  const headP = (th, ph, off = 0, raw) => { const s = Math.sin(ph), c = Math.cos(ph), j = ss(-.05, -1, s), f = Math.cos(th); let x = .107*c*Math.sin(th)*(1 - .2*j), y = .143*s, z = .127*c*f*(f > 0 ? .97 - .02*j : 1.05) + (f > 0 ? .012*j*c : 0);
-    if (!raw && f > 0) { const ax = Math.abs(x); z += .031*Math.exp(-((x/(.0105 + .008*ss(.02, -.04, y)))**2))*ss(.032, -.034, y)*(1 - ss(-.036, -.054, y)) - .0075*Math.exp(-(((ax - .042)/.024)**2) - (((y - .012)/.016)**2)) + .005*Math.exp(-((x/.024)**2) - (((y + .07)/.011)**2)) + .006*Math.exp(-((x/.02)**2) - (((y + .118)/.018)**2)) + .003*Math.exp(-(((ax - .055)/.022)**2) - (((y + .03)/.022)**2)); }
+  const headP = (th, ph, off = 0, raw) => { const s = Math.sin(ph), c = Math.cos(ph), j = ss(-.05, -1, s), f = Math.cos(th); let x = .107*c*Math.sin(th)*(1 - .05*j), y = .143*s, z = .127*c*f*(f > 0 ? .97 - .02*j : 1.05) + (f > 0 ? .012*j*c : 0);
+    if (!raw && f > 0) { const ax = Math.abs(x); z += .0125*Math.exp(-((x/.0105)**2) - (((y + .036)/.0095)**2)) + .004*Math.exp(-(((ax - .062)/.026)**2) - (((y + .048)/.026)**2)); }
     const l = Math.hypot(x/.011449, y/.020449, z/.016129) || 1; return [HC[0] + x + off*x/.011449/l, HC[1] + y + off*y/.020449/l, HC[2] + z + off*z/.016129/l]; };
-  const faceP = (x, y, off) => { const yr = y - HC[1], ph = Math.asin(Math.max(-1, Math.min(1, yr/.143))), j = ss(-.05, -1, Math.sin(ph)), th = Math.asin(Math.max(-1, Math.min(1, x/(.107*Math.cos(ph)*(1 - .2*j) + 1e-5)))), p = headP(th, ph); return [x, y, p[2] + off]; };
+  const faceP = (x, y, off) => { const yr = y - HC[1], ph = Math.asin(Math.max(-1, Math.min(1, yr/.143))), j = ss(-.05, -1, Math.sin(ph)), th = Math.asin(Math.max(-1, Math.min(1, x/(.107*Math.cos(ph)*(1 - .05*j) + 1e-5)))), p = headP(th, ph); return [x, y, p[2] + off]; };
 
   function make(o, hi){   // o: gender, style, beard, acc, divine, robe
     const S = new Shape(), f = o.gender === 'f', T = TAB[o.gender], n = (a, b) => hi ? a : b, X = shX(f), H = one(B.head), robe = o.robe;
@@ -49,24 +51,23 @@ const BODY = (() => {
     S.tube([[1.8, f ? .044 : .051, f ? .046 : .054, 0, -.006], [1.74, f ? .043 : .051, f ? .045 : .053, 0, -.008], [1.68, f ? .046 : .056, f ? .047 : .056, 0, -.008], [1.62, f ? .06 : .075, .058, 0, -.008]], n(14, 7), n(5, 2), P.skin, (x, y) => { const h = ss(1.72, 1.79, y), c = ss(1.7, 1.63, y); return [[B.head, h], [B.chest, c], [B.neck, 1 - h - c]]; });
     for (const s of [-1, 1]) { S.ball(s*.106, 1.872, -.002, .011, .031, .019, P.skin, H, n(9, 5), n(6, 3));
       if (f) S.ball(s*.113, 1.835, .004, .008, .011, .008, P.gold, H);
-      const ex = s*.042, W = .0215, E1 = one(B.eyes);
-      line(ex - W, ex + W, u => EY - .0062*Math.sin(PI*u) - .001, u => .0032, .0022, P.dark, H);
-      if (hi) { S.surf(10, 4, (u, v) => { const k = Math.sin(PI*u); return faceP(mix(ex - W, ex + W, u), EY + k*mix(.0088, -.0066, v), .003); }, P.white, E1);
-        S.surf(12, 2, (u, v) => { const a = u*2*PI, r = v*.0088; return faceP(ex + Math.cos(a)*r, EY + .0012 + Math.sin(a)*r, .0042); }, P.dark, E1);
-        S.surf(5, 1, (u, v) => { const a = u*2*PI, r = v*.0022; return faceP(ex + .003 + Math.cos(a)*r, EY + .0046 + Math.sin(a)*r, .0056); }, P.white, E1); }
-      else S.surf(5, 1, (u, v) => faceP(mix(ex - W*.8, ex + W*.8, u), EY + Math.sin(PI*u)*mix(.009, -.007, v), .004), P.dark, E1);
-      line(ex - W*1.06, ex + W*1.06, u => EY + .0092*Math.sin(PI*u), u => .0042, .0046, P.dark, E1);
-      line(s*.02, s*.068, u => EY + .0225 + .0068*Math.sin(PI*(.12 + u*.8)), u => (f ? .0052 : .0076)*(1 - .55*u), .0035, P.hair, H); }
-    line(-.0255, .0255, u => 1.8085 + .0055*(2*u - 1)**2 + .0012*Math.cos((2*u - 1)*9)*(1 - Math.abs(2*u - 1)), u => .0075*Math.sin(PI*(.06 + u*.88)), .0032, P.lip, H, n(12, 4));
-    line(-.022, .022, u => 1.8015 + .006*(2*u - 1)**2, u => .0085*Math.sin(PI*(.06 + u*.88)), .0036, P.lip, H, n(12, 4));
-    if (hi) line(-.026, .026, u => 1.805 + .0062*(2*u - 1)**2, u => .0014, .0046, P.brown, H, 12);
-    if (f) S.surf(10, 1, (u, v) => { const a = u*2*PI; return faceP(Math.cos(a)*v*.0068, 1.925 + Math.sin(a)*v*.0068, .003); }, P.red, H);
+      const ex = s*.0445, E1 = one(B.eyes), RX = .0182, RY = .0225, oval = (cx, cy, rx, ry, off, pal, w, nu, nv = 1) => S.surf(nu, nv, (u, v) => { const a = u*2*PI; return faceP(cx + Math.cos(a)*rx*v, cy + Math.sin(a)*ry*v, off); }, pal, w, true);
+      line(ex - .0175, ex + .0175, u => EY - .007*Math.sin(PI*u) - .001, u => .0036*Math.sin(PI*(.1 + u*.8)), .0022, P.dark, H);   // the closed eye: a small happy curve, hidden while the eye is open
+      oval(ex, EY, RX, RY, .0034, P.dark, E1, n(20, 8), n(3, 1));
+      if (hi) { oval(ex, EY - .0078, RX*.7, RY*.45, .0044, P.brown, E1, 14); oval(ex + .0055, EY + .009, .0064, .0074, .0054, P.white, E1, 12); oval(ex - .0062, EY - .0085, .0032, .0036, .0054, P.white, E1, 8); }
+      else oval(ex + .0055, EY + .009, .0068, .0078, .0054, P.white, E1, 5);
+      if (f) for (const k of hi ? [0, 1] : [0]) S.surf(4, 1, (u, v) => { const a = .62 - k*.42, q = RX*.9 + u*.0085; return faceP(ex + s*Math.cos(a)*q, EY + Math.sin(a)*(q + .004) + (v - .5)*.0036*(1 - u*.8), .0046); }, P.dark, E1);
+      line(s*.031, s*.058, u => EY + .035 + .005*Math.sin(PI*(.1 + u*.85)), u => (f ? .0042 : .0062)*Math.sin(PI*(.14 + u*.74)), .0035, P.hair, H);
+      oval(s*.069, 1.8205, .0145, .0098, .0022, P.blush, H, n(16, 7)); }
+    // a small smile
+    line(-.0185, .0185, u => 1.8035 + .0085*(2*u - 1)**2, u => .0042*Math.sin(PI*(.16 + u*.68)), .0034, P.lip, H, n(14, 5));
+    if (f) S.surf(10, 1, (u, v) => { const a = u*2*PI; return faceP(Math.cos(a)*v*.0068, 1.918 + Math.sin(a)*v*.0068, .003); }, P.red, H);
     else { for (const dy of [0, .0105, .021]) line(-.034, .034, () => 1.93 + dy, () => .0048, .0028, P.cream, H); S.surf(8, 1, (u, v) => { const a = u*2*PI; return faceP(Math.cos(a)*v*.0065, 1.94 + Math.sin(a)*v*.0065, .0042); }, P.red, H); }
     const hl = q => { const a = Math.abs(q); return mix(mix(.72 - (f ? .1 : 0)*ss(.25, .9, a), .16, ss(.75, 1.22, a)), f ? -.62 : -.5, ss(1.36, 1.72, a)); };
     S.surf(n(44, 16), n(13, 6), (u, v) => { const th = u*2*PI - PI, ph = mix(PI/2, hl(th), v), top = 1 - v; let k = (f ? .0135 : .015) + .008*Math.sin(PI*v*.9) + .0014*Math.sin(th*26 + v*7)*v; k *= 1 - ss(.82, 1, v)*.8; const p = headP(th, ph, 0, true); if (f && p[2] > -.03) k -= .0075*Math.exp(-((p[0]/.006)**2)); return headP(th, ph, k, true); }, P.hair, H, true);
     if (f) { S.ball(0, 1.873, -.158, .052, .05, .04, P.hair, H, n(14, 8), n(9, 5)); const m = n(18, 9); for (let i = 0; i < m; i++) { const a = i/m*2*PI; S.ball(Math.cos(a)*.05, 1.873 + Math.sin(a)*.049, -.143, .0115, .0115, .0115, i % 2 ? P.cream : P.white, H, 5, 3); } }
-    if (o.beard) { S.surf(n(22, 9), n(9, 4), (u, v) => { const th = mix(-1.42, 1.42, u), a = Math.abs(th), up = mix(-.68, .12, ss(.34, 1.3, a)) , ph = mix(up, -1.3, v); return headP(th, ph, .002 + .013*Math.sin(PI*Math.min(1, v*.85 + .13))*(1 - .5*ss(1.1, 1.42, a)) + .001*Math.sin(th*40), true); }, P.hair, H);
-      for (const s of [-1, 1]) line(s*.002, s*.036, u => 1.8205 - .011*u*u, u => .0105*(1 - .6*u), .0045, P.hair, H); }
+    if (o.beard) { S.surf(n(22, 9), n(9, 4), (u, v) => { const th = mix(-1.42, 1.42, u), a = Math.abs(th), up = mix(-.72, .1, ss(.34, 1.3, a)) , ph = mix(up, -1.3, v); return headP(th, ph, .002 + .013*Math.sin(PI*Math.min(1, v*.85 + .13))*(1 - .5*ss(1.1, 1.42, a)) + .001*Math.sin(th*40), true); }, P.hair, H); }
+    else if (!f && hi && o.acc !== 9 && !o.divine) for (const [x, z, h, t] of [[-.012, .03, .05, -.5], [.012, .022, .058, .25], [.03, .006, .045, .75]]) S.surf(6, 4, (u, v) => { const a = u*2*PI, q = .013*(1 - v)*(1 + v*.6); return [x + Math.sin(t)*h*v + Math.cos(a)*q, 2.018 + h*v*Math.cos(t), z + .03*v*v + Math.sin(a)*q]; }, P.hair, H, true);   // a tuft that never lies flat
     /* arms and hands */
     const bare = robe || (!f && o.style === 1), short = !robe && f && o.style !== 1;
     for (const i of [0, 1]) { const s = i ? 1 : -1, x = s*X, W = armW(i), hw = one(B.hand + i), g = f ? .88 : 1;
@@ -78,8 +79,8 @@ const BODY = (() => {
         else { S.tube([[SHY + .056, .02, .02, x*.86, -.004], [SHY + .043, .056*g, .056*g, x*.91, -.003], [SHY - .012, .066*g, .068*g, x, 0], [1.45, .061*g, .063*g, x, 0], [1.33, .056*g, .058*g, x, 0], [1.24, .052*g, .054*g, x, 0], [1.12, .049*g, .052*g, x, 0], [.995, .046*g, .05*g, x, 0]], n(16, 8), n(24, 9), c, W, wr); S.tube([[.995, .046*g, .05*g, x, 0], [.99, .02, .02, x, 0]], n(16, 8), 1, c, W); } }
       if (f) for (const dy of hi ? [0, .013, .026] : [.01]) S.tube([[1.0 + dy - .02, .0275, .031, x, 0], [1.0 + dy - .015, .0295, .033, x, 0], [1.0 + dy - .01, .0275, .031, x, 0]], n(12, 6), 2, i && dy ? P.red : P.gold, W);
       const wy = SHY - L1 - L2; S.tube([[wy + .012, .02*g, .025*g, x, 0], [wy - .02, .019*g, .031*g, x, .002], [wy - .055, .018*g, .04*g, x, .002], [wy - .088, .014*g, .038*g, x, .001], [wy - .097, .004, .02, x, 0]], n(12, 6), n(8, 4), P.skin, hw);
-      if (hi) { [[-.029, .06], [-.0095, .072], [.01, .076], [.0295, .068]].forEach(([z, L], q) => S.surf(6, 4, (u, v) => { const a = u*2*PI, r = .0095*g*(1 - .25*v)*(v > .98 ? .2 : 1), y = wy - .086 - L*v; return [x - s*.012*v*v + Math.cos(a)*r*.92, y, z*g + Math.sin(a)*r]; }, P.skin, hw, true));
-        S.surf(7, 4, (u, v) => { const a = u*2*PI, r = .0115*g*(1 - .3*v)*(v > .98 ? .25 : 1); return [x - s*(.006 + .014*v) + Math.cos(a)*r, wy - .022 - .062*v, (.026 + .034*Math.sin(v*1.5))*g + Math.sin(a)*r]; }, P.skin, hw, true); }
+      if (hi) { [[-.027, .046], [-.0085, .055], [.0105, .057], [.0285, .05]].forEach(([z, L], q) => S.surf(6, 4, (u, v) => { const a = u*2*PI, r = .0125*g*(1 - .2*v)*(v > .98 ? .3 : 1), y = wy - .086 - L*v; return [x - s*.012*v*v + Math.cos(a)*r*.92, y, z*g + Math.sin(a)*r]; }, P.skin, hw, true));
+        S.surf(7, 4, (u, v) => { const a = u*2*PI, r = .0145*g*(1 - .25*v)*(v > .98 ? .25 : 1); return [x - s*(.006 + .014*v) + Math.cos(a)*r, wy - .022 - .062*v, (.026 + .034*Math.sin(v*1.5))*g + Math.sin(a)*r]; }, P.skin, hw, true); }
       else S.tube([[wy - .085, .012, .036*g, x, 0], [wy - .15, .009, .028*g, x - s*.008, 0], [wy - .165, .002, .01, x - s*.01, 0]], 6, 2, P.skin, hw); }
     /* legs and feet */
     const skirt = robe || (f && o.style !== 1) || (!f && o.style === 1);
@@ -119,6 +120,11 @@ const BODY = (() => {
     else if (acc === 6) { const pt = (a, k, o2) => skinAt(T, Math.min(1.68, 1.63 - .06*ss(.2, 1, Math.sin(a)) + k*.05), a, .036 + o2 + .008*Math.sin(k*7 + a*3)); S.surf(n(34, 14), n(8, 3), (u, v) => pt(u*2*PI, 1 - 2*v, 0), P.a, torsoW, true); for (const x of [-.09, .09]) tail(x, .13, 1.62, x < 0 ? .92 : 1.02, 1, .044, P.a, P.b); }
     else if (acc === 2) { const m = n(18, 10); for (let i = 0; i < m; i++) { const a = i/m*2*PI, q = headP(a, .74 - .12*Math.cos(a), .021, true), c = [P.a, P.white, P.b, P.c][i % 4]; if (hi) for (let k = 0; k < 5; k++) { const b = k*1.257; S.ball(q[0] + Math.cos(b)*.011*Math.cos(a), q[1] + Math.sin(b)*.011, q[2] - Math.cos(b)*.011*Math.sin(a), .0095, .0095, .0095, c, H, 5, 3); } else S.ball(q[0], q[1], q[2], .018, .018, .018, c, H, 4, 3); S.ball(q[0], q[1], q[2], .007, .007, .007, P.gold, H, 4, 3); } }
     else if (acc === 7 && !robe) { S.surf(4, 8, (u, v) => { const w = (v < .12 ? .003 : .006 + .024*Math.sin(PI*Math.min(1, (v - .12)*1.12)))*(u*2 - 1); return [.075 + v*.075 + w*.9, 1.965 + v*.21, -.045 - v*.05 + w*.35]; }, P.a, H); S.ball(.137, 2.135, -.083, .017, .021, .006, P.gold, H, 8, 5); S.ball(.137, 2.135, -.08, .011, .014, .006, P.b, H, 8, 5); }
+    else if (acc === 9 && !robe) { // a soft red hat with a woolly brim, its tip fallen to one side
+      const mid = v => [.1*v*v, .078 + .235*v - .11*v*v*v, -.012 - .05*v*v], rim = a => headP(a, .56 - .12*Math.cos(a), .017, true);
+      S.surf(n(24, 12), n(12, 6), (u, v) => { const a = u*2*PI, c = mid(v), q = rim(a), rr = .118*Math.pow(1 - v, .8) + .006, k = ss(0, .22, v); return [mix(q[0], HC[0] + c[0] + Math.sin(a)*rr, k), mix(q[1], HC[1] + c[1] + Math.cos(a)*.03*(1 - v), k), mix(q[2], HC[2] + c[2] + Math.cos(a)*rr*1.1, k)]; }, P.a, H, true);
+      S.surf(n(30, 14), n(8, 5), (u, v) => { const a = u*2*PI, b = v*2*PI, q = rim(a), k = .02 + .0025*Math.sin(a*17 + b*2); return [q[0] + Math.sin(a)*Math.cos(b)*k, q[1] + Math.sin(b)*k*1.15, q[2] + Math.cos(a)*Math.cos(b)*k]; }, P.b, H, true);
+      const t = mid(1); S.ball(HC[0] + t[0] + .008, HC[1] + t[1] - .006, HC[2] + t[2], .034, .033, .034, P.b, H, n(12, 6), n(8, 4)); }
     if (o.divine) { S.surf(n(26, 12), n(6, 3), (u, v) => { const a = u*2*PI, p = headP(a, .62 - .1*Math.cos(a), .02, true), y = p[1] + v*(.075 + .055*Math.pow(Math.max(0, Math.cos(a)), 4) + .012*Math.cos(a*8)); return [p[0]*(1 + .06*v), y, p[2]*(1 + .06*v)]; }, P.gold, H, true); S.tube([[2.03, .075, .075, 0, -.01], [2.09, .058, .058, 0, -.012], [2.15, .03, .03, 0, -.014], [2.19, .004, .004, 0, -.015]], n(16, 8), n(8, 4), P.gold, H, (a, y) => .003*Math.sin(a*10)); [[-.034, P.a], [0, P.red], [.034, P.b]].forEach(([x, c]) => { const q = headP(Math.asin(x/.1), .56, .028, true); S.ball(q[0], q[1] + .035, q[2] + .004, .009, .011, .006, c, H, 7, 5); }); beads(.011, 40, [P.gold], .26, .016); }
     return S.geometry(); }
   const cache = {}; const geo = (o, hi) => { const k = [o.gender, o.style, o.beard ? 1 : 0, o.acc || 0, o.divine ? 1 : 0, o.robe ? 1 : 0, hi ? 1 : 0].join(); return cache[k] || (cache[k] = make(o, hi)); };
@@ -128,7 +134,7 @@ const BODY = (() => {
   const rig = f => { const bones = [], inv = [], at = ORDER.map(o => o[2](f)); ORDER.forEach(([n, p], i) => { const b = new THREE.Bone(); b.name = n; const q = p < 0 ? [0, 0, 0] : at[p]; b.position.set(at[i][0] - q[0], at[i][1] - q[1], at[i][2] - q[2]); if (p >= 0) bones[p].add(b); bones.push(b); inv.push(new THREE.Matrix4().makeTranslation(-at[i][0], -at[i][1], -at[i][2])); }); return {bones, inv, at}; };
   const key = () => 'person' + REAL.q;
   const material = pal => { const m = new THREE.MeshLambertMaterial({color: 0xffffff, side: THREE.DoubleSide, skinning: true, defines: {ISY_K: KIND.person}}); m.userData.pal = pal; m.onBeforeCompile = s => { s.uniforms.isyPal = {value: pal}; }; m.customProgramCacheKey = key; return m; };
-  return {P, B, geo, rig, material, L1, L2, T1, T2, HIP, SHY, shX, ss, mix};
+  return {SX, SY, HEAD, P, B, geo, rig, material, L1, L2, T1, T2, HIP, SHY, shX, ss, mix};
 })();
 
 /* ---------- poses: where things go, in metres on a standing body. [out, up, forward]; "out" is away from the middle ---------- */
@@ -144,7 +150,7 @@ const POSES = (() => {
   const O = {
     idle: {}, walk: {b: .03}, sit: SIT, presence: S({eyes: 0, hd: .12, b: .02}), neck: S({eyes: .08}), nada: S({eyes: .05, hd: .03}),
     namaskar: N({b: .1, hd: .16, eyes: .3}), sitNamaskar: S(N({b: .06, hd: .14, eyes: .1})), bow: N({b: .85, hd: .28, eyes: .25}),
-    dandam: {rx: 1.5708, ry: .125, h: [.035, 2.16, .05], e: [1, .2, -.4], w: 1, p: 3.14, fp: 1.35, hd: -.12, eyes: .1},
+    dandam: {rx: 1.5708, ry: .14, h: [.2, 2.19, .05], e: [1, .2, -.4], w: 1, p: 3.14, fp: 1.35, hd: -.12, eyes: .1},
     dip: N({py: -.55, ry: -.8, f: [.14, .085, 0], k: [.5, 0, 1], b: .16, hd: .1, eyes: .1}),
     eat: S({b: .14, hd: .16, eyes: .6, hR: [.06, 1.2, .38], pR: -1.5, rR: -.3}),
     dig: {f: [.2, .085, .06], fR: [.18, .085, -.2], py: -.1, b: .6, hR: [.06, 1.16, .34], hL: [-.04, 1.3, .3], e: [1, -.3, -.5], w: 1, p: -.5, hd: .1, eyes: .8},
@@ -154,9 +160,9 @@ const POSES = (() => {
     ashwa: {py: -.42, b: .05, fL: [.12, .085, .56], fR: [.14, .085, -.5], k: [.12, 0, 1], hL: [.02, 1.64, .58], hR: [.12, 1.42, -.06], e: [.6, -.3, -1], spin: .3},
     kickp: {py: -.02, b: -.16, hd: .1, fL: [.08, 1.1, .74], fp: -.5, hL: [.42, 1.45, -.18], hR: [.3, 1.5, .34], e: [.8, -.6, -.3]},
     silambam: {py: -.1, f: [.24, .085, 0], fL: [.2, .085, .16], k: [.35, 0, 1], h: [.07, 1.3, .36], e: [1, -.6, -.1], w: 1, p: -1.5, b: .06},
-    joy: {h: [.42, 2.02, .1], e: [1, -.1, -.1], b: -.08, hd: -.15, w: .6, p: 2.9}, armsUp: {h: [.07, 2.17, .0], e: [1, .2, -.2], b: -.1, hd: -.28, eyes: .4, w: 1, p: 3.1},
-    fold: {b: 1.75, hd: .3, eyes: .2, h: [.13, 1.72, .57], e: [1, 0, 0], py: -.02}, nadi: S({hR: [.0, 1.72, .2], eR: [1, -.8, .2], pR: 2.7, rR: 0, eyes: .06, hd: .02}),
-    sip: S({hR: [.0, 1.7, .19], eR: [1, -.7, .1], pR: -1.7, rR: 0, hd: -.12, eyes: .6}), hug: {f: [.12, .085, 0], b: .28, hd: .15, eyes: .12, h: [.12, 1.42, .46], e: [1, -.3, 0]},
+    joy: {h: [.46, 1.98, .12], e: [1, -.1, -.1], b: -.08, hd: -.15, w: .6, p: 2.9}, armsUp: {h: [.24, 2.19, .02], e: [1, .2, -.2], b: -.1, hd: -.28, eyes: .4, w: 1, p: 3.1},
+    fold: {b: 1.75, hd: .3, eyes: .2, h: [.13, 1.72, .57], e: [1, 0, 0], py: -.02}, nadi: S({hR: [.0, 1.78, .33], eR: [1, -.8, .2], pR: 2.7, rR: 0, eyes: .06, hd: .02}),
+    sip: S({hR: [.0, 1.72, .33], eR: [1, -.7, .1], pR: -1.7, rR: 0, hd: -.12, eyes: .6}), hug: {f: [.12, .085, 0], b: .28, hd: .15, eyes: .12, h: [.12, 1.42, .46], e: [1, -.3, 0]},
     wash: {b: .4, hd: .18, eyes: .6, h: [.05, 1.4, .42], e: [1, -.6, -.2], w: 1, p: -1.2, f: [.13, .085, 0]},
     lie: {rx: -1.5, ry: .13, h: [.3, 1.0, .03], f: [.12, .06, 0], fp: .5, fy: .35, hd: .08}, faint: {rx: -1.5, ry: .13, h: [.36, 1.04, .02], f: [.15, .06, 0], fp: .5, fy: .5, hd: .1, eyes: 0},
   };
@@ -168,22 +174,22 @@ const crownFeatherTex = (() => { const c = document.createElement("canvas"); c.w
   for (let y = 18; y < 150; y += 5) { g.strokeStyle = y < 70 ? 'rgba(60,150,110,.9)' : 'rgba(70,160,90,.75)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(32, y); g.lineTo(32 - (y < 70 ? 26 : 16), y + 10); g.moveTo(32, y); g.lineTo(32 + (y < 70 ? 26 : 16), y + 10); g.stroke(); }
   [['#2b8a5a', 24], ['#e7b93a', 17], ['#1b5fa8', 11], ['#0d1b3d', 6]].forEach(([c2, r]) => { g.fillStyle = c2; g.beginPath(); g.ellipse(32, 44, r, r*1.25, 0, 0, Math.PI*2); g.fill(); });
   return new THREE.CanvasTexture(c); })();
-const ACC_PAL = {0: [0xf29b1d, 0xf6c445, 0x4f9a30], 1: [0xf29b1d, 0xf6c445], 2: [0xff6fa8, 0xf29b1d, 0xf6c445], 3: [0xfffaf0, 0xf3ead6], 6: [0xf2922e, 0xf6c445], 7: [0x1f8a6a, 0x1d3f8f], 8: [0xff5f86, 0xc8102e]};
+const ACC_PAL = {0: [0xf29b1d, 0xf6c445, 0x4f9a30], 1: [0xf29b1d, 0xf6c445], 2: [0xff6fa8, 0xf29b1d, 0xf6c445], 3: [0xfffaf0, 0xf3ead6], 6: [0xf2922e, 0xf6c445], 7: [0x1f8a6a, 0x1d3f8f], 8: [0xff5f86, 0xc8102e], 9: [0xd3222a, 0xfbf8f2]};
 const PEOPLE = [];
 function makeAvatar(o){
   const f = o.gender === 'f', g = new THREE.Group(), root = new THREE.Group(), kind = {gender: f ? 'f' : 'm', style: o.style || 0, beard: !!o.beard && !f, acc: o.acc || 0, divine: !!o.divine}; g.add(root);
   const C = h => new THREE.Color(h), acc = ACC_PAL[kind.acc] || ACC_PAL[0], cloth = C(o.body), sash = C(o.sash), skin = C(o.skin);
-  const pal = [skin, skin.clone().lerp(C(0xa83a3a), .42), C(0xf4f1ea), C(0x1a100b), C(HAIR), C(0xdba53a), cloth, sash, C(o.pant || 0xefe9dc), C(0xf3eee2), C(0xb81f28), C(0x5a2f18), C(acc[0]), kind.acc && acc[1] ? C(acc[1]) : sash.clone().multiplyScalar(.7), C(acc[2] || 0xf6c445), sash.clone().lerp(C(0xffffff), .35)];
+  const pal = [skin, skin.clone().lerp(C(0x7a1f22), .62), C(0xf4f1ea), C(0x1a100b), C(HAIR), C(0xdba53a), cloth, sash, C(o.pant || 0xefe9dc), C(0xf3eee2), C(0xb81f28), C(0x5a2f18), C(acc[0]), kind.acc && acc[1] ? C(acc[1]) : sash.clone().multiplyScalar(.7), C(acc[2] || 0xf6c445), sash.clone().lerp(C(0xffffff), .35), skin.clone().lerp(C(0xf2554f), .34)];
   const robePal = pal.slice(); robePal[12] = C(ROBE); robePal[13] = C(ROBE2);
   if (kind.divine) { robePal[12] = C(ROBE); }
   const {bones, inv, at} = BODY.rig(f), sk = new THREE.Skeleton(bones, inv); root.add(bones[0]);
   const mat = BODY.material(pal), mesh = new THREE.SkinnedMesh(BODY.geo(kind, false), mat); mesh.castShadow = mesh.receiveShadow = true; root.add(mesh); mesh.bind(sk, new THREE.Matrix4());
-  if (f) root.scale.setScalar(.965); bones[4].scale.setScalar(1.14); bones[4].position.y -= .024;
-  const hand = i => { const h = new THREE.Group(); h.position.set(0, -.075, .012); bones[BODY.B.hand + i].add(h); return h; }, hands = [hand(0), hand(1)], head = bones[BODY.B.head], chest = bones[BODY.B.chest];
+  const fs = f ? .97 : 1; root.scale.set(BODY.SX*fs, BODY.SY*fs, BODY.SX*fs); bones[4].scale.set(...BODY.HEAD); bones[4].position.y -= .06; bones[10].scale.setScalar(1.22); bones[11].scale.setScalar(1.22); bones[16].scale.setScalar(1.14); bones[17].scale.setScalar(1.14);
+  const hand = i => { const h = new THREE.Group(); h.position.set(0, -.075, .012); h.scale.set(.82, .82, .82); bones[BODY.B.hand + i].add(h); return h; }, hands = [hand(0), hand(1)], head = bones[BODY.B.head], chest = bones[BODY.B.chest];
   if (o.divine) {
-    const halo = new THREE.Mesh(new THREE.TorusGeometry(.27, .012, 8, 40), new THREE.MeshBasicMaterial({color: 0xffd27a, transparent: true, opacity: .85})); halo.position.set(0, .17, -.13); head.add(halo);
-    const glow = new THREE.Mesh(new THREE.CircleGeometry(.27, 32), new THREE.MeshBasicMaterial({color: 0xffe2a0, transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide})); glow.position.set(0, .17, -.135); head.add(glow);
-    if (!f) { const p = new THREE.Mesh(new THREE.PlaneGeometry(.11, .28), new THREE.MeshBasicMaterial({map: crownFeatherTex, transparent: true, alphaTest: .1, side: THREE.DoubleSide})); p.position.set(.06, .43, -.03); p.rotation.z = -.3; head.add(p);
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(.185, .006, 8, 40), new THREE.MeshBasicMaterial({color: 0xffd27a, transparent: true, opacity: .85})); halo.position.set(0, .17, -.13); head.add(halo);
+    const glow = new THREE.Mesh(new THREE.CircleGeometry(.185, 32), new THREE.MeshBasicMaterial({color: 0xffe2a0, transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide})); glow.position.set(0, .17, -.135); head.add(glow);
+    if (!f) { const p = new THREE.Mesh(new THREE.PlaneGeometry(.07, .17), new THREE.MeshBasicMaterial({map: crownFeatherTex, transparent: true, alphaTest: .1, side: THREE.DoubleSide})); p.position.set(.05, .4, -.03); p.rotation.z = -.3; head.add(p);
       const fl = add(chest, new THREE.CylinderGeometry(.011, .011, .46, 8), M(0x8a5a2e), .1, -.17, .155, false); fl.rotation.z = 1.1; } }
   if (kind.acc === 4) { const lotus = new THREE.Group(); lotus.position.set(0, -.03, .05); hands[1].add(lotus); const geo = NATURE.build([...Array(12)].map((_, i) => { const a = i*2.4, up = i < 5, g1 = new THREE.SphereGeometry(1, 6, 5).scale(.017, .042, .009).translate(0, .035, 0).rotateX(up ? .35 : .85).rotateY(a); return NATURE.fromGeo(g1); })); add(lotus, geo, M(0xf28cb1), 0, 0, 0, false); add(lotus, new THREE.SphereGeometry(.014, 8, 6), M(0xf6c445), 0, .02, 0, false); }
   const staff = new THREE.Group(); staff.position.set(0, 1.28, .46); staff.visible = false; root.add(staff);
@@ -193,6 +199,7 @@ function makeAvatar(o){
     pose: 'idle', cur: Object.assign({}, POSES.idle), phase: Math.random()*6, seed: Math.random()*10, blink: rand(1, 4), speed: 0, ry: 0, timed: null, v: 0, gw: 0, hi: false, look: 0};
   const shape = () => { mesh.geometry = BODY.geo(a.robed ? Object.assign({}, kind, {robe: true}) : kind, a.hi); };
   a.setRobe = on => { a.robed = on; const p = on ? robePal : pal; for (let i = 0; i < p.length; i++) mat.userData.pal[i] = p[i]; shape(); }; mat.userData.pal = mat.userData.pal.slice();
+  a.setAcc = i => { if (kind.acc === i) return; kind.acc = i; const q = ACC_PAL[i] || ACC_PAL[0]; pal[12] = C(q[0]); pal[13] = i && q[1] ? C(q[1]) : sash.clone().multiplyScalar(.7); pal[14] = C(q[2] || 0xf6c445); if (!a.robed) for (const k of [12, 13, 14]) mat.userData.pal[k] = pal[k]; shape(); };
   mat.onBeforeCompile = s => { s.uniforms.isyPal = {value: mat.userData.pal}; }; a.setHi = on => { if (a.hi !== on) { a.hi = on; shape(); } };
   g.userData.av = 1; g.userData.person = a; PEOPLE.push(a); scene.add(g); return a;
 }
@@ -214,7 +221,7 @@ function animAvatar(a, dt, t){
   // walking: the steps follow the ground that was really covered
   if (a._x !== undefined && dt > 0) { const v = Math.min(8, Math.hypot(gp.x - a._x, gp.z - a._z)/dt); a.v += ((a.pose === 'walk' ? v : 0) - a.v)*(1 - Math.exp(-dt*10)); } a._x = gp.x; a._z = gp.z;
   a.gw += ((a.pose === 'walk' && a.v > .12 ? 1 : 0) - a.gw)*(1 - Math.exp(-dt*9)); const gw = a.gw < .004 ? 0 : a.gw, run = ss(2.9, 6, a.v), v = a.v, D = mix(.95 + .36*v, 1.35 + .42*v, run), duty = mix(.62, .4, run);
-  if (gw) { const st = Math.floor(a.phase/Math.PI); a.phase += v*dt/D*Math.PI*2; a.stepped = Math.floor(a.phase/Math.PI) !== st; } else a.stepped = false;
+  if (gw) { const st = Math.floor(a.phase/Math.PI); a.phase += v*dt/(D*BODY.SX)*Math.PI*2; a.stepped = Math.floor(a.phase/Math.PI) !== st; } else a.stepped = false;
   const sn = Math.sin(a.phase), br = Math.sin(t*1.5 + a.seed), stand = a.pose === 'idle' || a.pose === 'walk' ? 1 - gw : 0, shift = Math.sin(t*.42 + a.seed*3)*stand;
   let xR = 0, dig = 0, eat = 0; if (a.pose === 'eat') eat = Math.max(0, Math.sin(t*2.1 + a.seed)); else if (a.pose === 'dig') dig = Math.sin(t*4 + a.seed); else if (a.pose === 'feed') xR = Math.sin(t*3)*.02;
   a.root.position.y = c.ry; a.root.rotation.x = c.rx; a.root.rotation.y = c.spin;
@@ -222,7 +229,7 @@ function animAvatar(a, dt, t){
   s.e.set(b*.42, gw*sn*mix(.1, .16, run), shift*.03 + gw*Math.cos(a.phase)*-.03); pel.quaternion.setFromEuler(s.e); s.qi.copy(pel.quaternion).invert();
   bn[1].rotation.set(b*.33, -gw*sn*.1 + c.tw*.5, -shift*.02); bn[2].rotation.set(b*.25 + br*.012, -gw*sn*mix(.12, .2, run) + c.tw*.5, -shift*.012);
   const nk = a.pose === 'neck'; a.look += ((stand && a !== player.a ? Math.sin(t*.31 + a.seed*2)*.35*ss(.1, .6, Math.sin(t*.17 + a.seed)) : 0) - a.look)*Math.min(1, dt*3);
-  const hx = c.hd - gw*run*.1 + (nk ? Math.cos(t*1.3 + a.seed)*.3 : 0) - (stand ? b*.15 : 0), hy = a.look + (nk ? Math.sin(t*1.3 + a.seed)*.55 : 0) + gw*sn*.1; bn[3].rotation.set(hx*.4, hy*.4, 0); bn[4].rotation.set(hx*.6, hy*.6, 0);
+  const hx = c.hd - gw*run*.1 + (nk ? Math.cos(t*1.3 + a.seed)*.3 : 0) - (stand ? b*.15 : 0), hy = a.look + (nk ? Math.sin(t*1.3 + a.seed)*.55 : 0) + gw*sn*.1; bn[3].rotation.set(hx*.4, hy*.4, 0); bn[4].rotation.set(hx*.6, hy*.6, 0); bn[4].position.z = .005 - c.rx*.1;   // lying down, the big head rests on the ground instead of in it
   for (let i = 0; i < 2; i++) { const S = i ? 'L' : 'R', sg = i ? 1 : -1;
     // leg
     let fx = c['f' + S + 'o']*sg, fy = c['f' + S + 'y'], fz = c['f' + S + 'z'], fp = c.fp;
@@ -236,7 +243,7 @@ function animAvatar(a, dt, t){
     // arm (targets live on the chest, so they come along when the body bends)
     let ho = c['h' + S + 'o'], hy2 = c['h' + S + 'y'], hz = c['h' + S + 'z'];
     if (gw && a.pose === 'walk') { const w = (i ? sn : -sn), busy = i === 0 && a.handKind ? 1 : 0, kk = gw*(1 - busy*.8); ho = mix(ho, mix(.27, .215, run), kk); hy2 = mix(hy2, mix(.985 + .035*Math.abs(w), 1.27 + .1*w, run), kk); hz = mix(hz, mix(.05 + w*.21, .2 + w*.2, run), kk); if (busy) { hy2 = mix(hy2, 1.2, .8); hz = mix(hz, .26, .8); } }
-    if (!i) { hz += xR; if (eat) { ho = mix(ho, .02, eat); hy2 = mix(hy2, 1.71, eat); hz = mix(hz, .2, eat); } }
+    if (!i) { hz += xR; if (eat) { ho = mix(ho, .02, eat); hy2 = mix(hy2, 1.7, eat); hz = mix(hz, .33, eat); } }
     const sh = bn[B.ua + i].position; s.t.set(ho*sg, hy2 - 1.34 + br*.003, hz); s.p.set(c['e' + S + 'o']*sg, c['e' + S + 'y'], c['e' + S + 'z']);
     LIMB(sh, s.t, s.p, BODY.L1, BODY.L2, true, s.q1, s.q2); bn[B.ua + i].quaternion.copy(s.q1); bn[B.fa + i].quaternion.copy(s.q1).invert().multiply(s.q2);
     const hw = c['w' + S]; if (hw > .01) { s.qh.setFromAxisAngle(s.Z, -sg*c['r' + S]); s.qz.setFromAxisAngle(s.X, eat && !i ? mix(c.pR, -2.6, eat) : c['p' + S]); s.qh.multiply(s.qz); s.qp.copy(s.q2).invert().multiply(s.qh); bn[B.hand + i].quaternion.identity().slerp(s.qp, hw); } else bn[B.hand + i].quaternion.identity(); }
@@ -245,7 +252,7 @@ function animAvatar(a, dt, t){
   a.blink -= dt; let e = c.eyes; if (a.blink < 0) { e = Math.min(e, .06); if (a.blink < -.13) a.blink = rand(2, 5); } if (pres) e = 0; bn[5].scale.y = Math.max(.02, e);
   let d = a.ry - a.g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); a.g.rotation.y += d * (1 - Math.exp(-dt*10));
   if (!a.noGround) { const h = heightAt(gp.x, gp.z); gp.y += (h - gp.y) * Math.min(1, dt*12); }
-  const top = Math.abs(c.rx) > .5 ? .5 : 2.02 + c.py*.98 + c.ry - .5*Math.max(0, 1 - Math.cos(Math.min(2, c.b))); for (const m of a.g.children) if (m.userData.over) m.position.y = top + m.userData.over; a.top = top;
+  const top = Math.abs(c.rx) > .5 ? .55 : BODY.SY*(2.24 + c.py) + c.ry - .5*Math.max(0, 1 - Math.cos(Math.min(2, c.b))); for (const m of a.g.children) if (m.userData.over) m.position.y = top + m.userData.over; a.top = top;
   if (a.timed) { a.timed.t -= dt; if (a.timed.t <= 0) { const fn = a.timed.then; a.pose = a.timed.back; a.timed = null; fn && fn(); } }
 }
 /* soft shadows right under people: they keep everyone on the ground, also when real shadows are off or the sky is grey */

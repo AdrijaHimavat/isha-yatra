@@ -1295,10 +1295,12 @@ KUNDS.forEach(buildKund);
 
 /* ---------- avatars ---------- */
 /*@@BODY_JS@@*/
-const ACCS = ['None', 'Marigold garland', 'Flower crown', 'Jasmine garland', 'Lotus', 'Rudraksha mala', 'Saffron shawl', 'Peacock feather', 'Rose garland'];
+const ACCS = ['None', 'Marigold garland', 'Flower crown', 'Jasmine garland', 'Lotus', 'Rudraksha mala', 'Saffron shawl', 'Peacock feather', 'Rose garland', 'Santa hat'];
+// Christmas and New Year, by the player's own date; the Santa hat is free then, and shown afterwards only to those who still wear it
+const XMAS = () => { let d = window.__drops && __drops.localDate(); if (!d) { const n = new Date(); d = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; } d = d.slice(5); return d >= '12-18' || d <= '01-06'; }, accOpen = i => i !== 9 || save.acc === 9 || XMAS();
 const PRICE = {acc: {1: 40, 2: 60, 3: 50, 4: 60, 5: 90, 6: 180, 7: 150, 8: 70}, cloth: {6: 60, 7: 60, 8: 60, 9: 60, 10: 60, 11: 60, 12: 80, 13: 110, 14: 150}, div: {f: 800, m: 800}};
 const owns = (k, i) => !PRICE[k][i] || (Array.isArray(save.owned) && save.owned.includes(k + i));
-const ACC_ICON = ['—', '🌼', '🌸', '🤍', '🪷', '📿', '🧣', '🪶', '🌹'];
+const ACC_ICON = ['—', '🌼', '🌸', '🤍', '🪷', '📿', '🧣', '🪶', '🌹', '🎅'];
 function timedPose(a, pose, dur, then){ a.timed = {t:dur, back: a.pose === 'sit' || a.pose === 'sitNamaskar' ? 'sit' : a.pose === 'eat' ? 'eat' : 'idle', then}; a.pose = pose; }
 function makeLabel(text, mine){
   const c = document.createElement('canvas'); c.width = 320; c.height = 72; const g = c.getContext('2d');
@@ -3282,7 +3284,7 @@ function renderClothes(){
   $('#clothLbl').textContent = tr('{style} colour', {style: tr(STYLES[save.gender][save.style || 0])});
   $('#clothSeg').innerHTML = CLOTHES[save.gender].map((c,i) => `<button type="button" class="sw" data-v="${i}" aria-label="Outfit ${i+1}" style="background:linear-gradient(135deg,${hex(c.body)} 55%,${hex(c.sash)} 55%)">${owns('cloth', i) ? '' : '🔒'}</button>`).join('');
 }
-function renderAcc(){ $('#accSeg').innerHTML = ACCS.map((n, i) => `<button type="button" class="acc-b${owns('acc', i) ? '' : ' locked'}" data-v="${i}">${ACC_ICON[i]} ${tr(n)}${owns('acc', i) ? '' : ' 🔒'}</button>`).join(''); segSel('#accSeg', save.acc || 0); }
+function renderAcc(){ $('#accSeg').innerHTML = ACCS.map((n, i) => !accOpen(i) ? '' : `<button type="button" class="acc-b${owns('acc', i) ? '' : ' locked'}" data-v="${i}">${ACC_ICON[i]} ${tr(n)}${owns('acc', i) ? '' : ' 🔒'}</button>`).join(''); segSel('#accSeg', save.acc || 0); }
 const syncSeg = () => { renderClothes(); renderAcc(); lockDiv(); segSel('#genderSeg', (save.divine ? 'g' : '') + save.gender); segSel('#styleSeg', save.style || 0); segSel('#skinSeg', save.skin); segSel('#clothSeg', save.cloth);
   $('#skinSeg').classList.toggle('dim', !!save.divine); };
 syncSeg(); $('#nameIn').value = save.name || '';
@@ -3739,7 +3741,7 @@ function coverCheck(){   // real time, so slow devices pause just as quickly
   for (const el of document.querySelectorAll(COVER_SOFT)) if (shown(el)) { COVER.mode = 1; return; }
 }
 const netUpd = (a, b) => Net.update(a, b);
-const TICKS = [['vy', '__vyTick'], ['jr', '__jrTick'], ['lv', '__lvTick'], ['sa', '__saTick'], ['toh', '__tohTick'], ['ak', '__akTick'], ['mg', '__mgTick'], ['vyfix', '__vyfixTick'], ['hub', '__hubTick'], ['yatra', '__yatraTick'], ['drops', '__dropsTick'], ['quiz', '__qzTick'], ['feel', '__feelTick']];
+const TICKS = [['vy', '__vyTick'], ['jr', '__jrTick'], ['lv', '__lvTick'], ['sa', '__saTick'], ['toh', '__tohTick'], ['ak', '__akTick'], ['mg', '__mgTick'], ['vyfix', '__vyfixTick'], ['hub', '__hubTick'], ['yatra', '__yatraTick'], ['drops', '__dropsTick'], ['quiz', '__qzTick'], ['feel', '__feelTick'], ['xmas', '__xmasTick']];
 /* High quality only: bright things bleed a little light into the picture, and a low sun sends soft rays. Works on a small copy of the
    finished frame, so the picture itself keeps its full sharpness and antialiasing. */
 const GLOW = {ok: true};
@@ -4417,7 +4419,7 @@ function dressRender(){
   $('#drDiv').innerHTML = DIVS.map(([v, ic, n]) => `<button type="button" data-k="div" data-v="${v}" class="${cur === v ? 'on' : ''}">${ic} ${tr(n)}${v[0] === 'g' && !owns('div', v.slice(-1)) ? `<span class="price">🪙 ${PRICE.div[v.slice(-1)]}</span>` : ''}</button>`).join('');
   $('#drStyle').innerHTML = STYLES[save.gender].map((n, i) => `<button type="button" data-k="style" data-v="${i}" class="${(save.style || 0) === i ? 'on' : ''}">${tr(n)}</button>`).join('');
   $('#drCloth').innerHTML = CLOTHES[save.gender].map((c, i) => `<button type="button" class="sw${save.cloth === i ? ' on' : ''}" data-k="cloth" data-v="${i}" aria-label="Outfit ${i + 1}" style="background:linear-gradient(135deg,${hex(c.body)} 55%,${hex(c.sash)} 55%)">${owns('cloth', i) ? '' : `<span class="price">${PRICE.cloth[i]}</span>`}</button>`).join('');
-  $('#drAcc').innerHTML = ACCS.map((n, i) => `<button type="button" data-k="acc" data-v="${i}" class="${(save.acc || 0) === i ? 'on' : ''}">${ACC_ICON[i]} ${tr(n)}${owns('acc', i) ? '' : `<span class="price">🪙 ${PRICE.acc[i]}</span>`}</button>`).join('');
+  $('#drAcc').innerHTML = ACCS.map((n, i) => !accOpen(i) ? '' : `<button type="button" data-k="acc" data-v="${i}" class="${(save.acc || 0) === i ? 'on' : ''}">${ACC_ICON[i]} ${tr(n)}${owns('acc', i) ? '' : `<span class="price">🪙 ${PRICE.acc[i]}</span>`}</button>`).join('');
 }
 let armed = null;
 $('#dressBox').addEventListener('click', e => {

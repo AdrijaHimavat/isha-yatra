@@ -77,11 +77,11 @@ varying vec3 vIsyN, vIsyV, vIsyO, vIsyG, vIsyL; varying float vUvIsy;
 ${HEAD}
 uniform vec4 isyC; uniform sampler2D isyM[1]; uniform sampler2D isyT[1];
 #if ISY_K == 13
-attribute float isyB; uniform vec3 isyPal[16]; varying vec4 vPal;
+attribute float isyB; uniform vec3 isyPal[17]; varying vec4 vPal;
 #endif
 void main(){
   #if ISY_K == 13
-    { int k = int(isyB + .5); vPal = vec4(isyPal[k], isyB < 1.5 ? 0. : isyB < 3.5 ? 1. : isyB < 4.5 ? 2. : isyB < 5.5 ? 3. : 4.); }
+    { int k = int(isyB + .5); vPal = vec4(isyPal[k], isyB < 1.5 || isyB > 15.5 ? 0. : isyB < 3.5 ? 1. : isyB < 4.5 ? 2. : isyB < 5.5 ? 3. : 4.); }
   #endif
   #ifdef USE_INSTANCING
     mat4 isyIM = instanceMatrix;
