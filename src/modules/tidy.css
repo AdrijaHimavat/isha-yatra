@@ -17,3 +17,4 @@ body.vy #morePan .mo-it#saChip{opacity:.5}
 /* the place menu: icon over word on phones, so five fit without squeezing */
 @media (max-width:600px){#tabs.pm{width:min(430px,calc(100vw - 20px));box-sizing:border-box}#tabs.pm .pm-bar{display:grid;flex:1;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}#tabs.pm .pm-cat{flex-direction:column;gap:1px;padding:4px 2px;min-height:48px;font-size:11.5px;line-height:1.15;min-width:0;overflow:hidden}#tabs.pm .pm-cat > span:first-child{font-size:19px;line-height:1.1}}
 @media (pointer:fine){#secondary{justify-content:center}}
+@media (max-width:600px){#tlStack{max-width:calc(100vw - 152px)}#tlStack #snTrack{white-space:normal;text-wrap:balance}}

@@ -142,7 +142,7 @@ window.__tohTick = (dt, t) => { const P = player.a.g.position, n = Math.hypot(P.
   if (n !== TH.near) { TH.near = n; refreshUI(); if (n) { load(); if (!store('iy-tree-seen')) { store('iy-tree-seen', 1); markTab(); } } }
   const dist = Math.hypot(P.x - TX, P.z - TZ);
   NAME.visible = dist > 13 && dist < 170 && P.x > -1000 && P.x < 1000; if (NAME.visible) NAME.material.opacity = Math.min(1, (dist - 13)/8);
-  if ((hintT -= dt) <= 0) { hintT = 1; drawName(); if (zone === 'adiyogi' && !store('iy-tree-seen') && !store('iy-tree-hint')) { store('iy-tree-hint', 1); toast(tr('New: the Tree of Humanity is right beside Adiyogi. Find it in the places bar 🌳')); } }
+  if ((hintT -= dt) <= 0) { hintT = 1; drawName(); }
   BEAM.forEach((b, i) => b.material.opacity = (night ? .42 : .26) + .07*Math.sin(t*.9 + i*1.3));
   if (dist > 120) return;
   if ((nightT -= dt) <= 0) { nightT = .5; const h = localHour(), nn = h > 18.6 || h < 5.6; if (nn !== night) { night = nn; paint(); LAN.forEach(g => g.visible = night); lampMat.emissive.setHex(night ? 0xffa940 : 0x000000); } }

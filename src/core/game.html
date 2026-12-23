@@ -3898,7 +3898,7 @@ function frameBody(){
   }
   for (let i = ripples.length-1; i >= 0; i--){ const r = ripples[i]; r.t += dt; r.m.scale.setScalar(1 + r.t*5); r.m.material.opacity = .8*(1 - r.t/1.6); if (r.t > 1.6) { scene.remove(r.m); ripples.splice(i,1); } }
 
-  lookUp += ((zone === 'adiyogi' ? 2.2 : 0) - lookUp) * Math.min(1, dt*3);
+  lookUp += ((zone === 'adiyogi' ? 2.2*Math.max(0, Math.min(1, .4 - Math.cos(cam.yaw)*1.4)) : 0) - lookUp) * Math.min(1, dt*3);
   // the camera follows a point that trails the player softly; jumps (doors, buses, new places) are taken at once
   { const F = FEEL.f, tx = pp.x, ty = pp.y + 1.35 + Math.min(0, pa.cur.rootY)*.6, tz = pp.z; if (FEEL.calm() || Math.hypot(tx - F.x, ty - F.y, tz - F.z) > 3) F.set(tx, ty, tz); else { const kx = 1 - Math.exp(-dt*11), ky = 1 - Math.exp(-dt*7); F.x += (tx - F.x)*kx; F.z += (tz - F.z)*kx; F.y += (ty - F.y)*ky; } }
   const target = tmp.copy(FEEL.f);
