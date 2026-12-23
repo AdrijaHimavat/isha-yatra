@@ -43,7 +43,7 @@ const results = []; const check = (n, ok, info) => { results.push(ok); console.l
     y = await Y(p); check('task: whisper to Nandi gives a passport moment', !!y.t.nandi && !!y.s['m-wish'] && !!y.f.nandi, {t: Object.keys(y.t), s: Object.keys(y.s)});
     await p.screenshot({path: OUT + '03_waypoint.png'});
     // 3. inside the Dhyanalinga (the user's report: the marker pointed back out, and the timer didn't move while standing)
-    await p.evaluate(() => { const P = __dbg.player.a.g.position; P.set(0, P.y, -30); }); await p.waitForTimeout(1500);
+    await p.evaluate(() => { const P = __dbg.player.a.g.position; P.set(0, P.y, -30); __dbg.cam.yaw = 0; }); await p.waitForTimeout(1500);
     const inside = await p.evaluate(() => ({zone: __dbg.zone(), wp: document.querySelector('#yWp').hidden, track: document.querySelector('#yTrack').innerText.replace(/\n/g, ' | '), glow: !!document.querySelector('#primary.y-glow[data-act="sitDhyana"]')}));
     check('inside the dome: no marker pointing out, a hint to sit, the Sit button glows', inside.zone === 'dhyana' && inside.wp && /👉/.test(inside.track) && inside.glow, inside);
     await p.screenshot({path: OUT + '03b_dome.png'});

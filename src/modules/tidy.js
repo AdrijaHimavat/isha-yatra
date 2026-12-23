@@ -22,7 +22,8 @@ const ds = $('#dsChip'), coin = $('#coinChip'), toastEl = $('#toast'); let coins
 function chips(){ const now = performance.now(), c = save.coins || 0; if (coins !== null && c !== coins) coinT = now + 6000; coins = c;   // coins show where you use them, and for a moment when they change
   const shop = zone === 'farm' || (nearStall && nearStall.id === 'vastra') || document.body.classList.contains('mg-near'); coin.classList.toggle('td-off', !(shop || now < coinT));
   let soon = ds.classList.contains('live'); try { const d = DS_T0 - Date.now(); soon = soon || (d < 90*60000 && d > -4*36e5); } catch (_) {} document.body.classList.toggle('td-nods', !soon);
-  const r = stack.getBoundingClientRect(); toastEl.style.top = Math.round(Math.max(62, r.height ? r.bottom + 10 : 62)) + 'px'; }
+}
+function toastPos(){ const r = stack.getBoundingClientRect(); toastEl.style.top = Math.round(Math.max(62, r.height ? r.bottom + 10 : 62)) + 'px'; }
 
 /* ---------- names over people and places ---------- */
 const V = new THREE.Vector3(), W = new THREE.Vector3(), KIND = {mine: [1e3, 9], net: [15, 6], npc: [7.5, 3], friend: [11, 3]};
@@ -34,11 +35,11 @@ function labels(dt){ if ((pick -= dt) <= 0) { pick = .15; boxes.length = 0; cons
       s.getWorldPosition(W); const k = s.userData.kind, d = Math.hypot(W.x - pp.x, W.z - pp.z); if (k === 'mine') { if (ownT < 6) s.userData.want = 1; continue; } if (d < KIND[k][0]) cand.push({s, k, d}); }
     for (const s of PLACES) { s.userData.want = 0; if (!shownUp(s)) continue; s.getWorldPosition(W); const d = Math.hypot(W.x - pp.x, W.z - pp.z); if (d < s.userData.placeName) cand.push({s, k: 'place', d: d + 4}); }
     cand.sort((a, b) => a.d - b.d); const n = {};
-    for (const {s, k} of cand) { if (k !== 'place' && (n[k] = (n[k] || 0) + 1) > KIND[k][1]) continue; s.getWorldPosition(W); const dist = camera.position.distanceTo(W); V.copy(W).project(camera); if (V.z > 1) continue;
+    for (const {s, k} of cand) { if (k !== 'place' && (n[k] = (n[k] || 0) + 1) > KIND[k][1]) continue; s.getWorldPosition(W); const dist = camera.position.distanceTo(W); if (dist < 4.5) continue; V.copy(W).project(camera); if (V.z > 1) continue;   // too close to the camera: it would fill the screen
       const f = camera.projectionMatrix.elements[5]*hh/dist, w = s.scale.x*f*.44, h = s.scale.y*f*.5, x = V.x*hw, y = V.y*hh, hit = boxes.some(b => Math.abs(b[0] - x) < b[2] + w && Math.abs(b[1] - y) < b[3] + h); if (hit) continue; boxes.push([x, y, w, h]); s.userData.want = 1; } }
   const q = Math.min(1, dt*7); for (const L of [LABELS, PLACES]) for (const s of L) { const m = s.material, w = s.userData.want || 0; if (Math.abs(m.opacity - w) < .01 && m.visible === w > 0) continue; m.opacity += (w - m.opacity)*q; if (Math.abs(w - m.opacity) < .02) m.opacity = w; m.visible = m.opacity > .02; } }
 
 let slow = 0;
-window.__tidyTick = dt => { if (!started) return; if (!player.sitting) ownT += dt; labels(dt); if ((slow -= dt) <= 0) { slow = .3; chips(); } };
+window.__tidyTick = dt => { if (!started) return; if (!player.sitting) ownT += dt; labels(dt); if ((slow -= dt) <= 0) { slow = .3; chips(); } if (!toastEl.classList.contains('hide')) toastPos(); };
 window.__tidy = {open, get labels(){ return LABELS; }, PLACES};
 })();

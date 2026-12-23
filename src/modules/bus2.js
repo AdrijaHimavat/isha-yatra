@@ -38,6 +38,6 @@ function makeBus(g){
 }
 (() => {
   // a place button for the bus (right after the kitchen in the bottom bar)
-  TABS.splice(5, 0, {label: 'Velliangiri Yatra', x: BUSSTOP.x - 3, z: BUSSTOP.z + 4, yaw: -Math.PI/4, pitch: .2, dist: 10}); renderTabs();
+  TABS.splice(5, 0, {label: 'Velliangiri Yatra', x: BUSSTOP.x - 2, z: BUSSTOP.z + 4.2, yaw: -.12, pitch: .16, dist: 10}); renderTabs();
 })();
 

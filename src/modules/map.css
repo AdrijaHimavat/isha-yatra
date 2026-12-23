@@ -30,3 +30,5 @@
 #mpWay .mw-a{position:absolute;left:-21px;top:-21px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#d8262c;color:#fff;border:2.5px solid #fff;box-sizing:border-box;box-shadow:0 3px 10px rgba(0,0,0,.35)}#mpWay b{position:absolute;left:0;top:25px;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:999px;background:rgba(40,20,10,.82);color:#fff;font:700 13px var(--font)}
 #mpWay.in .mw-a{animation:mwB 1.1s ease-in-out infinite}@keyframes mwB{50%{margin-top:-8px}}body.mp-way #yWp{display:none!important}body.mp-way #mpWay .mw-a{background:#e8892e}
 @media (prefers-reduced-motion:reduce){#mp .mp-pin.bus i,#mpWay.in .mw-a{animation:none}}
+
+body.mp-tip .actions{margin-bottom:52px}body.mp-tip .secondary{position:relative}

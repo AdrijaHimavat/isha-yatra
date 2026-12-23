@@ -45,7 +45,7 @@ const results = []; const check = (name, ok, info) => { results.push(ok); consol
   await p.evaluate(() => __dbg.ACTIONS.standUp ? __dbg.ACTIONS.standUp() : null).catch(() => {});
 
   // 4. the 3D view pauses under the full-screen journal and comes back after
-  const opened = await p.evaluate(() => { const b = document.querySelector('[data-act="journal"], #jrBtn, #tr2 [aria-label*="ournal"]'); if (b) { b.click(); return true; } return false; });
+  const opened = await p.evaluate(() => { const b = document.querySelector('[data-act="journal"], #jrBtn, #jrChip'); if (b) { b.click(); return true; } return false; });
   await p.waitForTimeout(1200);
   const jrShown = await p.evaluate(() => { const j = document.querySelector('#jr'); return !!(j && !j.hidden); });
   const g0 = await frames(); await p.waitForTimeout(3000); const g1 = await frames();

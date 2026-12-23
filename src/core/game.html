@@ -4690,7 +4690,7 @@ const VYP = (() => {
 (() => { const g = new THREE.Group(); g.position.set(BUSSTOP.x, 0, BUSSTOP.z); g.rotation.y = Math.PI/2; scene.add(g); makeBus(g);   // door towards the path
   col(BUSSTOP.x - 2.6, BUSSTOP.z, 1.45); col(BUSSTOP.x, BUSSTOP.z, 1.45); col(BUSSTOP.x + 2.6, BUSSTOP.z, 1.45);
   const p = new THREE.Group(); p.position.set(BUSSTOP.x - 4.6, 0, BUSSTOP.z + 2.4); scene.add(p);
-  add(p, new THREE.CylinderGeometry(.06, .06, 2.4, 8), M(0x555555), 0, 1.2, 0); boardSign(p, '🚌 Velliangiri Yatra', '#6b2a1a', 0, 3.1, 0, 0, 4.6, .9);
+  const q = new THREE.Group(); q.position.set(BUSSTOP.x, 0, BUSSTOP.z - 2.1); scene.add(q); boardSign(q, '🚌 Velliangiri Yatra', '#6b2a1a', 0, 4.75, 0, 0, 5.4, 1.05);   // high over the roof, so the bus itself stays in view
   add(p, new THREE.BoxGeometry(2.2, .08, .7), M(0x8a5a32), 1.6, .5, -.5); [[.7, -.5], [2.5, -.5]].forEach(([x, z]) => add(p, new THREE.BoxGeometry(.08, .5, .5), M(0x6b4a2e), x, .25, z));   // a bench
   trail(BUSSTOP.x - 1, BUSSTOP.z + 3, 2.4, 34.6, 2.2, cartRoadMat);   // a short path from the main walk
 })();

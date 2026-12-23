@@ -94,7 +94,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !el.hidden
 const tabsEl = $('#tabs'), _rt = renderTabs; renderTabs = function(){ _rt.apply(this, arguments); btn(); };
 function btn(){ const bar = tabsEl.querySelector('.pm-bar'); if (!bar || bar.querySelector('.mp-btn')) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'pm-cat mp-btn'; b.innerHTML = `<span aria-hidden="true">🗺️</span> ${esc(tr('Map'))}`; b.addEventListener('click', e => { e.stopPropagation(); openMap(); }); bar.appendChild(b); }
 btn(); let hintEl = null, hintT = 0; const seen = () => { try { return !!localStorage.getItem('iy-map-seen'); } catch (_) { return true; } };
-function hint(on){ if (!on) { if (hintEl) { hintEl.remove(); hintEl = null; } return; } const b = tabsEl.querySelector('.mp-btn'); if (hintEl || !b || !b.offsetWidth) return; hintEl = document.createElement('button'); hintEl.type = 'button'; hintEl.id = 'mpHint'; hintEl.textContent = tr('Every place is on the map'); hintEl.addEventListener('click', () => openMap()); document.body.appendChild(hintEl);
+function hint(on){ if (!on) { if (hintEl) { hintEl.remove(); hintEl = null; } document.body.classList.remove('mp-tip'); return; } const b = tabsEl.querySelector('.mp-btn'); if (hintEl || !b || !b.offsetWidth) return; hintEl = document.createElement('button'); hintEl.type = 'button'; hintEl.id = 'mpHint'; hintEl.textContent = tr('Every place is on the map'); hintEl.addEventListener('click', () => openMap()); document.body.appendChild(hintEl); document.body.classList.add('mp-tip');
   const r = b.getBoundingClientRect(), w = hintEl.offsetWidth, x = Math.max(10, Math.min(innerWidth - w - 10, r.left + r.width/2 - w/2)); hintEl.style.left = x + 'px'; hintEl.style.top = (r.top - hintEl.offsetHeight - 12) + 'px'; hintEl.style.setProperty('--a', (r.left + r.width/2 - x) + 'px'); }
 
 /* ---------- the arrow: to a place picked on the map, or to Santa's next clue ---------- */
@@ -102,7 +102,7 @@ const arr = document.createElement('div'); arr.id = 'mpWay'; arr.hidden = true; 
 const v = new THREE.Vector3(); let aT = 0;
 function arrow(){ const pp = player.a.g.position; if (tgt && (Math.abs(pp.x) > 1000 || Math.hypot(tgt.x - pp.x, tgt.z - pp.z) < 3)) tgt = null;
   let g = tgt; if (!g && window.__santa && __santa.active && __santa.active()) { const s = __santa.goal(); if (s && Math.hypot(s.x - pp.x, s.z - pp.z) > 4.5) g = {x: s.x, z: s.z, icon: __santa.st().s === 0 ? '🎁' : __santa.st().s === 1 ? '🎅' : '🔱'}; }
-  const off = !g || player.sitting || player.riding || document.body.classList.contains('sn-pop') || document.body.classList.contains('lfs-on'); arr.hidden = !!off; document.body.classList.toggle('mp-way', !!tgt); if (off) return;
+  const off = !g || player.sitting || zone === 'dhyana' || player.riding || document.body.classList.contains('sn-pop') || document.body.classList.contains('lfs-on'); arr.hidden = !!off; document.body.classList.toggle('mp-way', !!tgt); if (off) return;
   const d = Math.hypot(g.x - pp.x, g.z - pp.z), w = innerWidth, h = innerHeight; v.set(g.x, heightAt(g.x, g.z) + 2.1, g.z).project(camera); const bh = v.z > 1; let x = (v.x*.5 + .5)*w, y = (-v.y*.5 + .5)*h; if (bh) { x = w - x; y = h*2; }
   const L = 46, T = 190, Bm = 250, out = bh || x < L || x > w - L || y < T || y > h - Bm; x = Math.max(L, Math.min(w - L, x)); y = Math.max(T, Math.min(h - Bm, y));
   // off to a side: the arrow points there from the edge; in view: it hangs over the place
