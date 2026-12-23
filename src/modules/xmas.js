@@ -82,9 +82,10 @@ let sung = false; function bells(){ const q = .24; let t = 0; for (const [f, d] 
 const greet = () => { const d = __drops.localDate().slice(5); return d >= '12-28' || d < '02' ? tr('Happy New Year! 🎆') : tr('Merry Christmas! 🎄'); };
 
 /* the start screen: a few flakes and a greeting */
-function startScreen(on){ const st = $('#start'); let el = $('#xmSnow'); if (!on) { if (el) el.remove(); const c = $('#xmHi'); if (c) c.remove(); return; }
+function startScreen(on){ const st = $('#start'); let el = $('#xmSnow'); if (!on) { if (el) el.remove(); ['#xmHi', '#xmSn'].forEach(q => { const c = $(q); if (c) c.remove(); }); return; }
   if (!el && !calm()) { el = document.createElement('div'); el.id = 'xmSnow'; el.setAttribute('aria-hidden', 'true'); for (let i = 0; i < 26; i++) { const s = document.createElement('i'); s.style.left = rand(0, 100) + '%'; s.style.animationDuration = rand(7, 15) + 's'; s.style.animationDelay = -rand(0, 15) + 's'; const w = rand(3, 8); s.style.width = s.style.height = w + 'px'; el.appendChild(s); } st.appendChild(el); }
-  let hi = $('#xmHi'); if (!hi) { hi = document.createElement('p'); hi.id = 'xmHi'; $('#startForm h1').after(hi); } hi.textContent = greet(); }
+  let hi = $('#xmHi'); if (!hi) { hi = document.createElement('p'); hi.id = 'xmHi'; $('#startForm h1').after(hi); } hi.textContent = greet();
+  let sn = $('#xmSn'); if (!sn) { sn = document.createElement('p'); sn.id = 'xmSn'; sn.dir = 'auto'; hi.after(sn); } const line = `🎅 ${tr('Santa is lost!')} ${tr('A cow ate his map.')}`; if (sn.textContent !== line) sn.textContent = line; }
 
 let on = null, secT = 0, twT = 0; const tc = new THREE.Color();
 function check(){ const now = XMAS(); if (now !== on) { on = now; if (on && !built) build(); G.visible = on; if (cartG) cartG.visible = on; if (!on) { snow.visible = false; hats(false); } renderAcc(); }

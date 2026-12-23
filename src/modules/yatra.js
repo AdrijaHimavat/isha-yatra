@@ -378,7 +378,7 @@ window.__yatraAura = (g, L) => {
 };
 /* ---------- the start button: "Begin your Yatra" for a newcomer, "Continue · Day N" for a returning pilgrim ---------- */
 function startLabel(){ const el = document.querySelector('#startGoT'); if (!el) return; const y = save.yatra;
-  el.textContent = save.name && y && y.v ? (y.fin ? tr('Continue') : tr('Continue · Day {n}', {n: Math.min(7, (y.d || 0) + 1)})) : save.name ? tr('Continue') : tr('Begin your Yatra'); }
+  el.textContent = save.name && y && y.v ? (y.fin || XMAS() ? tr('Continue') : tr('Continue · Day {n}', {n: Math.min(7, (y.d || 0) + 1)})) : save.name ? tr('Continue') : tr('Begin your Yatra'); }
 { const _al = applyLang; applyLang = function(){ _al.apply(this, arguments); startLabel(); }; }
 startLabel();
 // the start screen shows what you can wear now; locked looks are bought later at the Vastra stall
