@@ -1,9 +1,9 @@
 /* ================= Christmas and New Year at the ashram (18 Dec → 6 Jan, by the player's own date) =================
-   A decorated tree on the lawn, star lanterns and lights along the main path, lights on the stalls, light snowfall, Santa hats.
+   A decorated tree on the lawn, a few star lanterns beside the main path, lights on the stalls, light snowfall, Santa hats.
    Nothing is placed on or around the sacred places, and hats come off inside them. */
 (() => { const T = __I18N_xmas__; for (const l in T) { I18N[l] = I18N[l] || {}; Object.assign(I18N[l], T[l]); } })();
 (() => {
-const TREE = {x: -10.5, z: 23}, POLES = [18, 25, 33.5, 42], ZX = 3, BULB = [0xff4a3d, 0xffc83a, 0x4fd06a, 0x4aa8ff, 0xff7ac0];
+const TREE = {x: LAWN.x, z: LAWN.z}, POLES = [36.5, 47], ZX = 3.3, BULB = [0xff4a3d, 0xffc83a, 0x4fd06a, 0x4aa8ff, 0xff7ac0];
 const G = new THREE.Group(); G.visible = false; scene.add(G);
 const calm = () => FEEL.calm && FEEL.calm();
 const at = (geo, x, y, z) => geo.translate(x, y, z), many = (list, mat, cast = false) => add(G, NATURE.merge(list), mat, 0, 0, 0, cast);
@@ -40,13 +40,12 @@ function build(){ built = true;
     for (const q of [-1, 1]) rib.push(put(at(new THREE.TorusGeometry(s*.13, s*.04, 6, 12).rotateY(q*.7), q*s*.13, h + s*.1, 0))); });
   [0xc8262e, 0x2a8a52, 0x7a3fa0, 0x2f7fd0].forEach((c, i) => many(box[i], M(c), true)); many(rib, gold);
   col(X, Z, 2.1);
-  /* striped poles with star lanterns and lights along the main path */
+  /* four striped poles with star lanterns beside the main path; nothing hangs across the view */
   const sc = document.createElement('canvas'); sc.width = sc.height = 32; const sg = sc.getContext('2d'); sg.fillStyle = '#fbf6f0'; sg.fillRect(0, 0, 32, 32); sg.fillStyle = '#d3252c'; for (const o of [-32, 0, 32]) { sg.beginPath(); sg.moveTo(o, 0); sg.lineTo(o + 16, 0); sg.lineTo(o + 48, 32); sg.lineTo(o + 32, 32); sg.fill(); }
   const stripe = new THREE.CanvasTexture(sc); stripe.wrapS = stripe.wrapT = THREE.RepeatWrapping; stripe.repeat.set(1, 9);
   const poles = [], hooks = [], cols = [0xffb02e, 0xff5a4a, 0xffe07a, 0xff7ac0]; let li = 0;
   for (const s of [-1, 1]) POLES.forEach((z, i) => { const x = s*ZX; poles.push(at(new THREE.CylinderGeometry(.075, .075, 3.1, 10), x, 1.55, z)); hooks.push(at(new THREE.TorusGeometry(.28, .075, 8, 14, Math.PI), x - s*.28, 3.1, z), at(new THREE.SphereGeometry(.075, 8, 6), x - s*.56, 3.1, z)); col(x, z, .16);
-    const g = new THREE.Group(); g.position.set(x - s*.56, 2.98, z); G.add(g); const m = add(g, star3(.3), new THREE.MeshBasicMaterial({color: cols[li % 4]}), 0, -.34, 0, false); lanterns.push({m, g, s: li % 2 ? .5 : -.4, ph: li}); glowAt(g, 0, -.34, 0, .65, cols[li++ % 4]);
-    if (i) wire([x, 3.2, POLES[i - 1]], [x, 3.2, z], .42, 11); });
+    const g = new THREE.Group(); g.position.set(x - s*.56, 2.98, z); G.add(g); const m = add(g, star3(.3), new THREE.MeshBasicMaterial({color: cols[li % 4]}), 0, -.34, 0, false); lanterns.push({m, g, s: li % 2 ? .5 : -.4, ph: li}); glowAt(g, 0, -.34, 0, .65, cols[li++ % 4]); });
   many(poles, new THREE.MeshLambertMaterial({map: stripe}), true); many(hooks, M(0xd3252c));
   /* stalls: lights and wreaths; the ones next to Linga Bhairavi and Nandi stay as they are */
   const leaf = [], berry = []; STALLS.forEach(st => { if (st.id === 'offer' || st.id === 'mom') return; const w = (x, y, z) => { const q = stallW(st, x, z); return [q.x, y, q.z]; };
@@ -59,7 +58,7 @@ function build(){ built = true;
   /* all the little bulbs in one draw, with one soft halo each */
   bulbM = new THREE.InstancedMesh(new THREE.SphereGeometry(.055, 6, 5), new THREE.MeshBasicMaterial({color: 0xffffff}), bulbs.length); bulbM.frustumCulled = false; const mt = new THREE.Matrix4(), c = new THREE.Color(), pos = [], cc = [];
   bulbs.forEach((b, i) => { bulbM.setMatrixAt(i, mt.makeTranslation(b[0], b[1], b[2])); c.setHex(BULB[i % 5]); bulbM.setColorAt(i, c); pos.push(...b); cc.push(c.r, c.g, c.b); }); G.add(bulbM);
-  const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); hg.setAttribute('color', new THREE.Float32BufferAttribute(cc, 3)); haloM = new THREE.Points(hg, new THREE.PointsMaterial({size: .5, map: soft, vertexColors: true, transparent: true, opacity: .35, depthWrite: false, blending: THREE.AdditiveBlending})); haloM.frustumCulled = false; G.add(haloM);
+  const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); hg.setAttribute('color', new THREE.Float32BufferAttribute(cc, 3)); haloM = new THREE.Points(hg, new THREE.PointsMaterial({size: .5, map: soft, vertexColors: true, transparent: true, opacity: .25, depthWrite: false, blending: THREE.AdditiveBlending})); haloM.frustumCulled = false; G.add(haloM);
 }
 
 /* light snowfall that stays around the camera; it melts before it lands, so the ground keeps its colour */
@@ -93,6 +92,6 @@ function check(){ const now = XMAS(); if (now !== on) { on = now; if (on && !bui
 window.__xmasTick = (dt, t) => { if ((secT -= dt) <= 0) { secT = .5; check(); if (on) hats(true); if (on && started && !sung) { const p = player.a.g.position; if (Math.hypot(p.x - TREE.x, p.z - TREE.z) < 7) { sung = true; bells(); toast(greet()); } } }
   if (!on) return; snowTick(dt, t); const still = calm();
   for (const l of lanterns) { l.m.rotation.y = still ? 0 : t*l.s; if (l.g) l.g.rotation.z = still ? 0 : Math.sin(t*1.1 + l.ph)*.07; }
-  if ((twT -= dt) <= 0 && bulbM) { twT = .16; const a = haloM.geometry.attributes.color; for (let i = 0; i < bulbs.length; i++) { const k = still ? .9 : .5 + .5*Math.sin(t*2.6 + i*2.1); tc.setHex(BULB[i % 5]); a.setXYZ(i, tc.r*k, tc.g*k, tc.b*k); tc.multiplyScalar(.5 + .5*k); bulbM.setColorAt(i, tc); } a.needsUpdate = true; bulbM.instanceColor.needsUpdate = true; haloM.material.opacity = REAL.s.w ? .35 : .85; } };
+  if ((twT -= dt) <= 0 && bulbM) { twT = .16; const a = haloM.geometry.attributes.color; for (let i = 0; i < bulbs.length; i++) { const k = still ? .9 : .5 + .5*Math.sin(t*2.6 + i*2.1); tc.setHex(BULB[i % 5]); a.setXYZ(i, tc.r*k, tc.g*k, tc.b*k); tc.multiplyScalar(.5 + .5*k); bulbM.setColorAt(i, tc); } a.needsUpdate = true; bulbM.instanceColor.needsUpdate = true; haloM.material.opacity = REAL.s.w ? .22 : .6; } };
 check(); window.__xmas = {on: () => on, G, TREE, holy, wearers, bells, snow};
 })();

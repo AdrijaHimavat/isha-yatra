@@ -87,7 +87,7 @@ body.rtl #yTrack{left:auto;right:max(12px,env(safe-area-inset-right));align-item
 body.yatra .toast{top:calc(env(safe-area-inset-top,0px) + 122px)}
 body.yatra #presLine{top:calc(env(safe-area-inset-top,0px) + 118px)}
 /* four buttons in the places bar: tighter on phones, the book shows as an icon */
-@media (max-width:480px){#tabs.pm .pm-cat{padding:0 10px;gap:4px;font-size:13.5px}#tabs .y-bookbtn span{display:none}#tabs .y-bookbtn{flex:0 0 auto;padding:0 14px}}
+@media (max-width:480px){#tabs.pm .pm-cat{padding:0 10px;gap:4px;font-size:13.5px}}
 /* start screen: one calm screen, the rest under "More options" */
 #start .start-lead{margin:2px 0 4px;opacity:.92}
 #start .lang-field select{min-height:36px}

@@ -58,7 +58,7 @@ for (let r = 0; r < 2; r++) for (let c = 0; c < 5; c++) { const x = -3.6 + c*1.8
   const msr = r === 1 && c === 2, m = new THREE.Mesh(new THREE.PlaneGeometry(.9, 1.6), new THREE.MeshBasicMaterial({map: msr ? msrTx : TEX[(r*5 + c) % TEX.length], toneMapped: false})); m.position.set(x, y, -3.8); G.add(m); if (!msr) SCR.push({m, i: (r*5 + c) % TEX.length}); }
 // a floating name, and glows for the night
 const nameCv = document.createElement('canvas'); nameCv.width = 640; nameCv.height = 140; const nameTx = new THREE.CanvasTexture(nameCv); let nameKey = '';
-const NAME = new THREE.Sprite(new THREE.SpriteMaterial({map: nameTx, transparent: true, depthWrite: false})); NAME.position.set(0, 6.0, 3.2); NAME.scale.set(6.4, 1.4, 1); NAME.renderOrder = 5; G.add(NAME);
+const NAME = new THREE.Sprite(new THREE.SpriteMaterial({map: nameTx, transparent: true, depthWrite: false})); NAME.position.set(0, 6.0, 3.2); NAME.scale.set(6.4, 1.4, 1); NAME.renderOrder = 5; NAME.userData.placeName = 34; G.add(NAME);
 function drawName(){ const s = '📱 ' + tr('Social Hub'); if (s === nameKey) return; nameKey = s; const g = nameCv.getContext('2d'); g.clearRect(0, 0, 640, 140); g.font = '800 58px Mukta, "Segoe UI", sans-serif';
   const w = Math.min(630, g.measureText(s).width + 80), x = (640 - w)/2, q = g.createLinearGradient(x, 0, x + w, 0); q.addColorStop(0, '#ff4fa3'); q.addColorStop(.5, '#8a5cff'); q.addColorStop(1, '#ffa53a');
   g.fillStyle = q; g.beginPath(); g.moveTo(x + 56, 14); g.arcTo(x + w, 14, x + w, 126, 56); g.arcTo(x + w, 126, x, 126, 56); g.arcTo(x, 126, x, 14, 56); g.arcTo(x, 14, x + w, 14, 56); g.fill();
@@ -70,7 +70,7 @@ G.updateMatrixWorld(true); const W = (x, z) => new THREE.Vector3(x, 0, z).applyM
 for (let x = -4.6; x <= 4.6; x += 1.15) { const p = W(x, -4); col(p.x, p.z, .45); }
 for (let z = -3.4; z <= 3.6; z += 1.15) { [-5, 5].forEach(x => { const p = W(x, z); col(p.x, p.z, .35); }); }
 [[-3, 1.2], [-1.3, 2.3], [2.3, 1.7], [3.9, 2.7], [.4, 1.2]].forEach(([x, z]) => { const p = W(x, z); col(p.x, p.z, .5); });
-strip(25.5, 14.2, HUB.x - 5, HUB.z + .5, 2.0);
+trail(25.5, 14.2, HUB.x - 5, HUB.z + .5, 2.0, cartRoadMat);
 
 /* ---------- the panel ---------- */
 const pan = document.createElement('div'); pan.id = 'hubPan'; pan.className = 'hub-back'; pan.hidden = true; pan.innerHTML = '<div class="hub-card" role="dialog" aria-modal="true" aria-labelledby="hubH"><button type="button" class="hub-x" data-hub="close" aria-label="Close">✕</button><div id="hubBody"></div></div>';

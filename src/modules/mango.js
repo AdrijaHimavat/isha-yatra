@@ -96,7 +96,7 @@ const drop = mkMango(); drop.visible = false;
 const WN = 40, wGeo = new THREE.BufferGeometry(); wGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(WN*3), 3));
 const wPts = new THREE.Points(wGeo, new THREE.PointsMaterial({color: 0xbfe6ff, size: .07, transparent: true, opacity: .9})); wPts.visible = false; wPts.frustumCulled = false; scene.add(wPts);
 // a path from the Tree of Humanity, a sign and a little bench
-strip(68.2, 85.6, MG.x - 3.4, MG.z - .4, 2.0);
+trail(68.2, 85.6, MG.x - 3.4, MG.z - .4, 2.0, cartRoadMat);
 const signG = new THREE.Group(); signG.position.set(MG.x - 5.4, 0, MG.z - 3.6); signG.rotation.y = -Math.PI/2 + .35; scene.add(signG); boardSign(signG, '🥭 Mango Garden', '#5f7a2a', 0, 1.6, 0, 0, 2.6, .5);
 col(signG.position.x, signG.position.z, .3);
 { const b = new THREE.Group(); b.position.set(MG.x - 2.2, 0, MG.z + 4.2); b.rotation.y = .5; scene.add(b); add(b, new THREE.BoxGeometry(1.6, .08, .42), M(0x8a5a32), 0, .45, 0); [-.65, .65].forEach(x => add(b, new THREE.BoxGeometry(.08, .45, .38), M(0x6b4a2a), x, .22, 0)); col(b.position.x, b.position.z, .6); }

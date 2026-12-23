@@ -61,7 +61,7 @@ const L = process.env.L || 'en', OUT = process.env.OUT || '/tmp/claude-0/drops/'
   // 6. photo mode (Dec 13)
   await setDate('2026-12-13'); await p.evaluate(() => { window.__hourOv = 17.4; window.__adn && __adn(); }); await tp(0, 60, Math.PI); await p.waitForTimeout(1600);
   ok(await p.evaluate(() => !document.querySelector('#drPhChip').hidden), 'photo chip appears on Dec 13');
-  await p.click('#drPhChip'); await p.waitForTimeout(700);
+  await p.click('#moreBtn'); await p.click('#drPhChip'); await p.waitForTimeout(700);
   ok(await p.evaluate(() => document.body.classList.contains('dr-photo') && !document.querySelector('#drPh').hidden), 'photo mode hides the HUD');
   ok(await p.evaluate(() => getComputedStyle(document.querySelector('#toast')).visibility === 'hidden'), 'tips stay hidden in photo mode');
   await p.waitForTimeout(1200); const tags = await p.evaluate(() => (() => { let n = 0; __dbg.scene.traverse(o => { if (o.isSprite && o.material.map && o.material.map.image && o.material.map.image.width === 320 && o.material.map.image.height === 72) { let v = true, q = o; while (q) { if (!q.visible) { v = false; break; } q = q.parent; } if (v) n++; } }); return n; })()); ok(tags === 0, 'photo mode hides every name tag (' + tags + ' shown)'); await shot('05_photo_mode');

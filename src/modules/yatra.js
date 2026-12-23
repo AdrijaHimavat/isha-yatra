@@ -20,7 +20,7 @@ function buildPlaces(){
     const pl = {id: slug(t.label), label: t.label, x: t.x, z: t.z, r: t.label === 'Adiyogi' ? 12 : 9, zone: ZONE_OF[t.label] || null, tab: i};
     if (t.label === 'Dhyanalinga') { pl.cx = D.x; pl.cz = D.z; }   // the marker leads into the dome
     PLACES.push(pl); });
-  PLACES.push({id: 'vastra', label: 'Vastra stall', x: -5.1, z: 21.2, r: 4.5, zone: null, tab: -1});
+  PLACES.push({id: 'vastra', label: 'Vastra stall', x: STALLS.find(s => s.id === 'vastra').front.x, z: STALLS.find(s => s.id === 'vastra').front.z, r: 4.5, zone: null, tab: -1});
   PLACES.push({id: 'journal-corner', label: 'Journal corner', x: -12.5, z: 31.5, r: 4.5, zone: null, tab: -1});
   PLACES.push({id: 'sanctuary', label: 'My Sanctuary', x: -15.5, z: 25.5, r: 4, zone: 'sanctuary', tab: -1});
   PLACES.push({id: 'velliangiri', label: 'Velliangiri Hills', x: null, z: null, r: 0, zone: 'velliangiri', tab: -1});
@@ -354,7 +354,7 @@ const _renderTabs = renderTabs;
 renderTabs = function(){ _renderTabs.apply(this, arguments); markTiles(); };
 function markTiles(){ const y = Y(); if (!y) return;
   tabsEl.querySelectorAll('[data-tab]').forEach(b => { const p = placeOfTab(+b.dataset.tab); b.classList.toggle('y-lock', !!p && !y.f[p.id]); });
-  const bar = tabsEl.querySelector('.pm-bar'); if (bar && !bar.querySelector('.y-bookbtn')) { const x = document.createElement('button'); x.type = 'button'; x.className = 'pm-cat y-bookbtn'; x.innerHTML = `📖 <span>${esc(tr('Yatra'))}</span>`;
+  const bar = tabsEl.querySelector('.pm-bar'); if (bar && !bar.querySelector('.y-bookbtn')) { const x = document.createElement('button'); x.type = 'button'; x.className = 'pm-cat y-bookbtn'; x.innerHTML = `<span aria-hidden="true">📖</span> ${esc(tr('Yatra'))}`;
     x.addEventListener('click', ev => { ev.stopPropagation(); openBook('today'); }); bar.insertBefore(x, bar.firstChild); } }
 
 /* ---------- render + tick ---------- */

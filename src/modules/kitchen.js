@@ -47,7 +47,7 @@ col(K.x - 2.2, K.z, .9); col(K.x, K.z, .9); col(K.x + 2.2, K.z, .9);
 const cook = makeAvatar({gender: 'f', style: 0, skin: SKINS[2], body: 0xf4efe6, sash: 0xd9792b, pant: 0xefe9dc});
 cook.g.position.set(K.x + .6, 0, K.z - 1.05); cook.ry = cook.g.rotation.y = 0;
 // a short path from the hall's path, and a signpost where it leaves the main path
-strip(K.x, 21.4, K.x, K.z + 2.5, 2.0);
+trail(K.x, 21.4, K.x, K.z + 2.5, 2.0, cartRoadMat);
 { const sg = new THREE.Group(); sg.position.set(6.2, 0, 19.6); sg.rotation.y = Math.PI; scene.add(sg); boardSign(sg, '🍛 Bhiksha Hall · 🍲 Akshaya Kitchen →', '#8a3b12', 0, 2.1, 0, 0, 3.6, .55); col(6.2, 19.6, .3); }
 // steam
 const steam = []; for (let i = 0; i < 6; i++) { const s = glowAt(scene, 0, 0, 0, .5, 0xffffff); s.material.opacity = 0; steam.push({s, ph: i/6}); }

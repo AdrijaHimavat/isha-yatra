@@ -1,0 +1,122 @@
+{
+ "fa": {
+  "Account": "حساب",
+  "Full screen": "تمام‌صفحه"
+ },
+ "hi": {
+  "Account": "खाता",
+  "Full screen": "पूरी स्क्रीन"
+ },
+ "bn": {
+  "Account": "অ্যাকাউন্ট",
+  "Full screen": "পূর্ণ স্ক্রিন"
+ },
+ "mr": {
+  "Account": "खाते",
+  "Full screen": "पूर्ण स्क्रीन"
+ },
+ "gu": {
+  "Account": "એકાઉન્ટ",
+  "Full screen": "પૂર્ણ સ્ક્રીન"
+ },
+ "pa": {
+  "Account": "ਖਾਤਾ",
+  "Full screen": "ਪੂਰੀ ਸਕ੍ਰੀਨ"
+ },
+ "ta": {
+  "Account": "கணக்கு",
+  "Full screen": "முழுத்திரை"
+ },
+ "te": {
+  "Account": "ఖాతా",
+  "Full screen": "పూర్తి స్క్రీన్"
+ },
+ "kn": {
+  "Account": "ಖಾತೆ",
+  "Full screen": "ಪೂರ್ಣ ಪರದೆ"
+ },
+ "ml": {
+  "Account": "അക്കൗണ്ട്",
+  "Full screen": "പൂർണ്ണ സ്ക്രീൻ"
+ },
+ "ur": {
+  "Account": "اکاؤنٹ",
+  "Full screen": "پوری اسکرین"
+ },
+ "ne": {
+  "Account": "खाता",
+  "Full screen": "पूरा स्क्रिन"
+ },
+ "vi": {
+  "Account": "Tài khoản",
+  "Full screen": "Toàn màn hình"
+ },
+ "id": {
+  "Account": "Akun",
+  "Full screen": "Layar penuh"
+ },
+ "th": {
+  "Account": "บัญชี",
+  "Full screen": "เต็มจอ"
+ },
+ "zh": {
+  "Account": "账号",
+  "Full screen": "全屏"
+ },
+ "ja": {
+  "Account": "アカウント",
+  "Full screen": "全画面"
+ },
+ "ko": {
+  "Account": "계정",
+  "Full screen": "전체 화면"
+ },
+ "ru": {
+  "Account": "Аккаунт",
+  "Full screen": "Во весь экран"
+ },
+ "uk": {
+  "Account": "Акаунт",
+  "Full screen": "На весь екран"
+ },
+ "pl": {
+  "Account": "Konto",
+  "Full screen": "Pełny ekran"
+ },
+ "de": {
+  "Account": "Konto",
+  "Full screen": "Vollbild"
+ },
+ "nl": {
+  "Account": "Account",
+  "Full screen": "Volledig scherm"
+ },
+ "fr": {
+  "Account": "Compte",
+  "Full screen": "Plein écran"
+ },
+ "es": {
+  "Account": "Cuenta",
+  "Full screen": "Pantalla completa"
+ },
+ "pt": {
+  "Account": "Conta",
+  "Full screen": "Tela cheia"
+ },
+ "it": {
+  "Account": "Account",
+  "Full screen": "Schermo intero"
+ },
+ "tr": {
+  "Account": "Hesap",
+  "Full screen": "Tam ekran"
+ },
+ "ar": {
+  "Account": "الحساب",
+  "Full screen": "ملء الشاشة"
+ },
+ "sa": {
+  "Account": "लेखा",
+  "Full screen": "पूर्णपटः"
+ }
+}

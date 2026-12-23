@@ -1,0 +1,272 @@
+{
+ "fa": {
+  "Go there": "برو آن‌جا",
+  "Velliangiri bus": "اتوبوس ولیانگیری",
+  "The bus to the seven hills leaves from here.": "اتوبوس هفت تپه از این‌جا راه می‌افتد.",
+  "Every place is on the map": "همه‌ی مکان‌ها روی نقشه‌اند",
+  "You are here": "شما این‌جایید",
+  "Zoom in": "بزرگ‌تر",
+  "Zoom out": "کوچک‌تر"
+ },
+ "hi": {
+  "Go there": "वहाँ जाएँ",
+  "Velliangiri bus": "वेल्लियांगिरि बस",
+  "The bus to the seven hills leaves from here.": "सात पहाड़ियों की बस यहीं से चलती है।",
+  "Every place is on the map": "हर जगह नक्शे पर है",
+  "You are here": "आप यहाँ हैं",
+  "Zoom in": "बड़ा करें",
+  "Zoom out": "छोटा करें"
+ },
+ "bn": {
+  "Go there": "সেখানে যান",
+  "Velliangiri bus": "ভেলিয়ানগিরি বাস",
+  "The bus to the seven hills leaves from here.": "সাত পাহাড়ের বাস এখান থেকে ছাড়ে।",
+  "Every place is on the map": "সব জায়গা মানচিত্রে আছে",
+  "You are here": "আপনি এখানে",
+  "Zoom in": "বড় করুন",
+  "Zoom out": "ছোট করুন"
+ },
+ "mr": {
+  "Go there": "तिथे जा",
+  "Velliangiri bus": "वेल्लियांगिरी बस",
+  "The bus to the seven hills leaves from here.": "सात टेकड्यांची बस इथून सुटते.",
+  "Every place is on the map": "सर्व ठिकाणे नकाशावर आहेत",
+  "You are here": "तुम्ही इथे आहात",
+  "Zoom in": "मोठे करा",
+  "Zoom out": "लहान करा"
+ },
+ "gu": {
+  "Go there": "ત્યાં જાઓ",
+  "Velliangiri bus": "વેલ્લિયાંગિરી બસ",
+  "The bus to the seven hills leaves from here.": "સાત ટેકરીઓની બસ અહીંથી ઊપડે છે.",
+  "Every place is on the map": "બધી જગ્યાઓ નકશા પર છે",
+  "You are here": "તમે અહીં છો",
+  "Zoom in": "મોટું કરો",
+  "Zoom out": "નાનું કરો"
+ },
+ "pa": {
+  "Go there": "ਉੱਥੇ ਜਾਓ",
+  "Velliangiri bus": "ਵੇਲੀਅਨਗਿਰੀ ਬੱਸ",
+  "The bus to the seven hills leaves from here.": "ਸੱਤ ਪਹਾੜੀਆਂ ਦੀ ਬੱਸ ਇੱਥੋਂ ਚੱਲਦੀ ਹੈ।",
+  "Every place is on the map": "ਹਰ ਥਾਂ ਨਕਸ਼ੇ ਉੱਤੇ ਹੈ",
+  "You are here": "ਤੁਸੀਂ ਇੱਥੇ ਹੋ",
+  "Zoom in": "ਵੱਡਾ ਕਰੋ",
+  "Zoom out": "ਛੋਟਾ ਕਰੋ"
+ },
+ "ta": {
+  "Go there": "அங்கே செல்",
+  "Velliangiri bus": "வெள்ளியங்கிரி பேருந்து",
+  "The bus to the seven hills leaves from here.": "ஏழு மலைகளுக்கான பேருந்து இங்கிருந்து புறப்படும்.",
+  "Every place is on the map": "எல்லா இடங்களும் வரைபடத்தில் உள்ளன",
+  "You are here": "நீங்கள் இங்கே",
+  "Zoom in": "பெரிதாக்கு",
+  "Zoom out": "சிறிதாக்கு"
+ },
+ "te": {
+  "Go there": "అక్కడికి వెళ్ళు",
+  "Velliangiri bus": "వెల్లియంగిరి బస్సు",
+  "The bus to the seven hills leaves from here.": "ఏడు కొండల బస్సు ఇక్కడి నుంచి బయలుదేరుతుంది.",
+  "Every place is on the map": "అన్ని చోట్లూ మ్యాప్‌లో ఉన్నాయి",
+  "You are here": "మీరు ఇక్కడ ఉన్నారు",
+  "Zoom in": "పెద్దది చేయి",
+  "Zoom out": "చిన్నది చేయి"
+ },
+ "kn": {
+  "Go there": "ಅಲ್ಲಿಗೆ ಹೋಗಿ",
+  "Velliangiri bus": "ವೆಳ್ಳಿಯಂಗಿರಿ ಬಸ್",
+  "The bus to the seven hills leaves from here.": "ಏಳು ಬೆಟ್ಟಗಳ ಬಸ್ ಇಲ್ಲಿಂದ ಹೊರಡುತ್ತದೆ.",
+  "Every place is on the map": "ಎಲ್ಲಾ ಸ್ಥಳಗಳೂ ನಕ್ಷೆಯಲ್ಲಿವೆ",
+  "You are here": "ನೀವು ಇಲ್ಲಿದ್ದೀರಿ",
+  "Zoom in": "ಹಿಗ್ಗಿಸಿ",
+  "Zoom out": "ಕುಗ್ಗಿಸಿ"
+ },
+ "ml": {
+  "Go there": "അവിടേക്ക് പോകൂ",
+  "Velliangiri bus": "വെള്ളിയാങ്കിരി ബസ്",
+  "The bus to the seven hills leaves from here.": "ഏഴു മലകളിലേക്കുള്ള ബസ് ഇവിടെ നിന്ന് പുറപ്പെടും.",
+  "Every place is on the map": "എല്ലാ സ്ഥലങ്ങളും മാപ്പിലുണ്ട്",
+  "You are here": "നിങ്ങൾ ഇവിടെ",
+  "Zoom in": "വലുതാക്കുക",
+  "Zoom out": "ചെറുതാക്കുക"
+ },
+ "ur": {
+  "Go there": "وہاں جائیں",
+  "Velliangiri bus": "ویلیانگیری بس",
+  "The bus to the seven hills leaves from here.": "سات پہاڑیوں کی بس یہیں سے چلتی ہے۔",
+  "Every place is on the map": "ہر جگہ نقشے پر ہے",
+  "You are here": "آپ یہاں ہیں",
+  "Zoom in": "بڑا کریں",
+  "Zoom out": "چھوٹا کریں"
+ },
+ "ne": {
+  "Go there": "त्यहाँ जानुहोस्",
+  "Velliangiri bus": "भेल्लियाङ्गिरी बस",
+  "The bus to the seven hills leaves from here.": "सात पहाडको बस यहींबाट छुट्छ।",
+  "Every place is on the map": "सबै ठाउँ नक्सामा छन्",
+  "You are here": "तपाईं यहाँ हुनुहुन्छ",
+  "Zoom in": "ठूलो पार्नुहोस्",
+  "Zoom out": "सानो पार्नुहोस्"
+ },
+ "vi": {
+  "Go there": "Đến đó",
+  "Velliangiri bus": "Xe buýt Velliangiri",
+  "The bus to the seven hills leaves from here.": "Xe buýt lên bảy ngọn đồi khởi hành từ đây.",
+  "Every place is on the map": "Mọi nơi đều có trên bản đồ",
+  "You are here": "Bạn đang ở đây",
+  "Zoom in": "Phóng to",
+  "Zoom out": "Thu nhỏ"
+ },
+ "id": {
+  "Go there": "Pergi ke sana",
+  "Velliangiri bus": "Bus Velliangiri",
+  "The bus to the seven hills leaves from here.": "Bus ke tujuh bukit berangkat dari sini.",
+  "Every place is on the map": "Semua tempat ada di peta",
+  "You are here": "Anda di sini",
+  "Zoom in": "Perbesar",
+  "Zoom out": "Perkecil"
+ },
+ "th": {
+  "Go there": "ไปที่นั่น",
+  "Velliangiri bus": "รถบัสเวลเลียนคีรี",
+  "The bus to the seven hills leaves from here.": "รถบัสไปเจ็ดเนินเขาออกจากที่นี่",
+  "Every place is on the map": "ทุกสถานที่อยู่บนแผนที่",
+  "You are here": "คุณอยู่ที่นี่",
+  "Zoom in": "ซูมเข้า",
+  "Zoom out": "ซูมออก"
+ },
+ "zh": {
+  "Go there": "前往",
+  "Velliangiri bus": "韦林吉里巴士",
+  "The bus to the seven hills leaves from here.": "前往七座山的巴士从这里出发。",
+  "Every place is on the map": "所有地点都在地图上",
+  "You are here": "你在这里",
+  "Zoom in": "放大",
+  "Zoom out": "缩小"
+ },
+ "ja": {
+  "Go there": "そこへ行く",
+  "Velliangiri bus": "ヴェリアンギリ行きバス",
+  "The bus to the seven hills leaves from here.": "七つの丘へのバスはここから出ます。",
+  "Every place is on the map": "すべての場所が地図にあります",
+  "You are here": "現在地",
+  "Zoom in": "拡大",
+  "Zoom out": "縮小"
+ },
+ "ko": {
+  "Go there": "바로 가기",
+  "Velliangiri bus": "벨리앙기리 버스",
+  "The bus to the seven hills leaves from here.": "일곱 언덕으로 가는 버스가 여기서 출발해요.",
+  "Every place is on the map": "모든 장소가 지도에 있어요",
+  "You are here": "현재 위치",
+  "Zoom in": "확대",
+  "Zoom out": "축소"
+ },
+ "ru": {
+  "Go there": "Перейти туда",
+  "Velliangiri bus": "Автобус в Веллиангири",
+  "The bus to the seven hills leaves from here.": "Отсюда идёт автобус к семи холмам.",
+  "Every place is on the map": "Все места есть на карте",
+  "You are here": "Вы здесь",
+  "Zoom in": "Приблизить",
+  "Zoom out": "Отдалить"
+ },
+ "uk": {
+  "Go there": "Перейти туди",
+  "Velliangiri bus": "Автобус до Велліангірі",
+  "The bus to the seven hills leaves from here.": "Звідси їде автобус до семи пагорбів.",
+  "Every place is on the map": "Усі місця є на мапі",
+  "You are here": "Ви тут",
+  "Zoom in": "Наблизити",
+  "Zoom out": "Віддалити"
+ },
+ "pl": {
+  "Go there": "Przenieś się tam",
+  "Velliangiri bus": "Autobus Velliangiri",
+  "The bus to the seven hills leaves from here.": "Stąd odjeżdża autobus na siedem wzgórz.",
+  "Every place is on the map": "Wszystkie miejsca są na mapie",
+  "You are here": "Jesteś tutaj",
+  "Zoom in": "Powiększ",
+  "Zoom out": "Pomniejsz"
+ },
+ "de": {
+  "Go there": "Dorthin gehen",
+  "Velliangiri bus": "Velliangiri-Bus",
+  "The bus to the seven hills leaves from here.": "Hier fährt der Bus zu den sieben Hügeln ab.",
+  "Every place is on the map": "Alle Orte sind auf der Karte",
+  "You are here": "Du bist hier",
+  "Zoom in": "Vergrößern",
+  "Zoom out": "Verkleinern"
+ },
+ "nl": {
+  "Go there": "Ga erheen",
+  "Velliangiri bus": "Velliangiri-bus",
+  "The bus to the seven hills leaves from here.": "Hier vertrekt de bus naar de zeven heuvels.",
+  "Every place is on the map": "Alle plekken staan op de kaart",
+  "You are here": "Je bent hier",
+  "Zoom in": "Inzoomen",
+  "Zoom out": "Uitzoomen"
+ },
+ "fr": {
+  "Go there": "Y aller",
+  "Velliangiri bus": "Bus de Velliangiri",
+  "The bus to the seven hills leaves from here.": "Le bus pour les sept collines part d’ici.",
+  "Every place is on the map": "Tous les lieux sont sur la carte",
+  "You are here": "Vous êtes ici",
+  "Zoom in": "Zoom avant",
+  "Zoom out": "Zoom arrière"
+ },
+ "es": {
+  "Go there": "Ir allí",
+  "Velliangiri bus": "Autobús a Velliangiri",
+  "The bus to the seven hills leaves from here.": "De aquí sale el autobús a las siete colinas.",
+  "Every place is on the map": "Todos los lugares están en el mapa",
+  "You are here": "Estás aquí",
+  "Zoom in": "Acercar",
+  "Zoom out": "Alejar"
+ },
+ "pt": {
+  "Go there": "Ir para lá",
+  "Velliangiri bus": "Ônibus Velliangiri",
+  "The bus to the seven hills leaves from here.": "O ônibus para as sete colinas sai daqui.",
+  "Every place is on the map": "Todos os lugares estão no mapa",
+  "You are here": "Você está aqui",
+  "Zoom in": "Aproximar",
+  "Zoom out": "Afastar"
+ },
+ "it": {
+  "Go there": "Vai lì",
+  "Velliangiri bus": "Autobus Velliangiri",
+  "The bus to the seven hills leaves from here.": "Da qui parte l’autobus per le sette colline.",
+  "Every place is on the map": "Tutti i luoghi sono sulla mappa",
+  "You are here": "Sei qui",
+  "Zoom in": "Ingrandisci",
+  "Zoom out": "Riduci"
+ },
+ "tr": {
+  "Go there": "Oraya git",
+  "Velliangiri bus": "Velliangiri otobüsü",
+  "The bus to the seven hills leaves from here.": "Yedi tepeye giden otobüs buradan kalkar.",
+  "Every place is on the map": "Her yer haritada",
+  "You are here": "Buradasın",
+  "Zoom in": "Yakınlaştır",
+  "Zoom out": "Uzaklaştır"
+ },
+ "ar": {
+  "Go there": "اذهب إلى هناك",
+  "Velliangiri bus": "حافلة فيليانغيري",
+  "The bus to the seven hills leaves from here.": "تنطلق الحافلة إلى التلال السبع من هنا.",
+  "Every place is on the map": "كل الأماكن على الخريطة",
+  "You are here": "أنت هنا",
+  "Zoom in": "تكبير",
+  "Zoom out": "تصغير"
+ },
+ "sa": {
+  "Go there": "तत्र गच्छ",
+  "Velliangiri bus": "वेल्लियाङ्गिरि-लोकयानम्",
+  "The bus to the seven hills leaves from here.": "सप्तगिरीणां लोकयानम् इतः प्रतिष्ठते।",
+  "Every place is on the map": "सर्वाणि स्थानानि मानचित्रे सन्ति",
+  "You are here": "भवान् अत्र अस्ति",
+  "Zoom in": "वर्धय",
+  "Zoom out": "लघूकुरु"
+ }
+}

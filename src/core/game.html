@@ -764,11 +764,13 @@ const poolAt = p => KUNDS.find(k => p.x > k.x0 && p.x < k.x1 && p.z > k.z0 && p.
 const ROUTE = [{x:6,z:28},{x:14,z:40},{x:16,z:50},{x:-16,z:50},{x:-20,z:36},{x:-19,z:26},{x:-14,z:6},{x:-11,z:-12},{x:-6,z:-15},{x:10,z:-15},{x:22,z:-8},{x:16,z:10}];
 const STALLS = [
   {id:'offer', x:-15.5, z:-27.5, face:{x:-12, z:-20}, url:'https://isha.sadhguru.org/linga-bhairavi/in/en/rituals', name:'Offerings to Linga Bhairavi', btn:'Make an offering', roof:0xb3121c, signColor:'#a3121a', volG:'f'},
-  {id:'store', x:-5.7, z:14.6, face:{x:0, z:14.6}, url:'https://ishalife.sadhguru.org/', name:'Isha Life store', btn:'Visit Isha Life', roof:0xe5862c, signColor:'#8a4a12', volG:'m'},
+  {id:'store', x:8.4, z:15.4, face:{x:0, z:15.4}, url:'https://ishalife.sadhguru.org/', name:'Isha Life store', btn:'Visit Isha Life', roof:0xe5862c, signColor:'#8a4a12', volG:'m'},
   {id:'mom', x:6.6, z:-2.5, face:{x:0, z:-3}, url:'https://isha.sadhguru.org/in/en/miracle-of-mind', name:'Miracle of Mind', btn:'Try the free meditation', roof:0x3d5ea8, signColor:'#2c4a8a', volG:'f'},
-  {id:'soil', x:-5.7, z:38, face:{x:0, z:38}, url:'https://consciousplanet.org/en/save-soil', name:'Save Soil', btn:'Learn about Save Soil', roof:0x2f7d3a, signColor:'#2f6b2a', volG:'m'},
-  {id:'vastra', x:-5.1, z:21.2, face:{x:0, z:25}, url:'', name:'Vastra · Clothes', btn:'Change clothes', roof:0x7a1f3d, signColor:'#6b1a35', volG:'f'},
+  {id:'soil', x:8.2, z:45, face:{x:0, z:45}, url:'https://consciousplanet.org/en/save-soil', name:'Save Soil', btn:'Learn about Save Soil', roof:0x2f7d3a, signColor:'#2f6b2a', volG:'m'},
+  {id:'vastra', x:-9.2, z:18.2, face:{x:0, z:20.5}, url:'', name:'Vastra · Clothes', btn:'Change clothes', roof:0x7a1f3d, signColor:'#6b1a35', volG:'f'},
 ];
+const BUSSTOP = {x:23.5, z:36};   // the Velliangiri bus: open lawn beside the entrance, clear of the cart road, the buildings and the presents
+const LAWN = {x:-10, z:39.5};     // an open lawn kept free of trees (the Christmas tree stands here in December)
 const YH = {x:-31, z:-43};   // Upa Yoga hall
 const BH = {x:36, z:24}, KG = {x:-38, z:46}, FM = {x:24, z:-50}, GS = {x:36, z:52};   // Bhiksha Hall, Kalari ground, Save Soil farm, Gaushala
 const inKundArea = p => KUNDS.some(k => p.x > k.x0-4 && p.x < k.x1+4 && p.z > k.z0-4 && p.z < k.z1+7);
@@ -831,6 +833,7 @@ function strip(x1,z1,x2,z2,w,mat=earthMat){
   g.position.set((x1+x2)/2, .02, (z1+z2)/2); g.rotation.y = Math.atan2(x2-x1, z2-z1); scene.add(g);
   if (mat === earthMat) pathEdges.push({x1, z1, x2, z2, w});
 }
+const trail = (...a) => { const n = scene.children.length; strip(...a); const g = scene.children[n]; g.position.y = .045; g.children[0].renderOrder = 3; };   // a small side path, drawn after the lawn
 function disc(x,z,r,mat=earthMat,y=.02){ FLATS.push({x, z, r, soil: mat === earthMat || mat.map === earthTex}); const d = new THREE.Mesh(new THREE.CircleGeometry(r, 48), mat); d.userData.flat = 1; d.rotation.x=-Math.PI/2; d.position.set(x,y,z); d.receiveShadow=true; scene.add(d); return d; }
 
 strip(0,68,0,-20,5);
@@ -1242,13 +1245,13 @@ KUNDS.forEach(buildKund);
 /* ---------- trees: areca groves, coconut palms, broadleaf ---------- */
 (() => {
   const avoid = [[D.x,D.z,19],[B.x,B.z,12],[-26,-6,10],   // [-26,-6]: the Kalabhairava shrine and its front yard (arati devotees stand there)
-                 [STAND.x,STAND.z,6],[N.x,N.z,8],[A.x,A.z-10,40],[0,60,10], ...KUNDS.map(k => [k.x, k.z+1, 14]), ...STALLS.map(s => [s.x, s.z, 10]),
+                 [STAND.x,STAND.z,6],[N.x,N.z,8],[A.x,A.z-10,40],[0,60,10], ...KUNDS.map(k => [k.x, k.z+1, 14]), ...STALLS.map(s => [s.x, s.z, 10]), [BUSSTOP.x, BUSSTOP.z, 13], [30, 41.5, 7.5], [LAWN.x, LAWN.z, 8.5], [0, 27, 13],
     [BH.x,BH.z,15],[BH.x-14,BH.z,5],[YH.x,YH.z,12.5],[KG.x,KG.z,13.5],[FM.x,FM.z,13],[GS.x,GS.z,12.5],[GS.x-11,GS.z,4]];
   const SEGS = [[{x:-19,z:-25},{x:YH.x+4,z:YH.z+6.6}], [{x:3,z:22},{x:BH.x-10.5,z:BH.z}], [{x:16,z:50},{x:GS.x-9,z:GS.z}], [{x:-16,z:50},{x:KG.x+9,z:KG.z}], [{x:10,z:-15},{x:FM.x,z:FM.z+6.5}], [{x:0,z:-8},{x:-20,z:-20}], [{x:0,z:-8},{x:KUNDS[0].x,z:KUNDS[0].z1+3}], [{x:0,z:8},{x:KUNDS[1].x,z:KUNDS[1].z1+3}], ...ROUTE.map((a,i) => [a, ROUTE[(i+1)%ROUTE.length]])];
   const clearOfRoads = (x,z) => SEGS.every(([a,b]) => segDist(x,z,a,b) > 4);
   const ok = (x,z) => avoid.every(([ax,az,r]) => Math.hypot(x-ax,z-az) > r) && !(Math.abs(x) < 5.5 && z > -20 && z < 70) && clearOfRoads(x,z);
   const rounds = [], palms = [], arecas = [];
-  for (let z=50; z>=4; z-=9){ [-8,8].forEach(x => { if (clearOfRoads(x,z) && STALLS.every(st => Math.hypot(st.x - x, st.z - z) > 7)) rounds.push([x,z,rand(.9,1.2)]); }); }
+  for (let z=50; z>=4; z-=9){ [-8,8].forEach(x => { if (clearOfRoads(x,z) && Math.hypot(x, z - 27) > 13 && Math.hypot(x - LAWN.x, z - LAWN.z) > 8.5 && STALLS.every(st => Math.hypot(st.x - x, st.z - z) > 7)) rounds.push([x,z,rand(.9,1.2)]); }); }
   let tries = 0;
   while ((rounds.length + palms.length) < 110 && tries++ < 4000){
     const a = Math.random()*Math.PI*2, r = Math.sqrt(Math.random())*125, x = Math.cos(a)*r, z = 15 + Math.sin(a)*r;
@@ -1307,6 +1310,7 @@ const PRICE = {acc: {1: 40, 2: 60, 3: 50, 4: 60, 5: 90, 6: 180, 7: 150, 8: 70}, 
 const owns = (k, i) => !PRICE[k][i] || (Array.isArray(save.owned) && save.owned.includes(k + i));
 const ACC_ICON = ['—', '🌼', '🌸', '🤍', '🪷', '📿', '🧣', '🪶', '🌹', '🎅'];
 function timedPose(a, pose, dur, then){ a.timed = {t:dur, back: a.pose === 'sit' || a.pose === 'sitNamaskar' ? 'sit' : a.pose === 'eat' ? 'eat' : 'idle', then}; a.pose = pose; }
+const LABELS = [];   // every name over a person; tidy.js decides which ones show
 function makeLabel(text, mine){
   const c = document.createElement('canvas'); c.width = 320; c.height = 72; const g = c.getContext('2d');
   g.font = '600 32px Mukta, "Segoe UI", sans-serif';
@@ -1315,7 +1319,7 @@ function makeLabel(text, mine){
   const x = (320-w)/2; g.beginPath(); g.moveTo(x+28,8); g.arcTo(x+w,8,x+w,64,28); g.arcTo(x+w,64,x,64,28); g.arcTo(x,64,x,8,28); g.arcTo(x,8,x+w,8,28); g.fill();
   g.fillStyle = mine ? '#3a1c05' : '#5a3a20'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 160, 40);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthWrite:false, transparent:true}));
-  s.scale.set(1.9, .43, 1); s.position.y = 2.42; s.userData.over = .36; return s;
+  s.scale.set(1.9, .43, 1); s.position.y = 2.42; s.userData.over = .36; s.userData.kind = mine ? 'mine' : text.startsWith('🟢') ? 'net' : text.startsWith('⭐') ? 'friend' : 'npc'; s.material.opacity = 0; LABELS.push(s); return s;
 }
 
 /* ---------- bullock cart ---------- */
@@ -1767,6 +1771,7 @@ const NPC_N = 34;
 function place(a, s){ a.g.position.set(s.x, heightAt(s.x, s.z), s.z); a.ry = a.g.rotation.y = s.ry; }
 const inDome = p => Math.hypot(p.x-D.x, p.z-D.z) < R - .6;
 const inBhairavi = p => p.x > B.x-6.5 && p.x < B.x+6.5 && p.z > B.z-6.5 && p.z < B.z+6.5;
+const atStart = (x, z) => Math.hypot(x, z - 26) < 8 || (Math.abs(x) < 4 && z > 14 && z < 50);   // the first view stays open: nobody stands here
 function blocked(x,z){ return colliders.some(c => Math.hypot(x-c.x, z-c.z) < c.r + .6) || Math.hypot(x-D.x, z-D.z) < R+1 || inPool({x,z}) || (Math.abs(x-B.x) < 8 && Math.abs(z-B.z) < 8); }
 /* ===================== new areas: Bhiksha Hall, Kalari ground, Save Soil farm, Gaushala, monkeys, nature ===================== */
 const EXTRA_SIGNS = [];
@@ -2114,7 +2119,7 @@ function updateMonkeys(dt, t){
 /* ---------- nature: grass, flower beds, birds ---------- */
 const birds = [];
 (() => {
-  const bad = (x, z) => (Math.abs(x) < 3.5 && z > -22 && z < 70) || blocked(x, z) || Math.hypot(x - A.x, z - (A.z - 14)) < 39 ||
+  const bad = (x, z) => (Math.abs(x) < 3.5 && z > -22 && z < 70) || blocked(x, z) || Math.hypot(x - A.x, z - (A.z - 14)) < 39 || (Math.abs(x - BUSSTOP.x) < 7 && Math.abs(z - BUSSTOP.z - 1) < 5) ||
     Math.hypot(x - KG.x, z - KG.z) < 9.5 || (Math.abs(x - BH.x) < 10.5 && Math.abs(z - BH.z) < 6.5) || (Math.abs(x - FM.x) < 9 && Math.abs(z - FM.z) < 5.5) ||
     (Math.abs(x - GS.x) < 7.5 && Math.abs(z - GS.z) < 5.5) || (Math.abs(x - YH.x) < 9 && Math.abs(z - YH.z) < 7.5) || KUNDS.some(k => x > k.x0 - 3.5 && x < k.x1 + 3.5 && z > k.z0 - 3.5 && z < k.z1 + 5.5) ||
     ROUTE.some((a, i) => segDist(x, z, a, ROUTE[(i + 1) % ROUTE.length]) < 2.2);
@@ -2234,7 +2239,7 @@ for (let i=0;i<NPC_N;i++){
   else if (i < 16) { startAt(KUNDS.find(k => k.gender === n.gender).spots, {type:'stand', t:rand(6,25)}); }
   else if (i < 20) { startAt(bhSeats, {type:'eat', t:rand(25,50)}); n.a.pose = 'sit'; requestServe(n.spot, false, () => { if (n.state === 'task' && n.task.type === 'eat') n.a.pose = 'eat'; }); }
   else if (i < 22) { startAt(farmSpots, {type:'farm', t:rand(10,25)}); n.a.pose = 'dig'; setHandItem(n.a, 'hoe'); }
-  else { let x, z; do { x = rand(-40,40); z = rand(-10,60); } while (blocked(x,z)); n.a.g.position.set(x,0,z); n.a.ry = n.a.g.rotation.y = rand(0,6.28); }
+  else { let x, z; do { x = rand(-40,40); z = rand(-10,60); } while (blocked(x,z) || atStart(x,z)); n.a.g.position.set(x,0,z); n.a.ry = n.a.g.rotation.y = rand(0,6.28); }
 }
 function resolve(p, r){
   if (window.__vyResolve && p.x > 1000) return __vyResolve(p);
@@ -2282,7 +2287,7 @@ function plan(n, kind){
     case 'kalari': if (!take(kgSpots)) return plan(n, 'wander'); task = {type:'kalari', t:rand(8,16), i:0}; break;
     case 'farm': if (!take(farmSpots)) return plan(n, 'wander'); task = {type:'farm', t:rand(8,16)}; break;
     case 'cows': if (!take(cows.map(c => c.spot))) return plan(n, 'wander'); task = {type:'feed', t:3.2}; break;
-    default: { let x, z, k=0; do { x = rand(-50,50); z = rand(-15,60); } while (blocked(x,z) && k++ < 30); s = {x, z}; task = {type:'idle', t:rand(2,6)}; }
+    default: { let x, z, k=0; do { x = rand(-50,50); z = rand(-15,60); } while ((blocked(x,z) || atStart(x,z)) && k++ < 30); s = {x, z}; task = {type:'idle', t:rand(2,6)}; }
   }
   n.path = exitRoute(p, s); n.task = task; n.state = 'walk'; n.best = 1e9; n.stuck = 0;
 }
@@ -2397,7 +2402,7 @@ function buildPlayer(){
   player.a.robeAuto = true;
   if (player.label) player.a.g.add(player.label);
   if (prev) { player.a.g.position.set(prev.x, 0, prev.z); player.a.ry = player.a.g.rotation.y = prev.ry; }
-  else { player.a.g.position.set(0, 0, 26); player.a.ry = player.a.g.rotation.y = Math.PI; }
+  else { player.a.g.position.set(0, 0, 26); player.a.ry = player.a.g.rotation.y = 0; }
   if (!started) Preview.build();
 }
 buildPlayer(); Preview.start();
@@ -3155,11 +3160,12 @@ function refreshUI(){
   const pb = $('#primary'), pl = $('#primaryLink');
   if (primary.href) { pb.hidden = true; pl.hidden = false; pl.href = primary.href; pl.textContent = primary.label; }
   else { pl.hidden = true; pb.hidden = false; pb.textContent = primary.label; pb.dataset.act = primary.fn; }
-  { const html = sec.map(b => `<button data-act="${b.fn}">${b.label}</button>`).join(''), el = $('#secondary'); if (el.__h !== html) { el.__h = html; el.innerHTML = html; } }
+  { const cut = !player.riding && sec.length > 2, html = sec.map((b, i) => `<button data-act="${b.fn}"${cut && i > 1 ? ' class="x"' : ''}>${b.label}</button>`).join('') + (cut ? `<button type="button" class="more" aria-expanded="false" aria-label="${tr('More')}">⋯</button>` : ''), el = $('#secondary'); if (el.__h !== html) { el.__h = html; el.classList.remove('all'); el.innerHTML = html; } }
   $('#stats').textContent = tr('Lamps {a} · Flowers {b} · Dips {c} · Meditation {d} min', {a:save.lamps, b:save.flowers, c:save.dips, d:Math.floor(save.medSec/60)}) + ' · ' + tr('Meals {m} · Coins {c} · Cows fed {f}', {m:save.meals || 0, c:save.coins || 0, f:save.fed || 0});
   $('#coins').textContent = save.coins || 0; $('#coinChip').hidden = !(save.coins > 0 || z === 'farm');
   $('#vignette').classList.toggle('on', !!(player.sitting && (z === 'dhyana' || z === 'adiyogi')));
 }
+$('#secondary').addEventListener('click', e => { const m = e.target.closest('.more'); if (!m) return; const on = $('#secondary').classList.toggle('all'); m.textContent = on ? '✕' : '⋯'; m.setAttribute('aria-expanded', on); });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || !started) return;
   Sound.init(); const act = b.dataset.act;
@@ -3169,7 +3175,7 @@ document.addEventListener('click', e => {
 });
 const TABS = [
   {label:'Bullock cart', cart:true},
-  {label:'Entrance', x:0, z:24, yaw:0},
+  {label:'Entrance', x:0, z:26, yaw:Math.PI, pitch:.07},
   {label:'Adiyogi', x:0, z:44, yaw:Math.PI, pitch:.02, dist:9},
   {label:'Nandi', x:7.5, z:-9, yaw:Math.PI*.6, pitch:.15, dist:8},
   {label:'Dhyanalinga', x:0, z:-17, yaw:0},
@@ -3712,11 +3718,10 @@ $('#startForm').addEventListener('submit', async e => {
   Net.start();
   npcs.forEach(n => n.a.g.add(makeLabel(n.name, false))); if (window.__guideLabel) __guideLabel();
   started = true; zone = null;
-  cam.yaw = 0; cam.pitch = .3; cam.dist = 9;
+  cam.yaw = Math.PI; cam.pitch = .07; cam.dist = 9;   // the first thing you see is the open path to Adiyogi
   let back = false; try { back = !!(window.__restorePos && __restorePos()); } catch (err) { reportErr(err, 'restorePos'); }
-  toast(back ? tr('Welcome back, {name}.', {name: save.name}) : tr('Welcome, {name}. Adiyogi is behind you.', {name: save.name}));
-  if (mswText()) toast(mswText());
-  toast(tr(matchMedia('(pointer: fine)').matches ? 'WASD to walk · drag to look around · click the ground to walk there' : 'Use the joystick, or tap the ground to walk there'));
+  if (back) toast(tr('Welcome back, {name}.', {name: save.name}));   // one short message only
+  else toast(tr(matchMedia('(pointer: fine)').matches ? 'WASD to walk · drag to look around · click the ground to walk there' : 'Use the joystick, or tap the ground to walk there'));
 });
 
 /* ---------- loop ---------- */
@@ -3736,7 +3741,7 @@ function safeHook(name, f, a, b){
   }
 }
 const SCENE_HIDDEN = new Set(); window.__hideScene = (why, on) => { if (on) SCENE_HIDDEN.add(why); else SCENE_HIDDEN.delete(why); };
-const COVER_FULL = '#lfs:not([hidden]),.mg-book:not([hidden]),.mg-end:not([hidden]),.vyr:not([hidden]),#vySleep:not([hidden]),#jr:not([hidden]),#qz:not([hidden])';
+const COVER_FULL = '#mp:not([hidden]),#lfs:not([hidden]),.mg-book:not([hidden]),.mg-end:not([hidden]),.vyr:not([hidden]),#vySleep:not([hidden]),#jr:not([hidden]),#qz:not([hidden])';
 const COVER_SOFT = '.hub-back:not([hidden]),#akPan:not([hidden]),#saPan:not([hidden]),#tohPan:not([hidden]),.vyb-back:not([hidden]),#photoBox:not([hidden]),#donateBox:not([hidden]),#tzBox:not([hidden]),#askBox:not([hidden]),#infoBox:not([hidden]),#gpBox:not([hidden]),#dressBox:not([hidden]),#vyShop:not([hidden]),#vyIntro:not([hidden])';
 const COVER = {mode: 0, next: 0, last: 0};
 function coverCheck(){   // real time, so slow devices pause just as quickly
@@ -3746,7 +3751,7 @@ function coverCheck(){   // real time, so slow devices pause just as quickly
   for (const el of document.querySelectorAll(COVER_SOFT)) if (shown(el)) { COVER.mode = 1; return; }
 }
 const netUpd = (a, b) => Net.update(a, b);
-const TICKS = [['vy', '__vyTick'], ['jr', '__jrTick'], ['lv', '__lvTick'], ['sa', '__saTick'], ['toh', '__tohTick'], ['ak', '__akTick'], ['mg', '__mgTick'], ['vyfix', '__vyfixTick'], ['hub', '__hubTick'], ['yatra', '__yatraTick'], ['drops', '__dropsTick'], ['quiz', '__qzTick'], ['feel', '__feelTick'], ['xmas', '__xmasTick'], ['santa', '__santaTick']];
+const TICKS = [['vy', '__vyTick'], ['jr', '__jrTick'], ['lv', '__lvTick'], ['sa', '__saTick'], ['toh', '__tohTick'], ['ak', '__akTick'], ['mg', '__mgTick'], ['vyfix', '__vyfixTick'], ['hub', '__hubTick'], ['yatra', '__yatraTick'], ['drops', '__dropsTick'], ['quiz', '__qzTick'], ['feel', '__feelTick'], ['xmas', '__xmasTick'], ['santa', '__santaTick'], ['map', '__mapTick'], ['tidy', '__tidyTick']];
 /* High quality only: bright things bleed a little light into the picture, and a low sun sends soft rays. Works on a small copy of the
    finished frame, so the picture itself keeps its full sharpness and antialiasing. */
 const GLOW = {ok: true};
@@ -3921,6 +3926,7 @@ function frameBody(){
   camera.lookAt(target);
   if (window.__vyCam) safeHook('vyCam', __vyCam, camera);
   if (window.__mgCam) safeHook('mgCam', __mgCam, camera);
+  if (window.__snCam) safeHook('snCam', __snCam, camera);
   if (dsWatch && player.sitting && !photo) dsCam(pp);
   if (photo) { photo.t += dt; const h = heightAt(photo.look.x, photo.look.z);
     camera.position.lerp(photoV.set(photo.camP.x, h + 1.7, photo.camP.z), Math.min(1, photo.t*2.5)); camera.lookAt(photo.look.x, h + 1.15, photo.look.z); }
@@ -3966,8 +3972,8 @@ function stopPose(id){
 }
 /* the guide: a woman volunteer in white with a saffron dupatta, waiting just ahead of where you arrive */
 const guide = makeAvatar({gender: 'f', style: 1, skin: SKINS[1], body: 0xf4efe6, sash: 0xf2922e, pant: 0xefe9dc});
-const GHOME = {x: 2.2, z: 22.2, ry: 0};
-place(guide, GHOME); guide.ry = guide.g.rotation.y = 0;
+const GHOME = {x: 3.3, z: 33.6, ry: Math.PI + .1};
+place(guide, GHOME); guide.ry = guide.g.rotation.y = GHOME.ry;
 let guideLab = null, guidePath = null, guideFace = null;
 window.__guideLabel = () => { if (guideLab) { guide.g.remove(guideLab); guideLab.material.map.dispose(); } guideLab = makeLabel('🧭 ' + tr('Yatra Guide'), false); guide.g.add(guideLab); };
 const sideOf = (p, d) => ({x: p.x + Math.cos(p.yaw)*d*.7 - Math.sin(p.yaw)*1.5, z: p.z - Math.sin(p.yaw)*d*.7 - Math.cos(p.yaw)*1.5});
@@ -4164,7 +4170,7 @@ const actionsEl = document.querySelector('.actions'); let barT = 0;
 const cta = $('#guideCta'), ctaV = new THREE.Vector3(); let ctaLast = '';
 cta.addEventListener('click', () => { Sound.init(); cta.hidden = true; compStart(); });
 function ctaTick(){
-  const pp = player.a.g.position, gp = guide.g.position, near = started && !TOUR.comp && !TOUR.stage && !player.riding && $('#tourBox').hidden && askBox.hidden && $('#chatBox').hidden && $('#dmBox').hidden && $('#infoBox').hidden && Math.hypot(pp.x - gp.x, pp.z - gp.z) < 13;
+  const pp = player.a.g.position, gp = guide.g.position, near = started && !TOUR.comp && !TOUR.stage && !player.riding && $('#tourBox').hidden && askBox.hidden && $('#chatBox').hidden && $('#dmBox').hidden && $('#infoBox').hidden && Math.hypot(pp.x - gp.x, pp.z - gp.z) < 5;
   let show = false;
   if (near) { ctaV.set(gp.x, gp.y + 3.05, gp.z).project(camera); show = ctaV.z < 1 && Math.abs(ctaV.x) < .95 && ctaV.y < .95 && ctaV.y > -.6; }
   if (!show) { if (!cta.hidden) cta.hidden = true; return; }
@@ -4417,7 +4423,7 @@ if (!save.grand) { const o = Array.isArray(save.owned) ? save.owned.slice() : []
   if (save.acc && PRICE.acc[save.acc] && !o.includes('acc' + save.acc)) o.push('acc' + save.acc);
   if (save.divine && !o.includes('div' + save.gender)) o.push('div' + save.gender);
   save.owned = o; save.grand = 1; persist(); syncSeg(); }
-setInterval(() => { if (!save.hintVastra && started && (save.coins || 0) >= 5 && dressBox.hidden) { save.hintVastra = 1; persist(); toast(tr('You have {n} coins! Spend them on garlands and clothes at the Vastra stall by the entrance 👗', {n: save.coins})); } }, 4000);
+setInterval(() => { if (!save.hintVastra && started && (save.coins || 0) >= 5 && dressBox.hidden && Math.hypot(player.a.g.position.x - STALLS[4].x, player.a.g.position.z - STALLS[4].z) < 11) { save.hintVastra = 1; persist(); toast(tr('You have {n} coins! Spend them on garlands and clothes at the Vastra stall by the entrance 👗', {n: save.coins})); } }, 4000);
 function dressRender(){
   $('#drCoins').textContent = save.coins || 0;
   const cur = (save.divine ? 'g' : '') + save.gender;
@@ -4681,13 +4687,12 @@ const VYP = (() => {
 })();
 
 /* ---------- the bus stop at the ashram ---------- */
-const BUSSTOP = {x: 74, z: 63};   // the bus's centre: open lawn north-east of the Tree of Humanity, away from every building
-(() => { const g = new THREE.Group(); g.position.set(BUSSTOP.x, 0, BUSSTOP.z); g.rotation.y = Math.PI/2; scene.add(g); makeBus(g);   // front towards the tree, door towards the lantern path
+(() => { const g = new THREE.Group(); g.position.set(BUSSTOP.x, 0, BUSSTOP.z); g.rotation.y = Math.PI/2; scene.add(g); makeBus(g);   // door towards the path
   col(BUSSTOP.x - 2.6, BUSSTOP.z, 1.45); col(BUSSTOP.x, BUSSTOP.z, 1.45); col(BUSSTOP.x + 2.6, BUSSTOP.z, 1.45);
   const p = new THREE.Group(); p.position.set(BUSSTOP.x - 4.6, 0, BUSSTOP.z + 2.4); scene.add(p);
-  add(p, new THREE.CylinderGeometry(.06, .06, 2.4, 8), M(0x555555), 0, 1.2, 0); boardSign(p, '🚌 Velliangiri Yatra', '#6b2a1a', 0, 2.5, 0, 0, 2.6, .5);
+  add(p, new THREE.CylinderGeometry(.06, .06, 2.4, 8), M(0x555555), 0, 1.2, 0); boardSign(p, '🚌 Velliangiri Yatra', '#6b2a1a', 0, 3.1, 0, 0, 4.6, .9);
   add(p, new THREE.BoxGeometry(2.2, .08, .7), M(0x8a5a32), 1.6, .5, -.5); [[.7, -.5], [2.5, -.5]].forEach(([x, z]) => add(p, new THREE.BoxGeometry(.08, .5, .5), M(0x6b4a2e), x, .25, z));   // a bench
-  strip(BUSSTOP.x - 1, BUSSTOP.z + 2, 66.4, 81.2, 1.6);   // a small path to the Tree of Humanity
+  trail(BUSSTOP.x - 1, BUSSTOP.z + 3, 2.4, 34.6, 2.2, cartRoadMat);   // a short path from the main walk
 })();
 
 /* ---------- state ---------- */

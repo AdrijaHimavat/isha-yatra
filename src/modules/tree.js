@@ -37,7 +37,7 @@ col(TX, TZ, 3.7); camBlockers.push(TB);
 
 /* ---------- easy to find: a lantern path from the Adiyogi plaza, a signpost, a glow and a floating name above the canopy, a place button ---------- */
 const PA = {x: 36.5, z: 76.5}, PB = {x: TX - 4.6, z: TZ - 1.2}, PDX = PB.x - PA.x, PDZ = PB.z - PA.z, PL = Math.hypot(PDX, PDZ);
-strip(PA.x, PA.z, PB.x, PB.z, 2.2);
+trail(PA.x, PA.z, PB.x, PB.z, 2.2, cartRoadMat);
 const lampMat = new THREE.MeshStandardMaterial({color: 0xf2c14e, emissive: 0x000000, roughness: .5}), LAN = [];
 for (let i = 0; i <= 5; i++) { const k = (i + .5)/6, sd = i % 2 ? 1 : -1, lx = PA.x + PDX*k - PDZ/PL*1.7*sd, lz = PA.z + PDZ*k + PDX/PL*1.7*sd;
   add(scene, new THREE.CylinderGeometry(.06, .08, 1.15, 6), M(0x6b4a2a), lx, .57, lz); add(scene, new THREE.BoxGeometry(.28, .32, .28), lampMat, lx, 1.28, lz); add(scene, new THREE.ConeGeometry(.24, .18, 4), M(0x6b4a2a), lx, 1.53, lz);
@@ -52,7 +52,7 @@ boardSign(SP, '🌳 Tree of Humanity', '#4a6b34', 0, 2.0, 0, 0, 2.9, .55);
 const BEAM = [glowAt(G, 0, 12.5, 0, 14, 0xffd27a), glowAt(G, 0, 16.5, 0, 9, 0xffe2a0), glowAt(G, 0, 20, 0, 6, 0xfff0c8)]; BEAM.forEach(b => { b.material.opacity = .32; b.material.fog = false; });
 // a floating name that you can see from far away
 const nameCv = document.createElement('canvas'); nameCv.width = 640; nameCv.height = 128; const nameTx = new THREE.CanvasTexture(nameCv); let nameKey = '';
-const NAME = new THREE.Sprite(new THREE.SpriteMaterial({map: nameTx, transparent: true, depthWrite: false, fog: false})); NAME.position.set(0, 15.2, 0); NAME.scale.set(9, 1.8, 1); NAME.renderOrder = 5; G.add(NAME);
+const NAME = new THREE.Sprite(new THREE.SpriteMaterial({map: nameTx, transparent: true, depthWrite: false, fog: false})); NAME.position.set(0, 15.2, 0); NAME.scale.set(9, 1.8, 1); NAME.renderOrder = 5; NAME.userData.placeName = 42; G.add(NAME);
 function drawName(){ const s = tr('🌳 Tree of Humanity'); if (s === nameKey) return; nameKey = s; const g = nameCv.getContext('2d'); g.clearRect(0, 0, 640, 128); g.font = '700 54px Mukta, "Segoe UI", sans-serif';
   const w = Math.min(630, g.measureText(s).width + 70), x = (640 - w)/2; g.fillStyle = 'rgba(45,70,38,.82)'; g.beginPath(); g.moveTo(x + 50, 14); g.arcTo(x + w, 14, x + w, 114, 50); g.arcTo(x + w, 114, x, 114, 50); g.arcTo(x, 114, x, 14, 50); g.arcTo(x, 14, x + w, 14, 50); g.fill();
   g.fillStyle = '#fff6df'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 320, 66); nameTx.needsUpdate = true; }

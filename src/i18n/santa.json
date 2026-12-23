@@ -21,7 +21,13 @@
   "You helped Santa in {t}": "در {t} به بابانوئل کمک کردی",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "بابانوئل در Isha Yatra گم شده بود. من در {t} کمکش کردم. تو می‌توانی؟",
   "Link copied": "لینک کپی شد",
-  "Open the present": "کادو را باز کن"
+  "Open the present": "کادو را باز کن",
+  "A cow ate his map.": "یک گاو نقشه‌اش را خورد.",
+  "Find his presents": "کادوهایش را پیدا کن",
+  "Find Santa": "بابانوئل را پیدا کن",
+  "Take him to Adiyogi": "ببرش پیش آدی‌یوگی",
+  "I’ll save him!": "نجاتش می‌دهم!",
+  "Later": "بعداً"
  },
  "hi": {
   "Santa is lost!": "सांता खो गए हैं!",
@@ -45,7 +51,13 @@
   "You helped Santa in {t}": "आपने {t} में सांता की मदद की",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "सांता Isha Yatra में खो गए थे। मैंने {t} में उनकी मदद की। क्या आप कर सकते हैं?",
   "Link copied": "लिंक कॉपी हो गया",
-  "Open the present": "तोहफ़ा खोलो"
+  "Open the present": "तोहफ़ा खोलो",
+  "A cow ate his map.": "एक गाय उनका नक्शा खा गई।",
+  "Find his presents": "उनके तोहफ़े ढूँढो",
+  "Find Santa": "सांता को ढूँढो",
+  "Take him to Adiyogi": "उन्हें आदियोगी तक ले जाओ",
+  "I’ll save him!": "चलो, उन्हें बचाते हैं!",
+  "Later": "बाद में"
  },
  "bn": {
   "Santa is lost!": "সান্তা হারিয়ে গেছেন!",
@@ -69,7 +81,13 @@
   "You helped Santa in {t}": "তুমি {t}-এ সান্তাকে সাহায্য করেছ",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "সান্তা Isha Yatra-তে হারিয়ে গিয়েছিলেন। আমি {t}-এ তাঁকে সাহায্য করেছি। তুমি পারবে?",
   "Link copied": "লিংক কপি হয়েছে",
-  "Open the present": "উপহার খোলো"
+  "Open the present": "উপহার খোলো",
+  "A cow ate his map.": "একটি গরু তাঁর মানচিত্র খেয়ে ফেলেছে।",
+  "Find his presents": "তাঁর উপহারগুলো খুঁজুন",
+  "Find Santa": "সান্তাকে খুঁজুন",
+  "Take him to Adiyogi": "তাঁকে আদিযোগীর কাছে নিয়ে যান",
+  "I’ll save him!": "আমি তাঁকে বাঁচাব!",
+  "Later": "পরে"
  },
  "mr": {
   "Santa is lost!": "सांता हरवला आहे!",
@@ -93,7 +111,13 @@
   "You helped Santa in {t}": "तुम्ही {t} मध्ये सांताला मदत केली",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "सांता Isha Yatra मध्ये हरवला होता. मी {t} मध्ये त्याला मदत केली. तुम्हाला जमेल?",
   "Link copied": "लिंक कॉपी झाली",
-  "Open the present": "भेट उघडा"
+  "Open the present": "भेट उघडा",
+  "A cow ate his map.": "एका गायीने त्यांचा नकाशा खाल्ला.",
+  "Find his presents": "त्यांच्या भेटी शोधा",
+  "Find Santa": "सांताला शोधा",
+  "Take him to Adiyogi": "त्यांना आदियोगींकडे न्या",
+  "I’ll save him!": "चला, त्यांना वाचवूया!",
+  "Later": "नंतर"
  },
  "gu": {
   "Santa is lost!": "સાન્તા ખોવાઈ ગયા છે!",
@@ -117,7 +141,13 @@
   "You helped Santa in {t}": "તમે {t} માં સાન્તાને મદદ કરી",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "સાન્તા Isha Yatra માં ખોવાઈ ગયા હતા. મેં {t} માં તેમને મદદ કરી. તમે કરી શકશો?",
   "Link copied": "લિંક કૉપિ થઈ",
-  "Open the present": "ભેટ ખોલો"
+  "Open the present": "ભેટ ખોલો",
+  "A cow ate his map.": "એક ગાય તેમનો નકશો ખાઈ ગઈ.",
+  "Find his presents": "તેમની ભેટો શોધો",
+  "Find Santa": "સાન્ટાને શોધો",
+  "Take him to Adiyogi": "તેમને આદિયોગી પાસે લઈ જાઓ",
+  "I’ll save him!": "હું તેમને બચાવીશ!",
+  "Later": "પછી"
  },
  "pa": {
   "Santa is lost!": "ਸਾਂਤਾ ਗੁਆਚ ਗਏ ਹਨ!",
@@ -141,7 +171,13 @@
   "You helped Santa in {t}": "ਤੁਸੀਂ {t} ਵਿੱਚ ਸਾਂਤਾ ਦੀ ਮਦਦ ਕੀਤੀ",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "ਸਾਂਤਾ Isha Yatra ਵਿੱਚ ਗੁਆਚ ਗਏ ਸਨ। ਮੈਂ {t} ਵਿੱਚ ਉਨ੍ਹਾਂ ਦੀ ਮਦਦ ਕੀਤੀ। ਕੀ ਤੁਸੀਂ ਕਰ ਸਕਦੇ ਹੋ?",
   "Link copied": "ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ",
-  "Open the present": "ਤੋਹਫ਼ਾ ਖੋਲ੍ਹੋ"
+  "Open the present": "ਤੋਹਫ਼ਾ ਖੋਲ੍ਹੋ",
+  "A cow ate his map.": "ਇੱਕ ਗਾਂ ਉਨ੍ਹਾਂ ਦਾ ਨਕਸ਼ਾ ਖਾ ਗਈ।",
+  "Find his presents": "ਉਨ੍ਹਾਂ ਦੇ ਤੋਹਫ਼ੇ ਲੱਭੋ",
+  "Find Santa": "ਸਾਂਤਾ ਨੂੰ ਲੱਭੋ",
+  "Take him to Adiyogi": "ਉਨ੍ਹਾਂ ਨੂੰ ਆਦਿਯੋਗੀ ਕੋਲ ਲੈ ਜਾਓ",
+  "I’ll save him!": "ਚਲੋ, ਬਚਾਈਏ!",
+  "Later": "ਬਾਅਦ ਵਿੱਚ"
  },
  "ta": {
   "Santa is lost!": "சாண்டா தொலைந்துவிட்டார்!",
@@ -165,7 +201,13 @@
   "You helped Santa in {t}": "{t} நேரத்தில் சாண்டாவுக்கு உதவினீர்கள்",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "சாண்டா Isha Yatra-வில் தொலைந்துவிட்டார். நான் {t} நேரத்தில் உதவினேன். உங்களால் முடியுமா?",
   "Link copied": "இணைப்பு நகலெடுக்கப்பட்டது",
-  "Open the present": "பரிசைத் திறங்கள்"
+  "Open the present": "பரிசைத் திறங்கள்",
+  "A cow ate his map.": "ஒரு பசு அவரது வரைபடத்தைத் தின்றுவிட்டது.",
+  "Find his presents": "அவரது பரிசுகளைக் கண்டுபிடி",
+  "Find Santa": "சாண்டாவைக் கண்டுபிடி",
+  "Take him to Adiyogi": "ஆதியோகியிடம் அழைத்துச் செல்",
+  "I’ll save him!": "நான் காப்பாற்றுகிறேன்!",
+  "Later": "பிறகு"
  },
  "te": {
   "Santa is lost!": "శాంటా దారి తప్పాడు!",
@@ -189,7 +231,13 @@
   "You helped Santa in {t}": "మీరు {t} లో శాంటాకు సహాయం చేశారు",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "శాంటా Isha Yatra లో దారి తప్పాడు. నేను {t} లో సహాయం చేశాను. మీరు చేయగలరా?",
   "Link copied": "లింక్ కాపీ అయింది",
-  "Open the present": "బహుమతి తెరవండి"
+  "Open the present": "బహుమతి తెరవండి",
+  "A cow ate his map.": "ఒక ఆవు ఆయన మ్యాప్ తినేసింది.",
+  "Find his presents": "ఆయన బహుమతులు వెతుకు",
+  "Find Santa": "శాంటాను వెతుకు",
+  "Take him to Adiyogi": "ఆదియోగి దగ్గరకు తీసుకెళ్ళు",
+  "I’ll save him!": "నేను కాపాడతాను!",
+  "Later": "తర్వాత"
  },
  "kn": {
   "Santa is lost!": "ಸಾಂತಾ ದಾರಿ ತಪ್ಪಿದ್ದಾರೆ!",
@@ -213,7 +261,13 @@
   "You helped Santa in {t}": "ನೀವು {t} ನಲ್ಲಿ ಸಾಂತಾಗೆ ಸಹಾಯ ಮಾಡಿದಿರಿ",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "ಸಾಂತಾ Isha Yatra ದಲ್ಲಿ ದಾರಿ ತಪ್ಪಿದ್ದರು. ನಾನು {t} ನಲ್ಲಿ ಸಹಾಯ ಮಾಡಿದೆ. ನಿಮಗೆ ಸಾಧ್ಯವೇ?",
   "Link copied": "ಲಿಂಕ್ ನಕಲಾಯಿತು",
-  "Open the present": "ಉಡುಗೊರೆ ತೆರೆಯಿರಿ"
+  "Open the present": "ಉಡುಗೊರೆ ತೆರೆಯಿರಿ",
+  "A cow ate his map.": "ಒಂದು ಹಸು ಅವರ ನಕ್ಷೆಯನ್ನು ತಿಂದುಬಿಟ್ಟಿತು.",
+  "Find his presents": "ಅವರ ಉಡುಗೊರೆ ಹುಡುಕಿ",
+  "Find Santa": "ಸಾಂಟಾನನ್ನು ಹುಡುಕಿ",
+  "Take him to Adiyogi": "ಆದಿಯೋಗಿಯ ಬಳಿ ಕರೆದೊಯ್ಯಿರಿ",
+  "I’ll save him!": "ನಾನು ಕಾಪಾಡುತ್ತೇನೆ!",
+  "Later": "ನಂತರ"
  },
  "ml": {
   "Santa is lost!": "സാന്തയ്ക്ക് വഴി തെറ്റി!",
@@ -237,7 +291,13 @@
   "You helped Santa in {t}": "നിങ്ങൾ {t} കൊണ്ട് സാന്തയെ സഹായിച്ചു",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "സാന്തയ്ക്ക് Isha Yatra-യിൽ വഴി തെറ്റി. ഞാൻ {t} കൊണ്ട് സഹായിച്ചു. നിങ്ങൾക്ക് കഴിയുമോ?",
   "Link copied": "ലിങ്ക് പകർത്തി",
-  "Open the present": "സമ്മാനം തുറക്കൂ"
+  "Open the present": "സമ്മാനം തുറക്കൂ",
+  "A cow ate his map.": "ഒരു പശു അദ്ദേഹത്തിന്റെ മാപ്പ് തിന്നു.",
+  "Find his presents": "സമ്മാനങ്ങൾ കണ്ടെത്തൂ",
+  "Find Santa": "സാന്റയെ കണ്ടെത്തൂ",
+  "Take him to Adiyogi": "ആദിയോഗിയുടെ അടുത്തെത്തിക്കൂ",
+  "I’ll save him!": "ഞാൻ രക്ഷിക്കാം!",
+  "Later": "പിന്നീട്"
  },
  "ur": {
   "Santa is lost!": "سانتا کھو گئے ہیں!",
@@ -261,7 +321,13 @@
   "You helped Santa in {t}": "آپ نے {t} میں سانتا کی مدد کی",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "سانتا Isha Yatra میں کھو گئے تھے۔ میں نے {t} میں ان کی مدد کی۔ کیا آپ کر سکتے ہیں؟",
   "Link copied": "لنک کاپی ہو گیا",
-  "Open the present": "تحفہ کھولیں"
+  "Open the present": "تحفہ کھولیں",
+  "A cow ate his map.": "ایک گائے ان کا نقشہ کھا گئی۔",
+  "Find his presents": "ان کے تحفے ڈھونڈیں",
+  "Find Santa": "سانتا کو ڈھونڈیں",
+  "Take him to Adiyogi": "انہیں آدی یوگی تک لے جائیں",
+  "I’ll save him!": "چلو، انہیں بچائیں!",
+  "Later": "بعد میں"
  },
  "ne": {
   "Santa is lost!": "सान्ता हराए!",
@@ -285,7 +351,13 @@
   "You helped Santa in {t}": "तपाईंले {t} मा सान्तालाई सहयोग गर्नुभयो",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "सान्ता Isha Yatra मा हराएका थिए। मैले {t} मा सहयोग गरेँ। तपाईं सक्नुहुन्छ?",
   "Link copied": "लिङ्क कपी भयो",
-  "Open the present": "उपहार खोल्नुहोस्"
+  "Open the present": "उपहार खोल्नुहोस्",
+  "A cow ate his map.": "एउटा गाईले उहाँको नक्सा खाइदियो।",
+  "Find his presents": "उहाँका उपहार खोज्नुहोस्",
+  "Find Santa": "सान्तालाई खोज्नुहोस्",
+  "Take him to Adiyogi": "उहाँलाई आदियोगीकहाँ लैजानुहोस्",
+  "I’ll save him!": "म उहाँलाई बचाउँछु!",
+  "Later": "पछि"
  },
  "vi": {
   "Santa is lost!": "Ông già Noel bị lạc!",
@@ -309,7 +381,13 @@
   "You helped Santa in {t}": "Bạn đã giúp ông già Noel trong {t}",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "Ông già Noel bị lạc trong Isha Yatra. Mình đã giúp ông trong {t}. Bạn làm được không?",
   "Link copied": "Đã sao chép liên kết",
-  "Open the present": "Mở quà"
+  "Open the present": "Mở quà",
+  "A cow ate his map.": "Một con bò đã ăn mất bản đồ của ông.",
+  "Find his presents": "Tìm quà của ông",
+  "Find Santa": "Tìm ông già Noel",
+  "Take him to Adiyogi": "Đưa ông đến Adiyogi",
+  "I’ll save him!": "Tôi sẽ cứu ông ấy!",
+  "Later": "Để sau"
  },
  "id": {
   "Santa is lost!": "Santa tersesat!",
@@ -333,7 +411,13 @@
   "You helped Santa in {t}": "Kamu menolong Santa dalam {t}",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "Santa tersesat di Isha Yatra. Aku menolongnya dalam {t}. Kamu bisa?",
   "Link copied": "Tautan disalin",
-  "Open the present": "Buka hadiahnya"
+  "Open the present": "Buka hadiahnya",
+  "A cow ate his map.": "Seekor sapi memakan petanya.",
+  "Find his presents": "Temukan kadonya",
+  "Find Santa": "Temukan Santa",
+  "Take him to Adiyogi": "Antar dia ke Adiyogi",
+  "I’ll save him!": "Aku akan menolongnya!",
+  "Later": "Nanti"
  },
  "th": {
   "Santa is lost!": "ซานต้าหลงทาง!",
@@ -357,7 +441,13 @@
   "You helped Santa in {t}": "คุณช่วยซานต้าใน {t}",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "ซานต้าหลงทางใน Isha Yatra ฉันช่วยเขาใน {t} คุณทำได้ไหม",
   "Link copied": "คัดลอกลิงก์แล้ว",
-  "Open the present": "เปิดของขวัญ"
+  "Open the present": "เปิดของขวัญ",
+  "A cow ate his map.": "วัวกินแผนที่ของเขาไปแล้ว",
+  "Find his presents": "หาของขวัญของเขา",
+  "Find Santa": "หาซานต้า",
+  "Take him to Adiyogi": "พาเขาไปหาอาดิโยคี",
+  "I’ll save him!": "ฉันจะช่วยเขาเอง!",
+  "Later": "ไว้ทีหลัง"
  },
  "zh": {
   "Santa is lost!": "圣诞老人迷路了！",
@@ -381,7 +471,13 @@
   "You helped Santa in {t}": "你用 {t} 帮助了圣诞老人",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "圣诞老人在 Isha Yatra 迷路了。我用 {t} 帮了他。你可以吗？",
   "Link copied": "链接已复制",
-  "Open the present": "打开礼物"
+  "Open the present": "打开礼物",
+  "A cow ate his map.": "一头牛吃掉了他的地图。",
+  "Find his presents": "找到他的礼物",
+  "Find Santa": "找到圣诞老人",
+  "Take him to Adiyogi": "带他去见阿迪瑜伽士",
+  "I’ll save him!": "我来救他！",
+  "Later": "稍后"
  },
  "ja": {
   "Santa is lost!": "サンタが迷子です！",
@@ -405,7 +501,13 @@
   "You helped Santa in {t}": "{t}でサンタを助けました",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "サンタがIsha Yatraで迷子に。私は{t}で助けました。あなたは？",
   "Link copied": "リンクをコピーしました",
-  "Open the present": "プレゼントを開ける"
+  "Open the present": "プレゼントを開ける",
+  "A cow ate his map.": "牛が地図を食べてしまいました。",
+  "Find his presents": "プレゼントを探す",
+  "Find Santa": "サンタを見つける",
+  "Take him to Adiyogi": "アディヨギへ連れて行く",
+  "I’ll save him!": "助けに行く！",
+  "Later": "あとで"
  },
  "ko": {
   "Santa is lost!": "산타가 길을 잃었어요!",
@@ -429,7 +531,13 @@
   "You helped Santa in {t}": "{t} 만에 산타를 도왔어요",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "산타가 Isha Yatra에서 길을 잃었어요. 저는 {t} 만에 도왔어요. 당신도 할 수 있나요?",
   "Link copied": "링크를 복사했어요",
-  "Open the present": "선물 열기"
+  "Open the present": "선물 열기",
+  "A cow ate his map.": "소가 산타의 지도를 먹어 버렸어요.",
+  "Find his presents": "선물 찾기",
+  "Find Santa": "산타 찾기",
+  "Take him to Adiyogi": "아디요기에게 데려가기",
+  "I’ll save him!": "내가 구할게요!",
+  "Later": "나중에"
  },
  "ru": {
   "Santa is lost!": "Санта заблудился!",
@@ -453,7 +561,13 @@
   "You helped Santa in {t}": "Вы помогли Санте за {t}",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "Санта заблудился в Isha Yatra. Мне удалось помочь ему за {t}. А вы сможете?",
   "Link copied": "Ссылка скопирована",
-  "Open the present": "Открыть подарок"
+  "Open the present": "Открыть подарок",
+  "A cow ate his map.": "Корова съела его карту.",
+  "Find his presents": "Найди подарки",
+  "Find Santa": "Найди Санту",
+  "Take him to Adiyogi": "Отведи его к Адийоги",
+  "I’ll save him!": "Я его спасу!",
+  "Later": "Позже"
  },
  "uk": {
   "Santa is lost!": "Санта загубився!",
@@ -477,7 +591,13 @@
   "You helped Santa in {t}": "Ви допомогли Санті за {t}",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "Санта загубився в Isha Yatra. Мені вдалося допомогти йому за {t}. А ви зможете?",
   "Link copied": "Посилання скопійовано",
-  "Open the present": "Відкрити подарунок"
+  "Open the present": "Відкрити подарунок",
+  "A cow ate his map.": "Корова з’їла його мапу.",
+  "Find his presents": "Знайди подарунки",
+  "Find Santa": "Знайди Санту",
+  "Take him to Adiyogi": "Відведи його до Адійогі",
+  "I’ll save him!": "Я його врятую!",
+  "Later": "Пізніше"
  },
  "pl": {
   "Santa is lost!": "Mikołaj się zgubił!",
@@ -501,7 +621,13 @@
   "You helped Santa in {t}": "Pomoc Mikołajowi zajęła ci {t}",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "Mikołaj zgubił się w Isha Yatra. Pomogłem mu w {t}. A ty?",
   "Link copied": "Link skopiowany",
-  "Open the present": "Otwórz prezent"
+  "Open the present": "Otwórz prezent",
+  "A cow ate his map.": "Krowa zjadła jego mapę.",
+  "Find his presents": "Znajdź prezenty",
+  "Find Santa": "Znajdź Mikołaja",
+  "Take him to Adiyogi": "Zaprowadź go do Adiyogi",
+  "I’ll save him!": "Uratuję go!",
+  "Later": "Później"
  },
  "de": {
   "Santa is lost!": "Der Weihnachtsmann hat sich verlaufen!",
@@ -525,7 +651,13 @@
   "You helped Santa in {t}": "Du hast dem Weihnachtsmann in {t} geholfen",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "Der Weihnachtsmann hat sich in Isha Yatra verlaufen. Ich habe ihm in {t} geholfen. Schaffst du das auch?",
   "Link copied": "Link kopiert",
-  "Open the present": "Geschenk öffnen"
+  "Open the present": "Geschenk öffnen",
+  "A cow ate his map.": "Eine Kuh hat seine Karte gefressen.",
+  "Find his presents": "Finde seine Geschenke",
+  "Find Santa": "Finde den Weihnachtsmann",
+  "Take him to Adiyogi": "Bring ihn zu Adiyogi",
+  "I’ll save him!": "Ich rette ihn!",
+  "Later": "Später"
  },
  "nl": {
   "Santa is lost!": "De Kerstman is verdwaald!",
@@ -549,7 +681,13 @@
   "You helped Santa in {t}": "Je hielp de Kerstman in {t}",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "De Kerstman was verdwaald in Isha Yatra. Ik hielp hem in {t}. Lukt het jou ook?",
   "Link copied": "Link gekopieerd",
-  "Open the present": "Cadeau openen"
+  "Open the present": "Cadeau openen",
+  "A cow ate his map.": "Een koe heeft zijn kaart opgegeten.",
+  "Find his presents": "Vind zijn cadeaus",
+  "Find Santa": "Vind de Kerstman",
+  "Take him to Adiyogi": "Breng hem naar Adiyogi",
+  "I’ll save him!": "Ik red hem!",
+  "Later": "Later"
  },
  "fr": {
   "Santa is lost!": "Le Père Noël est perdu !",
@@ -573,7 +711,13 @@
   "You helped Santa in {t}": "Tu as aidé le Père Noël en {t}",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "Le Père Noël s’est perdu dans Isha Yatra. Je l’ai aidé en {t}. Et toi ?",
   "Link copied": "Lien copié",
-  "Open the present": "Ouvrir le cadeau"
+  "Open the present": "Ouvrir le cadeau",
+  "A cow ate his map.": "Une vache a mangé sa carte.",
+  "Find his presents": "Trouve ses cadeaux",
+  "Find Santa": "Trouve le Père Noël",
+  "Take him to Adiyogi": "Amène-le à Adiyogi",
+  "I’ll save him!": "Je vais le sauver !",
+  "Later": "Plus tard"
  },
  "es": {
   "Santa is lost!": "¡Papá Noel se ha perdido!",
@@ -597,7 +741,13 @@
   "You helped Santa in {t}": "Ayudaste a Papá Noel en {t}",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "Papá Noel se perdió en Isha Yatra. Lo ayudé en {t}. ¿Y tú?",
   "Link copied": "Enlace copiado",
-  "Open the present": "Abrir el regalo"
+  "Open the present": "Abrir el regalo",
+  "A cow ate his map.": "Una vaca se comió su mapa.",
+  "Find his presents": "Encuentra sus regalos",
+  "Find Santa": "Encuentra a Papá Noel",
+  "Take him to Adiyogi": "Llévalo hasta Adiyogi",
+  "I’ll save him!": "¡Yo lo salvo!",
+  "Later": "Más tarde"
  },
  "pt": {
   "Santa is lost!": "O Papai Noel se perdeu!",
@@ -621,7 +771,13 @@
   "You helped Santa in {t}": "Você ajudou o Papai Noel em {t}",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "O Papai Noel se perdeu em Isha Yatra. Eu o ajudei em {t}. E você, consegue?",
   "Link copied": "Link copiado",
-  "Open the present": "Abrir o presente"
+  "Open the present": "Abrir o presente",
+  "A cow ate his map.": "Uma vaca comeu o mapa dele.",
+  "Find his presents": "Ache os presentes",
+  "Find Santa": "Encontre o Papai Noel",
+  "Take him to Adiyogi": "Leve-o até Adiyogi",
+  "I’ll save him!": "Eu vou salvá-lo!",
+  "Later": "Mais tarde"
  },
  "it": {
   "Santa is lost!": "Babbo Natale si è perso!",
@@ -645,7 +801,13 @@
   "You helped Santa in {t}": "Hai aiutato Babbo Natale in {t}",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "Babbo Natale si è perso in Isha Yatra. L’ho aiutato in {t}. E tu ci riesci?",
   "Link copied": "Link copiato",
-  "Open the present": "Apri il regalo"
+  "Open the present": "Apri il regalo",
+  "A cow ate his map.": "Una mucca ha mangiato la sua mappa.",
+  "Find his presents": "Trova i suoi regali",
+  "Find Santa": "Trova Babbo Natale",
+  "Take him to Adiyogi": "Portalo da Adiyogi",
+  "I’ll save him!": "Lo salvo io!",
+  "Later": "Più tardi"
  },
  "tr": {
   "Santa is lost!": "Noel Baba kayboldu!",
@@ -669,7 +831,13 @@
   "You helped Santa in {t}": "Noel Baba’ya {t} içinde yardım ettin",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "Noel Baba Isha Yatra’da kayboldu. Ona {t} içinde yardım ettim. Sen yapabilir misin?",
   "Link copied": "Bağlantı kopyalandı",
-  "Open the present": "Hediyeyi aç"
+  "Open the present": "Hediyeyi aç",
+  "A cow ate his map.": "Bir inek haritasını yedi.",
+  "Find his presents": "Hediyelerini bul",
+  "Find Santa": "Noel Baba’yı bul",
+  "Take him to Adiyogi": "Onu Adiyogi’ye götür",
+  "I’ll save him!": "Onu kurtaracağım!",
+  "Later": "Sonra"
  },
  "ar": {
   "Santa is lost!": "بابا نويل تائه!",
@@ -693,7 +861,13 @@
   "You helped Santa in {t}": "ساعدتَ بابا نويل في {t}",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "تاه بابا نويل في Isha Yatra. ساعدتُه في {t}. هل تستطيع أنت؟",
   "Link copied": "تم نسخ الرابط",
-  "Open the present": "افتح الهدية"
+  "Open the present": "افتح الهدية",
+  "A cow ate his map.": "بقرة أكلت خريطته.",
+  "Find his presents": "اعثر على هداياه",
+  "Find Santa": "اعثر على بابا نويل",
+  "Take him to Adiyogi": "خذه إلى أديوغي",
+  "I’ll save him!": "سأنقذه!",
+  "Later": "لاحقًا"
  },
  "sa": {
   "Santa is lost!": "सान्ता मार्गभ्रष्टः!",
@@ -717,6 +891,12 @@
   "You helped Santa in {t}": "त्वं {t} मध्ये सान्तायाः साहाय्यम् अकरोः",
   "Santa got lost in Isha Yatra. I helped him in {t}. Can you?": "सान्ता Isha Yatra मध्ये मार्गभ्रष्टः अभवत्। अहं {t} मध्ये साहाय्यम् अकरवम्। त्वं शक्नोषि किम्?",
   "Link copied": "सम्पर्कसूत्रं प्रतिलिपितम्",
-  "Open the present": "उपहारम् उद्घाटय"
+  "Open the present": "उपहारम् उद्घाटय",
+  "A cow ate his map.": "एका गौः तस्य मानचित्रं खादितवती।",
+  "Find his presents": "तस्य उपहारान् अन्विष्य",
+  "Find Santa": "सान्ताम् अन्विष्य",
+  "Take him to Adiyogi": "तम् आदियोगिनं प्रति नय",
+  "I’ll save him!": "अहं तं रक्षिष्यामि!",
+  "Later": "पश्चात्"
  }
 }

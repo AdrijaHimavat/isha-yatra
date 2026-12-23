@@ -242,7 +242,7 @@ const PILS = [
   {id: 'pema', name: 'Pema', from: S('Nepal'), g: 'm', skin: 2, cl: 2, home: {x: 76.4, z: 84.4},
     ask: S('I lost my little notebook somewhere in the Mango Garden. All my notes are in it!'), wait: S('A small red notebook, somewhere under the mango trees.'), thanks: S('My notebook! Thank you so much. Dhanyabad!'),
     item: {x: 80.4, z: 96, kind: 'book', got: S('You found a small red notebook 📕')}, goal: S('Find Pema’s notebook in the Mango Garden'), coins: 6},
-  {id: 'jack', name: 'Jack', from: S('Australia'), g: 'm', skin: 0, cl: 0, home: {x: -2.6, z: 20.6},
+  {id: 'jack', name: 'Jack', from: S('Australia'), g: 'm', skin: 0, cl: 0, home: {x: 5.6, z: 11.2},
     ask: S('G’day! I have walked all morning and I am so thirsty. Could you bring me a cup of water from Bhiksha Hall?'), wait: S('There is drinking water at Bhiksha Hall.'), thanks: S('Ahh, that is better. Cheers, mate!'),
     item: {x: 24.6, z: 26.6, kind: 'water', r: 3.4, got: S('You filled a cup of water 💧')}, goal: S('Bring Jack a cup of water from Bhiksha Hall'), coins: 7},
   {id: 'grace', name: 'Grace', from: S('USA'), g: 'f', skin: 5, cl: 6, home: {x: 4.6, z: 60},
@@ -319,7 +319,6 @@ function questChip(){
 }
 qc.addEventListener('click', () => { const o = qc.__o; if (!o) return; const st = qst(o.d.id);
   const tgt = o.d.item && !st.it ? o.d.item : o.d.escort ? o.d.escort : o.d.fed ? {x: 30, z: 50} : o.a.g.position; walkTo({x: tgt.x, z: tgt.z}); });
-function qcPlace(){ const trk = document.querySelector('#yTrack'); let top = 62; if (trk && !trk.hidden) { const r = trk.getBoundingClientRect(); if (r.height) top = r.bottom + 6; } qc.style.top = Math.round(top) + 'px'; }
 
 /* ---------- Day 6: a different Velliangiri on every trip ---------- */
 const VE = {n: -1, ev: [], rain: 0, rainGot: false, rainSeen: false, shelter: false, rainM: null, ff: null};
@@ -551,7 +550,7 @@ window.__dropsTick = (dt, t) => {
   if (!started) return;
   if ((secT -= dt) <= 0) { secT = 1; today(); hook(); if (DAY !== lastDay) { lastDay = DAY; cardDone = false; refreshUI(); }
     phChip.hidden = !isOpen('photo'); if (isOpen('arati')) { const Y = window.__yatra; if (Y && Y.addMoment) Y.addMoment('b-arati', '🪔', S('Kalabhairava arati')); }
-    if (isOpen('kolam')) koBuild(); markNew(); questChip(); qcPlace(); cardTick(); }
+    if (isOpen('kolam')) koBuild(); markNew(); questChip(); cardTick(); }
   pendTick(dt); bubTick(dt); arTick(dt, t); pilTick(dt, t); veTick(dt, t); phLabels(dt);
 };
 addEventListener('keydown', e => { if (e.key !== 'Escape') return;
